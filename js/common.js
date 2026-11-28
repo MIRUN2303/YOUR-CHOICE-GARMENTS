@@ -73,10 +73,20 @@ function footerHTML(){
      <a href="products.html?cat=Round%20Neck">Round Neck T-Shirts</a><br><a href="products.html?cat=Oversized">Oversized T-Shirts</a><br><a href="products.html?cat=Polo">Cotton Polo T-Shirts</a><br><a href="products.html?cat=Performance">Performance Jerseys</a><br><a href="products.html?cat=Full%20Sleeve">Full Sleeve Pullovers</a><br><a href="products.html?cat=Hoodie">Hoodies</a>
    </div>
    <div><h4>Contact</h4>
-     <a href="tel:${window.YCG.phone}">${window.YCG.phoneDisplay}</a><br>
-     <a href="tel:${window.YCG.phoneSecondary}">${window.YCG.phoneSecondaryDisplay}</a><br>
-     <a href="mailto:${email}">${email}</a><br>
-     <span style="display:block;padding:4px 0">${addr}</span>
+     <div class="f-contact">
+       <div class="f-item">
+         <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+         <div class="f-item-body"><a href="tel:${window.YCG.phone}">${window.YCG.phoneDisplay}</a><a href="tel:${window.YCG.phoneSecondary}">${window.YCG.phoneSecondaryDisplay}</a></div>
+       </div>
+       <div class="f-item">
+         <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+         <a href="mailto:${email}">${email}</a>
+       </div>
+       <div class="f-item">
+         <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+         <span class="f-item-text">${addr}</span>
+       </div>
+     </div>
      <a href="${window.YCG.indiamart}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px"><img src="assets/brands/indiamart.svg" alt="IndiaMART" style="height:14px;width:auto"> Profile ↗</a><br>
      <a class="trust-link" href="${window.YCG.trustseal}" target="_blank" rel="noopener" data-mobile-img="assets/brand/indiamart-trustseal.jpg">IndiaMART TrustSeal ↗</a><br>
      <a href="${window.YCG.instagram}" target="_blank" rel="noopener">HAC Instagram ↗</a>
