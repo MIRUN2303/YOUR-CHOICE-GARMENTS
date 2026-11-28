@@ -1,0 +1,310 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Choice Garments — Tiruppur Garment Manufacturing & Wholesale</title>
+<meta name="description" content="Your Choice Garments, Tiruppur — garment manufacturer and wholesale supplier. Blank, bulk, custom and private-label knitwear for brands, retailers and businesses. Request a quote.">
+<meta name="keywords" content="Tiruppur garment manufacturer, wholesale T-shirts Tiruppur, bulk apparel supplier, custom T-shirts, polo T-shirts, oversized T-shirts, hoodies, sweatshirts, private label garments, garment factory Tiruppur">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://your-choice-garments.vercel.app/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Your Choice Garments","telephone":"+918220089690","email":"yourchoicegarments@hacclothings.com","address":{"@type":"PostalAddress","streetAddress":"2, 1st Street, Balamurugan Nagar, Valayankadu","addressLocality":"Tiruppur","addressRegion":"Tamil Nadu","postalCode":"641603","addressCountry":"IN"},"url":"https://your-choice-garments.vercel.app/","description":"Garment manufacturer and wholesale supplier based in Tiruppur, Tamil Nadu."}</script>
+<meta property="og:title" content="Your Choice Garments — Tiruppur Garment Manufacturing & Wholesale">
+<meta property="og:description" content="Bulk garment supply, custom apparel and wholesale solutions from Tiruppur, Tamil Nadu.">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/im-trust.css">
+<script defer src="js/config.js"></script><script defer src="js/products.js"></script><script defer src="js/common.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/brand/favicon.png"><link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png"></head><body>
+<div id="site-header"></div>
+
+<!-- HERO SLIDESHOW -->
+<section class="hero" aria-label="Your Choice Garments introduction">
+ <div class="hero-slides" id="heroSlides">
+   <div class="hero-slide active" style="background-image:url('assets/manufacturing/production-floor/unit-overview.jpg')"></div>
+   <div class="hero-slide" style="background-image:url('assets/manufacturing/production-floor/production-line.jpg')"></div>
+   <div class="hero-slide" style="background-image:url('assets/manufacturing/stitching/stitching-section.jpg')"></div>
+   <div class="hero-slide" style="background-image:url('assets/manufacturing/quality-check/quality-check.jpg')"></div>
+   <div class="hero-slide" style="background-image:url('assets/manufacturing/finishing/finishing-packing.jpg')"></div>
+ </div>
+ <div class="container"><div class="hero-inner">
+   <p class="eyebrow">Tiruppur, India · Garment Manufacturing</p>
+   <h1>Your Manufacturing Partner for <em>Quality Knitwear.</em></h1>
+   <p>Bulk garment supply, custom apparel and wholesale solutions for brands, retailers and businesses — from blank tees to private-label programmes.</p>
+   <div class="hero-ctas">
+     <a class="btn btn-primary" href="products.html">Explore Products</a>
+     <a class="btn btn-outline" href="wholesale.html">Request a Quote</a>
+   </div>
+   <div class="hero-meta">
+     <span><b>Since 2017</b> · Tiruppur unit</span>
+     <span><b>GST</b> 33BKVPS2819B1Z0</span>
+     <span><b>IndiaMART</b> TrustSeal verified</span>
+   </div>
+ </div></div>
+ <div class="hero-dots" id="heroDots" aria-label="Hero images"></div>
+</section>
+
+<!-- strip -->
+<div class="strip"><div class="marquee">
+ <span>Round Neck T-Shirts</span><span>Oversized T-Shirts</span><span>Polo T-Shirts</span><span>Performance Jerseys</span><span>Full Sleeve Pullovers</span><span>Hoodies & Sweatshirts</span><span>Custom Apparel</span><span>Private Label</span>
+ <span>Round Neck T-Shirts</span><span>Oversized T-Shirts</span><span>Polo T-Shirts</span><span>Performance Jerseys</span><span>Full Sleeve Pullovers</span><span>Hoodies & Sweatshirts</span><span>Custom Apparel</span><span>Private Label</span>
+</div></div>
+
+<!-- PRODUCTS SHOWCASE (auto-scroll marquee) -->
+<section class="section" id="products-showcase">
+  <div class="container">
+   <div class="section-head">
+     <div><p class="eyebrow">What we manufacture</p><h2>A complete knitwear range,<br> built for your business.</h2><p>Every image below is a product from our catalogue. Specifications, MOQ and pricing are confirmed against your requirement.</p></div>
+   </div>
+   <div class="products-marquee" aria-hidden="true">
+     <div class="products-marquee-track" id="productsMarqueeTrack"></div>
+   </div>
+   <a href="products.html" class="btn btn-primary products-cta">View full catalogue &rarr;</a>
+  </div>
+</section>
+
+<!-- MANUFACTURING -->
+<section class="section section-grey">
+ <div class="container split">
+  <div class="split-media">
+    <img src="assets/manufacturing/production-floor/unit-overview.jpg" alt="Inside the Your Choice Garments manufacturing unit in Tiruppur">
+    <div class="stamp">Tiruppur unit<small>Manufacturing & dispatch</small></div>
+  </div>
+  <div>
+    <p class="eyebrow">Inside our unit</p>
+    <h2>Real production. Real people. No middlemen.</h2>
+    <p style="margin-top:14px">From cutting and stitching to quality checks, finishing and packing — our Tiruppur floor handles bulk and custom runs with consistent checking at every stage.</p>
+    <ul class="ticks">
+      <li>Bulk and custom production runs</li>
+      <li>Stitching, printing, finishing and packing</li>
+      <li>Batch quality checks before dispatch</li>
+      <li>Wholesale supply for retailers and growing brands</li>
+    </ul>
+    <a class="btn btn-dark" href="manufacturing.html">Explore Manufacturing</a>
+  </div>
+ </div>
+ <div class="container" style="margin-top:56px">
+  <div class="mosaic">
+    <figure class="big"><img src="assets/manufacturing/production-floor/production-line.jpg" alt="Production line at Your Choice Garments" loading="lazy"><figcaption>Production line</figcaption></figure>
+    <figure><img src="assets/manufacturing/stitching/stitching-section.jpg" alt="Stitching section" loading="lazy"><figcaption>Stitching section</figcaption></figure>
+    <figure><img src="assets/manufacturing/quality-check/quality-check.jpg" alt="Quality check" loading="lazy"><figcaption>Quality check</figcaption></figure>
+    <figure class="wide"><img src="assets/manufacturing/finishing/finishing-packing.jpg" alt="Finishing and packing" loading="lazy"><figcaption>Finishing & packing</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section class="section">
+ <div class="container">
+  <div class="section-head"><div><p class="eyebrow">What we offer</p><h2>Built around your requirement.</h2></div><a href="wholesale.html">Start a wholesale enquiry &rarr;</a></div>
+  <div class="grid grid-3 offer-grid">
+    <div class="card icon-card offer-card"><div class="ico">01</div><h3>Custom Orders</h3><p>Made to your specs — fabrics, fits, colours, prints, trims and branding. Share your artwork and requirement.</p></div>
+    <div class="card icon-card offer-card"><div class="ico">02</div><h3>Bulk Orders</h3><p>Higher-quantity runs with consistency across every piece, checked in batches before dispatch.</p></div>
+    <div class="card icon-card offer-card"><div class="ico">03</div><h3>Wholesale Supply</h3><p>Reliable supply for retailers, stockists, marketplaces and growing apparel brands.</p></div>
+    <div class="card icon-card offer-card"><div class="ico">04</div><h3>Private Label</h3><p>Woven labels, tags and packaging options to help build your own brand identity — confirm details with us.</p></div>
+    <div class="card icon-card offer-card"><div class="ico">05</div><h3>Size & Variants</h3><p>Size breaks, colourways and style variants discussed against your order requirement.</p></div>
+    <div class="card icon-card offer-card"><div class="ico">06</div><h3>Dispatch Planning</h3><p>Timelines confirmed with your quotation. Every batch checked, folded and packed for dispatch.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- CUSTOMISATION -->
+<section class="section section-navy" data-deco="navy-index">
+ <div class="container split reverse">
+  <div class="split-media"><img src="assets/products/custom-printed/custom-printed-tee-black.jpg" alt="Garment customisation example" loading="lazy"></div>
+  <div>
+    <p class="eyebrow" style="color:#fff">Customisation</p>
+    <h2>Make it yours.</h2>
+    <p style="margin-top:14px">Printing, embroidery, labels and branding — discussed and confirmed against your artwork and order. Send us your specification and we will review feasibility.</p>
+    <ul class="ticks" style="color:#fff">
+      <li style="color:#CFD8EE">Screen printing, embroidery and heat transfer options</li>
+      <li style="color:#CFD8EE">Woven labels, tags and packaging</li>
+      <li style="color:#CFD8EE">Custom colours, fabric and fit on request</li>
+    </ul>
+    <a class="btn" style="background:#fff;color:var(--navy)" href="customisation.html">See Customisation</a>
+  </div>
+ </div>
+</section>
+
+<!-- TRUSTED SUPPLY EXPERIENCE -->
+<section class="section section-grey" id="supply-experience">
+  <div class="container">
+    <div class="section-head"><div><p class="eyebrow">Supply experience</p><h2>Trusted Supply Experience</h2><p>Through our extended supply network, we have contributed to apparel supply requirements associated with businesses, institutions and established brands.</p><p style="font-size:13px;color:var(--muted);margin-top:6px">Apparel supply through extended business networks</p></div></div>
+
+    <!-- Featured brands row -->
+    <div class="supply-featured" aria-label="Featured supply partners">
+      <a class="supply-card featured" href="https://www.tata.com/" target="_blank" rel="noopener" aria-label="Tata Group - apparel supply via business network">
+        <div class="supply-card-media"><img src="assets/brands/tata.svg" alt="Tata" loading="lazy"></div>
+        <div class="supply-card-info"><span class="supply-card-label">Apparel supply</span><span class="supply-card-type">Business network</span></div>
+      </a>
+      <a class="supply-card featured" href="https://www.ashokleyland.com/" target="_blank" rel="noopener" aria-label="Ashok Leyland - apparel requirements via extended network">
+        <div class="supply-card-media"><img src="assets/brands/ashok-leyland.svg" alt="Ashok Leyland" loading="lazy"></div>
+        <div class="supply-card-info"><span class="supply-card-label">Apparel requirements</span><span class="supply-card-type">Extended network</span></div>
+      </a>
+      <a class="supply-card featured" href="https://www.icat.ac.in/" target="_blank" rel="noopener" aria-label="ICAT College - institutional apparel via extended network">
+        <div class="supply-card-media"><img src="assets/brands/icat-college.svg" alt="ICAT College of Design and Media" loading="lazy"></div>
+        <div class="supply-card-info"><span class="supply-card-label">Institutional apparel</span><span class="supply-card-type">Extended network</span></div>
+      </a>
+    </div>
+
+    <!-- Dual-row auto-scrolling logo marquee (alternating directions) -->
+    <div class="supply-marquee-dual" aria-hidden="true">
+      <div class="marquee-row" id="marqueeRow1" data-direction="reverse"></div>
+      <div class="marquee-row" id="marqueeRow2" data-direction="forward"></div>
+    </div>
+
+    <p class="supply-disclaimer">Brand logos and names identify supply experience through extended business networks. No endorsement, partnership or direct supply relationship is implied. Logos are trademarks of their respective owners. Links without URLs indicate brands supplied through intermediaries.</p>
+  </div>
+</section>
+<section class="section section-warm">
+ <div class="container">
+   <div class="im-trust">
+     <img class="im-trust-logo" src="assets/brand/indiamart-trustseal.jpg" alt="IndiaMART TrustSeal certificate" loading="lazy">
+     <div class="im-trust-content">
+       <span class="im-trust-badge">IndiaMART TrustSeal Verified</span>
+       <h3>Verified Business Profile</h3>
+       <p>Certificate ID 248288 · Issued February 2026 · Valid till January 2027. The TrustSeal is a business verification credential — not a quality or government certification.</p>
+     </div>
+     <div class="im-trust-actions">
+       <a class="btn btn-ghost btn-sm trust-link" href="https://www.indiamart.com/hacclothings/trustseal/" target="_blank" rel="noopener" data-mobile-img="assets/brand/indiamart-trustseal.jpg">View TrustSeal</a>
+       <a class="btn btn-dark btn-sm" href="https://www.indiamart.com/yourchoicegarments/profile.html" target="_blank" rel="noopener">IndiaMART Profile</a>
+     </div>
+   </div>
+ </div>
+</section>
+
+<!-- HAC -->
+<section class="hac-section section">
+ <div class="container split">
+  <div>
+    <img src="assets/brand/hac-logo.png" alt="HAC logo" style="height:60px;margin-bottom:14px">
+    <p class="eyebrow" style="color:#E3B96B">A separate fashion label</p>
+    <h2>HAC — Hot And Cold</h2>
+    <p class="hac-tag">“Unleash Your Fashion”</p>
+    <p>Designed apparel with its own identity, kept separate from our manufacturing business. The legal relationship between HAC and Your Choice Garments is pending owner confirmation.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
+      <a class="btn btn-ivory" href="hac.html">Explore HAC</a>
+      <a class="btn btn-outline" href="https://www.instagram.com/hac_clothings/" target="_blank" rel="noopener">Instagram &nearr;</a>
+    </div>
+  </div>
+  <div class="split-media">
+    <img src="assets/products/hoodies/hoodie-black.jpg" alt="HAC designed apparel" loading="lazy">
+  </div>
+ </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band" data-deco="cta-index">
+ <div class="container">
+   <div><h2>Need wholesale garments? Let's talk.</h2><p>Tell us quantity, style, sizes, colours and any branding requirement. We'll respond with options and a quotation.</p></div>
+   <div class="ctas">
+     <a class="btn btn-primary" href="wholesale.html">Request a Quote</a>
+     <a class="btn btn-outline" id="heroWa" href="#">WhatsApp Us</a>
+   </div>
+ </div>
+</section>
+
+<div id="site-footer"></div>
+<script>
+// Run on DOM ready (works whether DOMContentLoaded fired or not)
+  function onReady(fn){
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fn);
+    else fn();
+  }
+
+  onReady(function(){
+    // catGrid removed - replaced by products marquee
+    // offer-card cursor spotlight
+    document.querySelectorAll('.offer-card').forEach(card=>{
+      card.addEventListener('pointermove',e=>{
+        if(e.pointerType!=='mouse') return;
+        const r=card.getBoundingClientRect();
+        card.style.setProperty('--mx',(e.clientX-r.left)+'px');
+        card.style.setProperty('--my',(e.clientY-r.top)+'px');
+      });
+    });
+
+    // hero slideshow
+    const slides=[...document.querySelectorAll('.hero-slide')];
+    const dots=document.getElementById('heroDots');
+    let i=0,timer;
+    slides.forEach((_,n)=>{const b=document.createElement('button');b.className='hero-dot'+(n===0?' active':'');b.setAttribute('aria-label','Show slide '+(n+1));b.onclick=()=>{show(n);restart();};dots.appendChild(b);});
+    function show(n){slides[i].classList.remove('active');dots.children[i].classList.remove('active');i=n;slides[i].classList.add('active');dots.children[i].classList.add('active');}
+    function next(){show((i+1)%slides.length);}
+    function restart(){clearInterval(timer);timer=setInterval(next,6000);}
+    if(slides.length>1){restart();}
+    // WhatsApp CTA
+    document.getElementById('heroWa').href=waLink('Hello Your Choice Garments, I would like to discuss a wholesale garment requirement.');
+    // Products showcase marquee
+    initProductsMarquee();
+  });
+  // Products showcase marquee - populate from PRODUCTS
+  function initProductsMarquee(){
+    var track = document.getElementById('productsMarqueeTrack');
+    if(!track){
+      setTimeout(initProductsMarquee, 100);
+      return;
+    }
+    if(!window.PRODUCTS){
+      var check = setInterval(function(){
+        if(window.PRODUCTS){
+          clearInterval(check);
+          build();
+        }
+      }, 50);
+      return;
+    }
+    build();
+    function build(){
+      var featured = window.PRODUCTS.filter(function(p){ return p.featured; });
+      function buildSet(){
+        return featured.map(function(p){
+          return '<a class="product-marquee-item" href="products.html?cat=' + encodeURIComponent(p.category) + '">' +
+            '<div class="product-marquee-img"><img src="' + p.img + '" alt="' + p.name + '" loading="lazy" decoding="async"></div>' +
+            '<span class="product-marquee-name">' + p.name + '</span>' +
+          '</a>';
+        }).join('');
+      }
+      track.innerHTML = buildSet() + buildSet();
+    }
+  }
+
+  // Supply experience dual-row marquee
+  (function(){
+    var row1 = document.getElementById('marqueeRow1');
+    var row2 = document.getElementById('marqueeRow2');
+    if(!row1 || !row2) return;
+    var logos = [
+      {src:'assets/brands/tata.svg', alt:'Tata'},
+      {src:'assets/brands/ashok-leyland.svg', alt:'Ashok Leyland'},
+      {src:'assets/brands/icat-college.svg', alt:'ICAT College'},
+      {src:'assets/brands/logos/tvs.png', alt:'TVS Motor'},
+      {src:'assets/brands/logos/ysl.png', alt:'YSL'},
+      {src:'assets/brands/logos/visteon.png', alt:'Visteon'},
+      {src:'assets/brands/logos/ashok-leyland.png', alt:'Ashok Leyland'},
+      {src:'assets/brands/logos/danke-dieu.png', alt:'Danke Dieu'},
+      {src:'assets/brands/logos/sharon-tea.png', alt:'Sharon Tea'},
+      {src:'assets/brands/logos/hunts-world.png', alt:'Hunts World'},
+      {src:'assets/brands/logos/moon-bowl.png', alt:'Moon Bowl'},
+      {src:'assets/brands/logos/wedding-pattarai.png', alt:'The Wedding Pattarai'},
+      {src:'assets/brands/logos/five-star.png', alt:'Five Star Solutions'},
+      {src:'assets/brands/logos/thrive-gym.png', alt:'Thrive Gym'},
+      {src:'assets/brands/logos/feathers-saloon.png', alt:'Feathers Saloon'},
+      {src:'assets/brands/logos/kraftcare.png', alt:'Kraftcare Car Wash'},
+      {src:'assets/brands/logos/engarde.png', alt:'En Garde Fencing'},
+      {src:'assets/brands/logos/spartanz.png', alt:'Spartanz CEG'},
+      {src:'assets/brands/logos/k-circle.png', alt:'K-Circle Strikers'},
+      {src:'assets/brands/logos/mk-model.png', alt:'MK Model Kart'},
+      {src:'assets/brands/logos/emphasis.png', alt:'Emphasis'},
+    ];
+    function buildSet(){
+      return logos.map(function(l){
+        return '<img src="' + l.src + '" alt="' + l.alt + '" loading="lazy" decoding="async">';
+      }).join('');
+    }
+    // Each row gets duplicated set for seamless loop
+    var set = buildSet();
+    row1.innerHTML = set + set;
+    row2.innerHTML = set + set;
+  })();
+
+</script>
+</body></html>
