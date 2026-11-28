@@ -83,7 +83,8 @@ header.site .container{max-width:1360px}
 .dropdown:hover .dropdown-menu a.dd-all,.dropdown:focus-within .dropdown-menu a.dd-all{animation:ddAttention 2.2s var(--ease) 3}
 @keyframes ddAttention{0%,100%{box-shadow:0 4px 14px rgba(16,32,176,.35)}50%{box-shadow:0 0 0 3px rgba(16,32,176,.45),0 8px 24px rgba(16,32,176,.5)}}
 @media(prefers-reduced-motion:reduce){.dropdown:hover .dropdown-menu a.dd-all,.dropdown:focus-within .dropdown-menu a.dd-all{animation:none}}
-.hamburger{display:none;background:#fff;border:1px solid var(--border);border-radius:10px;width:44px;height:44px;font-size:20px;cursor:pointer;color:var(--navy)}
+.hamburger{display:none;background:linear-gradient(135deg,var(--blue),var(--blue-600));border:none;border-radius:10px;width:44px;height:44px;font-size:20px;cursor:pointer;color:#fff;box-shadow:0 4px 14px rgba(16,32,176,.35);transition:transform .2s,box-shadow .2s}
+.hamburger:hover,.hamburger:focus-visible{transform:scale(1.05);box-shadow:0 6px 20px rgba(16,32,176,.45)}
 .mobile-menu{display:none}
 @media(max-width:1100px){
   .navlinks{display:none}
