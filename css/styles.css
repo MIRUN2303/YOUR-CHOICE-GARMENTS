@@ -75,12 +75,13 @@ header.site .container{max-width:1360px}
 .dropdown:hover .dropdown-menu,.dropdown:focus-within .dropdown-menu{display:block;animation:fadeUp .22s var(--ease)}
 .dropdown-menu a{display:block;padding:9px 14px;border-radius:8px;font-size:13.5px}
 .dropdown-menu a:hover{background:var(--grey);color:var(--blue)}
-.dropdown-menu a.dd-all{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,rgba(16,32,176,.10),rgba(16,32,176,.02),rgba(16,32,176,.10));background-size:200% 100%;font-weight:600;color:var(--navy)}
-.dropdown-menu a.dd-all::after{content:"→";font-size:14px;line-height:1;opacity:.75;transition:transform .25s var(--ease)}
-.dropdown-menu a.dd-all:hover{background:linear-gradient(90deg,rgba(16,32,176,.16),rgba(16,32,176,.05),rgba(16,32,176,.16));background-size:200% 100%;color:var(--blue)}
-.dropdown-menu a.dd-all:hover::after{transform:translateX(3px)}
-.dropdown:hover .dropdown-menu a.dd-all,.dropdown:focus-within .dropdown-menu a.dd-all{animation:ddAttention 2.4s var(--ease) 2}
-@keyframes ddAttention{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.dropdown-menu a.dd-all{position:relative;display:flex;align-items:center;justify-content:space-between;padding-left:14px;padding-right:14px;background:linear-gradient(90deg,var(--blue),var(--blue-600));font-weight:700;color:#fff;box-shadow:0 4px 14px rgba(16,32,176,.35);border-radius:6px;margin:4px 8px}
+.dropdown-menu a.dd-all::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#fff;border-radius:6px 0 0 6px;opacity:.9}
+.dropdown-menu a.dd-all::after{content:"→";font-size:15px;line-height:1;opacity:.9;transition:transform .25s var(--ease)}
+.dropdown-menu a.dd-all:hover{background:linear-gradient(90deg,var(--blue-600),var(--blue));transform:translateX(2px);box-shadow:0 6px 20px rgba(16,32,176,.45)}
+.dropdown-menu a.dd-all:hover::after{transform:translateX(5px)}
+.dropdown:hover .dropdown-menu a.dd-all,.dropdown:focus-within .dropdown-menu a.dd-all{animation:ddAttention 2.2s var(--ease) 3}
+@keyframes ddAttention{0%,100%{box-shadow:0 4px 14px rgba(16,32,176,.35)}50%{box-shadow:0 0 0 3px rgba(16,32,176,.45),0 8px 24px rgba(16,32,176,.5)}}
 @media(prefers-reduced-motion:reduce){.dropdown:hover .dropdown-menu a.dd-all,.dropdown:focus-within .dropdown-menu a.dd-all{animation:none}}
 .hamburger{display:none;background:#fff;border:1px solid var(--border);border-radius:10px;width:44px;height:44px;font-size:20px;cursor:pointer;color:var(--navy)}
 .mobile-menu{display:none}
