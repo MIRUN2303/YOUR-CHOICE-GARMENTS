@@ -1,6 +1,7 @@
 /* Your Choice Garments — design system (logo-sampled palette) */
 :root{
   --blue:#1020B0;          /* sampled logo blue */
+  --blue-600:#0d1a8c;      /* darker blue for gradients */
   --navy:#0B1740;          /* deep corporate navy */
   --navy-2:#101F56;
   --red:#E01010;           /* sampled logo red */
