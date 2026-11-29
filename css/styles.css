@@ -502,7 +502,7 @@ footer .brand p{color:#8D9AB8;font-size:13px;max-width:280px;margin-top:8px}
 /* ---------- sticky mobile bar ---------- */
 .sticky-bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);display:none;gap:8px;padding:10px 12px;z-index:70;box-shadow:0 -6px 20px rgba(11,23,64,.08)}
 .sticky-bar .btn{flex:1;padding:12px;font-size:13px}
-@media(max-width:820px){.sticky-bar{display:flex}body{padding-bottom:84px}.wa-fab{display:none}}
+@media(max-width:820px){.sticky-bar{display:flex}body{padding-bottom:84px}.wa-fab{display:none}body.enquiry-page .sticky-bar{display:none}body.enquiry-page{padding-bottom:0}}
 .product-detail .sticky-bar{display:none!important}
 .product-detail body{padding-bottom:0!important}
 .wa-fab{position:fixed;right:18px;bottom:18px;width:52px;height:52px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.22);z-index:60;transition:transform .25s var(--ease)}
