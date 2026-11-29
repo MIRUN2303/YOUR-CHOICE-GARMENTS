@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   <div style="margin-top:28px;font-size:16px;line-height:1.85;color:#3A4356">${b.content.split('\\n\\n').map(p=>`<p style="margin-bottom:18px">${p}</p>`).join('')}</div>
   <div style="margin-top:34px;padding-top:24px;border-top:1px solid var(--border);display:flex;gap:12px;flex-wrap:wrap">
     <a class="btn btn-dark" href="blog.html">← All articles</a>
-    <a class="btn btn-primary" href="wholesale.html">Request a Quote</a>
+    <a class="btn btn-primary" href="enquiry.html">Enquire Now</a>
     <a class="btn btn-wa" href="https://wa.me/918220089690?text=Hello%20Your%20Choice%20Garments%2C%20I%20read%20your%20article%20${encodeURIComponent(b.title)}%20and%20would%20like%20to%20enquire." target="_blank" rel="noopener">WhatsApp Us</a>
   </div>`;
  const rel=window.BLOGS.filter(x=>x.id!==b.id).slice(0,3);

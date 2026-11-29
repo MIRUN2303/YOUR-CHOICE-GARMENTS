@@ -27,14 +27,13 @@ function headerHTML(){
         <a href="products.html?cat=Sweatshirt">Sweatshirts</a>
       </div>
     </div>
-    ${navLink('manufacturing.html','Manufacturing')}
+    ${navLink('wholesale.html','Wholesale & Manufacturing')}
     ${navLink('customisation.html','Customisation')}
-    ${navLink('wholesale.html','Wholesale')}
     ${navLink('portfolio.html','Portfolio')}
     ${navLink('blog.html','Blog')}
     ${navLink('hac.html','HAC')}
     ${navLink('contact.html','Contact')}
-    <a class="btn btn-primary btn-sm" href="wholesale.html">Request a Quote</a>
+    <a class="btn btn-primary btn-sm" href="enquiry.html">Enquire Now</a>
   </nav>
   <button class="hamburger" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
  </div></header>
@@ -48,10 +47,10 @@ function headerHTML(){
    </div>
    <div class="mobile-links">
      <a href="index.html">Home</a><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="products.html">Products</a>
-     <a href="manufacturing.html">Manufacturing</a><a href="customisation.html">Customisation</a>
-     <a href="wholesale.html">Wholesale</a><a href="portfolio.html">Portfolio</a><a href="blog.html">Blog</a><a href="hac.html">HAC</a>
+     <a href="wholesale.html">Wholesale &amp; Manufacturing</a><a href="customisation.html">Customisation</a>
+     <a href="portfolio.html">Portfolio</a><a href="blog.html">Blog</a><a href="hac.html">HAC</a>
    </div>
-   <a class="btn btn-primary" href="wholesale.html">Request a Quote</a>
+   <a class="btn btn-primary" href="enquiry.html">Enquire Now</a>
    <div class="mobile-foot">Tiruppur, Tamil Nadu · +91 82200 89690</div>
  </div>`;
 }
@@ -67,7 +66,7 @@ function footerHTML(){
 
    </div>
    <div><h4>Company</h4>
-     <a href="about.html">About Us</a><br><a href="manufacturing.html">Manufacturing</a><br><a href="customisation.html">Customisation</a><br><a href="wholesale.html">Wholesale</a><br><a href="portfolio.html">Brand Portfolio</a><br><a href="contact.html">Contact</a>
+     <a href="about.html">About Us</a><br><a href="wholesale.html">Wholesale &amp; Manufacturing</a><br><a href="customisation.html">Customisation</a><br><a href="portfolio.html">Brand Portfolio</a><br><a href="contact.html">Contact</a>
    </div>
    <div><h4>Products</h4>
      <a href="products.html?cat=Round%20Neck">Round Neck T-Shirts</a><br><a href="products.html?cat=Oversized">Oversized T-Shirts</a><br><a href="products.html?cat=Polo">Cotton Polo T-Shirts</a><br><a href="products.html?cat=Performance">Performance Jerseys</a><br><a href="products.html?cat=Full%20Sleeve">Full Sleeve Pullovers</a><br><a href="products.html?cat=Hoodie">Hoodies</a>
@@ -95,7 +94,7 @@ function footerHTML(){
   <div class="footer-bottom"><span>© ${new Date().getFullYear()} Your Choice Garments. All rights reserved.</span><span>Manufacturing partner for quality knitwear · Tiruppur, India</span></div>
  </div></footer>
  <a class="wa-fab" href="${waLink('Hello Your Choice Garments, I would like to enquire about wholesale garments.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><img src="assets/whatsapp.png" alt=""></a>
- <div class="sticky-bar"><a class="btn btn-wa" href="${waLink('Hello Your Choice Garments, I would like to enquire about wholesale garments.')}" target="_blank" rel="noopener">WhatsApp Enquiry</a><a class="btn btn-primary" href="wholesale.html">Request a Quote</a></div>`;
+ <div class="sticky-bar"><a class="btn btn-wa" href="${waLink('Hello Your Choice Garments, I would like to enquire about wholesale garments.')}" target="_blank" rel="noopener">WhatsApp Enquiry</a><a class="btn btn-primary" href="enquiry.html">Enquire Now</a></div>`;
 }
 document.addEventListener('DOMContentLoaded',()=>{
   const h=document.getElementById('site-header'); if(h) h.innerHTML=headerHTML();
