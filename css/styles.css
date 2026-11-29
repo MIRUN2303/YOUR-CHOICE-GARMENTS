@@ -641,7 +641,8 @@ form .row label{margin-top:0}
 .divider{height:1px;background:var(--border);border:0;margin:0}
 .contact-list{list-style:none;display:grid;gap:14px}
 .contact-list li{display:flex;gap:14px;font-size:14px}
-.contact-list .ico{width:40px;height:40px;flex-shrink:0;border-radius:10px;background:#E9EEFD;display:flex;align-items:center;justify-content:center;font-size:16px}
+.contact-list .ico{width:40px;height:40px;flex-shrink:0;border-radius:10px;background:#E9EEFD;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:16px}
+.contact-list .ico svg{width:17px;height:17px}
 .contact-list b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .contact-list a:hover{color:var(--blue)}
 .faq{border-top:1px solid var(--border)}
