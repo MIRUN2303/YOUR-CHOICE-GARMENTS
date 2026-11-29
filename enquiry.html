@@ -34,7 +34,7 @@
     <div class="enq-group"><span>02</span>Your requirement</div>
     <div class="row"><div><label for="ebuyer">Buyer type</label><select id="ebuyer" name="buyer"><option>Brand</option><option>Retailer</option><option>Wholesaler</option><option>Corporate</option><option>Event</option><option>Other</option></select></div><div><label for="ereq">Requirement</label><select id="ereq" name="req"><option>Blank</option><option>Customised</option><option>Private label</option></select></div></div>
     <div class="row"><div><label for="eproduct">Product interest</label><input id="eproduct" name="product" placeholder="e.g. Oversized T-shirts"></div><div><label for="eqty">Approximate quantity</label><input id="eqty" name="qty" placeholder="e.g. 500 pieces"></div></div>
-    <label for="enotes">Notes / specifications</label><textarea id="enotes" name="notes" rows="3" placeholder="Sizes, colours, fabric, printing, delivery location…"></textarea>
+    <label for="enotes">Notes / specifications</label><textarea id="enotes" name="notes" rows="2" placeholder="Sizes, colours, fabric, printing, delivery location…"></textarea>
     <label class="consent"><input type="checkbox" required id="econsent"> I consent to being contacted about this enquiry.</label>
     <button class="btn btn-wa" type="submit">Send Enquiry on WhatsApp</button>
     <p class="form-note">You will be redirected to WhatsApp. Review the message before sending. Nothing is stored on this website.</p>
@@ -75,7 +75,8 @@
 document.getElementById('enqForm').addEventListener('submit',e=>{
  e.preventDefault(); const f=new FormData(e.target);
  const msg=`Hello Your Choice Garments,\n\nQuote Enquiry\nName: ${f.get('name')}\nBusiness: ${f.get('business')}\nPhone: ${f.get('phone')}\nEmail: ${f.get('email')}\nBuyer type: ${f.get('buyer')}\nRequirement: ${f.get('req')}\nProduct interest: ${f.get('product')}\nQuantity: ${f.get('qty')}\nNotes: ${f.get('notes')}`;
- window.open(waLink(msg),'_blank');
+ const url=waLink(msg); const win=window.open(url,'_blank');
+ if(!win) location.href=url;
 });
 </script>
 </body></html>
