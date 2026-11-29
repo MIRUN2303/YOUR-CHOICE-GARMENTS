@@ -44,6 +44,7 @@ void main(){
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const wrap = v => v - Math.floor(v);
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mobile = window.matchMedia('(max-width: 820px)');
 
   const S = {
     radius: 14, lineColor: '#ffffff', baseColor: '#525252', intensity: 1,
@@ -135,6 +136,7 @@ void main(){
 
     const view = { width: 1, height: 1, ratio: 1 };
     const state = { spot: 0, level: 0, press: 0, ready: false };
+    const auto = el.closest('.hero-ctas') && el.getAttribute('href') === 'products.html';
     const item = { el, canvas, gl, program, u, vao, buffer, view, state, raf: 0, last: 0, visible: true };
 
     const cornerRadius = () => Math.min(S.radius, view.width / 2, view.height / 2);
@@ -184,16 +186,21 @@ void main(){
       const dt = item.last ? Math.min(0.05, (now - item.last) / 1000) : 1 / 60;
       item.last = now;
       const target = aim();
-      if (!state.ready) { state.spot = restSpot(); state.level = S.idleIntensity; state.ready = true; }
+      if (!state.ready) { state.spot = restSpot(); state.level = auto && mobile.matches ? 1 : S.idleIntensity; state.ready = true; }
+      const steering = !!(target && target.near > 0);
+      const spinning = !!(auto && mobile.matches && !reduce && !steering);
       let diff = 0;
-      diff = (target && target.near > 0 ? target.spot : restSpot()) - state.spot;
-      diff -= Math.round(diff);
-      state.spot = wrap(state.spot + diff * (1 - Math.exp(-dt * 8)));
-      const level = S.idleIntensity + (1 - S.idleIntensity) * (target ? target.near : 0);
+      if (spinning) state.spot = wrap(state.spot + (S.speed / TAU) * dt);
+      else {
+        diff = (steering ? target.spot : restSpot()) - state.spot;
+        diff -= Math.round(diff);
+        state.spot = wrap(state.spot + diff * (1 - Math.exp(-dt * 8)));
+      }
+      const level = auto && mobile.matches && !reduce ? 1 : S.idleIntensity + (1 - S.idleIntensity) * (target ? target.near : 0);
       state.level += (level - state.level) * (1 - Math.exp(-dt * 7));
       state.press *= Math.exp(-dt * 5);
       draw();
-      if (Math.abs(diff) > 0.0002 || Math.abs(level - state.level) > 0.001 || state.press > 0.002) wake();
+      if (spinning || Math.abs(diff) > 0.0002 || Math.abs(level - state.level) > 0.001 || state.press > 0.002) wake();
       else item.last = 0;
     };
     function wake() { if (!item.raf && item.visible) item.raf = requestAnimationFrame(frame); }
@@ -223,4 +230,5 @@ void main(){
     items.forEach(i => i.wake());
   }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { pointer.known = false; items.forEach(i => i.wake()); });
+  if (mobile.addEventListener) mobile.addEventListener('change', () => items.forEach(i => i.wake()));
 })();
