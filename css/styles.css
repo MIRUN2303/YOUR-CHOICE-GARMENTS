@@ -43,6 +43,11 @@ img{max-width:100%;display:block}
 .btn-wa{background:#1faf54;color:#fff}
 .btn-wa:hover{background:#159143;transform:translateY(-2px)}
 .btn-sm{padding:10px 18px;font-size:13px}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:560px){
+  .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn-row .btn{width:100%;padding:12px 8px;font-size:12px;letter-spacing:0}
+}
 
 /* ---------- top bar ---------- */
 .topbar{background:var(--navy);color:#cdd6ee;font-size:12.5px}
@@ -144,6 +149,10 @@ header.site .container{max-width:1360px}
 .hero .eyebrow{color:#fff}
 .hero .eyebrow::before{background:var(--red)}
 .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:560px){
+  .hero-ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .hero-ctas .btn{width:100%;padding:12px 8px;font-size:12px;letter-spacing:0}
+}
 .hero-meta{display:flex;gap:28px;margin-top:46px;flex-wrap:wrap;font-size:12.5px;letter-spacing:.04em;color:#B9C4E0}
 .hero-meta span{display:flex;align-items:center;gap:8px}
 .hero-meta b{color:#fff;font-weight:700}
@@ -341,16 +350,20 @@ header.site .container{max-width:1360px}
 /* ---------- trusted supply experience (new design) ---------- */
 #supply-experience{padding-top:clamp(56px,7vw,88px);padding-bottom:clamp(56px,7vw,88px)}
 
-/* Featured row - 3 large cards */
+/* Featured row - 3 compact logo tiles */
 .supply-featured{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.5vw,28px);margin-bottom:clamp(32px,4vw,48px)}
 .supply-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-decoration:none;color:inherit;text-align:center;background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:clamp(20px,2.5vw,28px) clamp(18px,2vw,24px);transition:border-color .3s,box-shadow .3s,transform .3s;min-height:160px}
 .supply-card:hover{border-color:var(--blue);box-shadow:0 16px 40px rgba(11,23,64,.1);transform:translateY(-4px)}
-.supply-card.featured{min-height:180px;padding:clamp(24px,3vw,32px) clamp(20px,2.5vw,28px)}
+.supply-card.featured{flex-direction:row;justify-content:flex-start;align-items:center;text-align:left;gap:clamp(14px,1.7vw,20px);min-height:0;padding:clamp(15px,1.8vw,20px)}
+.supply-card.featured::after{content:"↗";margin-left:auto;font-size:13px;line-height:1;color:#B4BFD6;transition:color .25s,transform .25s var(--ease)}
+.supply-card.featured:hover::after{color:var(--blue);transform:translate(2px,-2px)}
 .supply-card-media{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;filter:grayscale(1);transition:filter .4s var(--ease)}
 .supply-card:hover .supply-card-media{filter:grayscale(0)}
 .supply-card-media img{width:auto;height:auto;max-width:100%;max-height:56px;object-fit:contain}
-.supply-card.featured .supply-card-media img{max-height:72px}
+.supply-card.featured .supply-card-media{flex:0 0 clamp(92px,8.5vw,110px);width:clamp(92px,8.5vw,110px);height:clamp(60px,5.6vw,70px);min-height:0;padding:9px 10px;background:var(--grey);border:1px solid var(--border);border-radius:11px}
+.supply-card.featured .supply-card-media img{max-height:100%;max-width:100%}
 .supply-card-info{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%}
+.supply-card.featured .supply-card-info{align-items:flex-start;gap:3px;width:auto;flex:1;min-width:0}
 .supply-card-label{font-size:13px;font-weight:600;color:var(--navy);letter-spacing:.01em;text-transform:uppercase}
 .supply-card-type{font-size:10.5px;font-weight:500;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
 
@@ -362,16 +375,19 @@ header.site .container{max-width:1360px}
 .supply-wordmark.serif small{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:11px;letter-spacing:.06em;text-transform:none;color:#7A6158;margin-top:4px}
 
 /* Dual-row alternating marquee (supply experience) */
-.supply-marquee-dual{position:relative;overflow:hidden;background:linear-gradient(90deg,transparent,rgba(11,23,64,.03),transparent);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:clamp(24px,3vw,32px) 0;margin:clamp(24px,3vw,36px) 0}
+.supply-marquee-dual{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:clamp(20px,2.4vw,28px);background:linear-gradient(90deg,transparent,rgba(11,23,64,.03),transparent);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:clamp(22px,2.8vw,30px) 0;margin:clamp(24px,3vw,36px) 0 clamp(14px,1.8vw,18px)}
 .supply-marquee-dual::before,.supply-marquee-dual::after{content:"";position:absolute;top:0;bottom:0;width:clamp(40px,8vw,90px);z-index:2;pointer-events:none}
 .supply-marquee-dual::before{left:0;background:linear-gradient(to right,var(--grey),transparent)}
 .supply-marquee-dual::after{right:0;background:linear-gradient(to left,var(--grey),transparent)}
+.supply-disclaimer{font-size:11.5px;line-height:1.6;color:var(--muted);letter-spacing:.01em;max-width:700px;margin:0 auto;text-align:center}
 .marquee-row{display:flex;align-items:center;gap:clamp(32px,5vw,64px);white-space:nowrap;animation:marquee 40s linear infinite;width:max-content}
 .marquee-row[data-direction="forward"]{animation:marquee-forward 40s linear infinite}
 .marquee-row[data-direction="reverse"]{animation:marquee-reverse 40s linear infinite}
 .marquee-row:hover{animation-play-state:paused}
 .marquee-row img{height:36px;width:auto;max-width:140px;filter:grayscale(1);opacity:.6;transition:filter .4s,opacity .4s,transform .4s}
 .marquee-row img:hover{filter:grayscale(0);opacity:1;transform:scale(1.08)}
+.marquee-wordmark{font-family:'Manrope',sans-serif;font-weight:700;font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:#7C89A3;opacity:.75;white-space:nowrap;transition:color .3s,opacity .3s}
+.marquee-wordmark:hover{color:var(--navy);opacity:1}
 @keyframes marquee-forward{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes marquee-reverse{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 
@@ -408,6 +424,7 @@ header.site .container{max-width:1360px}
   .supply-wordmark.serif{font-size:20px}
   .marquee-row{gap:24px}
   .marquee-row img{height:28px;max-width:100px}
+  .marquee-wordmark{font-size:11.5px}
   .product-marquee-item{min-width:150px;max-width:170px}
   .product-marquee-name{font-size:12px}
 }

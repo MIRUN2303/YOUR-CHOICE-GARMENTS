@@ -272,38 +272,40 @@
     var row1 = document.getElementById('marqueeRow1');
     var row2 = document.getElementById('marqueeRow2');
     if(!row1 || !row2) return;
-    var logos = [
+    var brands = [
       {src:'assets/brands/tata.svg', alt:'Tata'},
       {src:'assets/brands/ashok-leyland.svg', alt:'Ashok Leyland'},
       {src:'assets/brands/icat-college.svg', alt:'ICAT College'},
       {src:'assets/brands/logos/tvs.png', alt:'TVS Motor'},
       {src:'assets/brands/logos/ysl.png', alt:'YSL'},
       {src:'assets/brands/logos/visteon.png', alt:'Visteon'},
-      {src:'assets/brands/logos/ashok-leyland.png', alt:'Ashok Leyland'},
-      {src:'assets/brands/logos/danke-dieu.png', alt:'Danke Dieu'},
-      {src:'assets/brands/logos/sharon-tea.png', alt:'Sharon Tea'},
-      {src:'assets/brands/logos/hunts-world.png', alt:'Hunts World'},
-      {src:'assets/brands/logos/moon-bowl.png', alt:'Moon Bowl'},
-      {src:'assets/brands/logos/wedding-pattarai.png', alt:'The Wedding Pattarai'},
-      {src:'assets/brands/logos/five-star.png', alt:'Five Star Solutions'},
-      {src:'assets/brands/logos/thrive-gym.png', alt:'Thrive Gym'},
-      {src:'assets/brands/logos/feathers-saloon.png', alt:'Feathers Saloon'},
-      {src:'assets/brands/logos/kraftcare.png', alt:'Kraftcare Car Wash'},
-      {src:'assets/brands/logos/engarde.png', alt:'En Garde Fencing'},
-      {src:'assets/brands/logos/spartanz.png', alt:'Spartanz CEG'},
-      {src:'assets/brands/logos/k-circle.png', alt:'K-Circle Strikers'},
-      {src:'assets/brands/logos/mk-model.png', alt:'MK Model Kart'},
-      {src:'assets/brands/logos/emphasis.png', alt:'Emphasis'},
+      {name:'AIDNI Express Line'},
+      {name:'Danke Dieu'},
+      {name:'Sharon Tea'},
+      {name:'Hunts World'},
+      {name:'Moon Bowl'},
+      {name:'The Wedding Pattarai'},
+      {name:'Five Star Solutions'},
+      {name:'Thrive Gym'},
+      {name:'Feathers Saloon'},
+      {name:'Kraftcare Car Wash'},
+      {name:'En Garde Fencing'},
+      {name:'Spartanz CEG'},
+      {name:'K-Circle Strikers'},
+      {name:'MK Model Kart'},
+      {name:'Emphasis'},
     ];
-    function buildSet(){
-      return logos.map(function(l){
-        return '<img src="' + l.src + '" alt="' + l.alt + '" loading="lazy" decoding="async">';
+    function buildSet(list){
+      return list.map(function(b){
+        return b.src
+          ? '<img src="' + b.src + '" alt="' + b.alt + '" loading="eager" decoding="async">'
+          : '<span class="marquee-wordmark">' + b.name + '</span>';
       }).join('');
     }
-    // Each row gets duplicated set for seamless loop
-    var set = buildSet();
-    row1.innerHTML = set + set;
-    row2.innerHTML = set + set;
+    // Each row gets duplicated set for seamless loop; row 2 starts mid-list for variety
+    var rotated = brands.slice(10).concat(brands.slice(0, 10));
+    row1.innerHTML = buildSet(brands) + buildSet(brands);
+    row2.innerHTML = buildSet(rotated) + buildSet(rotated);
   })();
 
 </script>
