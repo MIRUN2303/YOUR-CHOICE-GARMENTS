@@ -87,6 +87,12 @@ header.site .container{max-width:1360px}
 .dropdown-menu a.dd-all:hover::after{transform:translateX(5px)}
 .hamburger{display:none;background:linear-gradient(135deg,#2f5bea,#5b8cff);border:none;border-radius:10px;width:44px;height:44px;font-size:20px;cursor:pointer;color:#fff;box-shadow:0 4px 12px rgba(47,91,234,.28);transition:transform .2s,box-shadow .2s}
 .hamburger:hover,.hamburger:focus-visible{transform:scale(1.05);box-shadow:0 6px 16px rgba(47,91,234,.38)}
+@media(max-width:380px){
+  .nav{gap:12px;padding-left:16px;padding-right:16px}
+  .logo img{height:40px}
+  .logo .logo-txt strong{font-size:14px}
+  .logo .logo-txt span{font-size:9px;letter-spacing:.12em}
+}
 .mobile-menu{display:none}
 @media(max-width:1200px){
   .navlinks{display:none}
@@ -220,7 +226,15 @@ header.site .container{max-width:1360px}
 .split-media{position:relative}
 .split-media img{width:100%;border-radius:var(--radius);box-shadow:var(--shadow)}
 .split-media .stamp{position:absolute;right:-14px;bottom:-18px;background:var(--blue);color:#fff;border-radius:12px;padding:16px 20px;font-family:'Manrope';font-weight:800;font-size:15px;line-height:1.2;max-width:200px;box-shadow:0 14px 30px rgba(16,32,176,.3)}
-@media(max-width:640px){.split-media .stamp{position:static;margin-top:12px;max-width:none;display:inline-block}}
+@media(max-width:640px){
+  .split-media .stamp{position:absolute;left:0;right:0;bottom:0;margin:0;max-width:none;display:flex;align-items:baseline;gap:8px;padding:11px 14px;border-radius:0 0 var(--radius) var(--radius);font-size:13px;line-height:1.25;white-space:nowrap;box-shadow:none;overflow:hidden}
+  .split-media .stamp small{display:inline;margin-top:0;font-size:10px;letter-spacing:.04em;opacity:.85}
+}
+@media(min-width:641px) and (max-width:900px){.split-media .stamp{right:0}}
+@media(max-width:640px){
+  .section-head{gap:14px;margin-bottom:24px}
+  .section-head a{white-space:normal}
+}
 .split-media .stamp small{display:block;font-family:'Inter';font-weight:400;font-size:11px;opacity:.8;letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
 .ticks{list-style:none;margin:26px 0 30px;display:grid;gap:16px}
 .ticks li{display:flex;gap:14px;font-size:14.5px;color:#39445C;line-height:1.55}
@@ -495,7 +509,7 @@ footer .brand p{color:#8D9AB8;font-size:13px;max-width:280px;margin-top:8px}
 .f-item a{padding:0;line-height:1.55}
 .f-item-text{line-height:1.5}
 @media(max-width:560px){.f-contact{gap:8px}.f-ico{flex-basis:20px;width:20px;height:20px;border-radius:6px}.f-ico svg{width:11px;height:11px}}
-@media(max-width:1024px){.grid-4{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:641px) and (max-width:1024px){.grid-4{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}.footer-grid>*{min-width:0}footer{font-size:12px;overflow-wrap:anywhere}.footer-grid .brand img{max-width:130px}}
 
@@ -644,6 +658,7 @@ form .row label{margin-top:0}
 .divider{height:1px;background:var(--border);border:0;margin:0}
 .contact-list{list-style:none;display:grid;gap:14px}
 .contact-list li{display:flex;gap:14px;font-size:14px}
+.contact-list li>div{min-width:0;overflow-wrap:anywhere}
 .contact-list .ico{width:40px;height:40px;flex-shrink:0;border-radius:10px;background:#E9EEFD;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:16px}
 .contact-list .ico svg{width:17px;height:17px}
 .contact-list b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
@@ -688,6 +703,20 @@ form .row label{margin-top:0}
 .content-table td{padding:12px 14px;border-top:1px solid var(--border);color:#3A4356;vertical-align:top;line-height:1.6}
 .content-table th[scope="row"]{text-transform:none;letter-spacing:0;font-size:14px;width:34%;background:#fff;border-top:1px solid var(--border)}
 .content-table tr:hover td{background:#FAFBFE}
+@media(max-width:640px){
+  .table-wrap{overflow:visible;border:0;border-radius:0;background:transparent}
+  .content-table{min-width:0;font-size:14px}
+  .content-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .content-table tbody,.content-table tr{display:block}
+  .content-table tr{background:#fff;border:1px solid var(--border);border-radius:12px;margin:0 0 12px;overflow:hidden}
+  .content-table tr:hover td{background:transparent}
+  .content-table td,.content-table th[scope="row"]{display:grid;grid-template-columns:minmax(84px,32%) 1fr;gap:12px;padding:10px 14px;border-top:1px solid var(--border);width:auto !important;font-size:13.5px}
+  .content-table tr>:first-child{border-top:0}
+  .content-table td::before{content:attr(data-label);font-family:'Inter',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);line-height:1.6}
+  .content-table th[scope="row"]{display:block;background:var(--grey);font-family:'Manrope',sans-serif;font-size:13.5px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--navy)}
+  .page-split .content-table td:first-child,.page-split .content-table td:last-child{width:auto}
+  .section-navy .content-table tr{background:#fff;border-color:rgba(255,255,255,.18)}
+}
 .related{display:flex;flex-wrap:wrap;align-items:center;gap:10px;border-top:1px solid var(--border);margin-top:44px;padding-top:22px}
 .related-title{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-right:4px}
 .related a{font-size:12.5px;font-weight:600;color:var(--navy);border:1px solid var(--border);border-radius:999px;padding:7px 14px;background:#fff}
@@ -695,7 +724,7 @@ form .row label{margin-top:0}
 .article-hero{max-width:820px}
 .article-hero img{width:100%;border-radius:var(--radius);margin:22px 0 8px;aspect-ratio:16/9;object-fit:cover}
 .article-body{max-width:820px}
-@media (max-width:720px){
+@media (min-width:641px) and (max-width:720px){
  .prose p{font-size:15px}
  .content-table{font-size:13px;min-width:460px}
  .content-table th[scope="row"]{width:40%}

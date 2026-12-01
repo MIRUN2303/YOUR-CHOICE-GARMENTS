@@ -116,6 +116,16 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(bb) bb.addEventListener('click',()=>{ if(history.length>1) history.back(); else location.href='index.html'; });
   }
   const f=document.getElementById('site-footer'); if(f) f.innerHTML=footerHTML();
+  // Label table cells so wide tables stack as readable cards on mobile
+  document.querySelectorAll('.content-table').forEach(t=>{
+    const heads=[...t.querySelectorAll('thead tr:first-child th')].map(th=>th.textContent.trim());
+    if(!heads.length) return;
+    t.querySelectorAll('tbody tr').forEach(row=>{
+      [...row.children].forEach((cell,i)=>{
+        if(cell.tagName==='TD'&&heads[i]) cell.setAttribute('data-label',heads[i]);
+      });
+    });
+  });
   const mb=document.getElementById('menuBtn'), mm=document.getElementById('mobileMenu'), cm=document.getElementById('closeMenu');
   if(mb&&mm){ mb.addEventListener('click',()=>{mm.classList.add('open');mb.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';});
     if(cm) cm.addEventListener('click',()=>{mm.classList.remove('open');mb.setAttribute('aria-expanded','false');document.body.style.overflow='';});

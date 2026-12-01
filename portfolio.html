@@ -113,7 +113,7 @@
 .brand-nophoto{position:absolute;right:9px;bottom:9px;z-index:3;background:rgba(255,255,255,.95);color:var(--navy);font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;pointer-events:none}
 
 /* card body */
-.brand-body{display:flex;flex-direction:column;flex:1;gap:9px;padding:17px 17px 18px}
+.brand-body{display:flex;flex-direction:column;flex:1;gap:9px;padding:17px 17px 18px;cursor:pointer}
 .brand-id{display:flex;align-items:center;gap:11px}
 .brand-mark{width:44px;height:44px;flex-shrink:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:4px;border:1px solid var(--border);border-radius:10px;background:#fff;font-family:'Manrope',sans-serif;font-weight:800;font-size:9px;line-height:1.15;text-align:center;letter-spacing:.02em;color:var(--navy)}
 .brand-mark img{max-width:100%;max-height:100%;object-fit:contain}
@@ -407,57 +407,73 @@
         </article>
 
         <article class="brand-card" data-category="corporate">
-          <div class="brand-media brand-media--mark" data-initial="V">
-            <span class="brand-plate brand-plate--stack" aria-hidden="true"><img src="assets/brands/logos/visteon.png" alt="" loading="lazy"><b>Visteon</b></span>
+          <div class="brand-media">
+            <button class="brand-photo" type="button" data-lightbox="assets/portfolio/visteon-01.jpg" data-caption="Visteon — mint-green polo with 25 Years Visteon chest logo" aria-label="View larger photo of Visteon">
+              <img src="assets/portfolio/visteon-01.jpg" alt="Visteon mint-green corporate polo with 25 Years Visteon chest print" loading="lazy" decoding="async">
+              <span class="brand-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M21 15v6h-6"/></svg></span>
+            </button>
             <span class="brand-badge badge-corporate"><i></i>Corporate</span>
-            <span class="brand-nophoto">Photos on request</span>
+            <div class="brand-thumbs" role="group" aria-label="Visteon photos">
+              <button class="brand-thumb is-active" type="button" aria-pressed="true" aria-label="Show photo 1 of Visteon" data-src="assets/portfolio/visteon-01.jpg" data-alt="Visteon mint-green corporate polo with 25 Years Visteon chest print" data-caption="Visteon — mint-green polo with 25 Years Visteon chest logo"><img src="assets/portfolio/visteon-01.jpg" alt="" loading="lazy"></button>
+              <button class="brand-thumb" type="button" aria-pressed="false" aria-label="Show photo 2 of Visteon" data-src="assets/portfolio/visteon-02.jpg" data-alt="Visteon white corporate polo with 25 Years Visteon chest print" data-caption="Visteon — white polo with 25 Years Visteon chest logo"><img src="assets/portfolio/visteon-02.jpg" alt="" loading="lazy"></button>
+            </div>
           </div>
           <div class="brand-body">
             <div class="brand-id">
               <span class="brand-mark" aria-hidden="true" style="font-size:7.5px">VISTEON</span>
               <div><h3>Visteon</h3><p class="brand-type">Automotive electronics · corporate apparel</p></div>
             </div>
-            <p class="brand-desc">Corporate apparel supply for Visteon, a global automotive electronics corporation, through established business networks. Photos available on request.</p>
+            <p class="brand-desc">Corporate apparel supply for Visteon, a global automotive electronics corporation, through established business networks — polos branded for the company's 25-year milestone.</p>
             <div class="brand-foot">
-              <span class="brand-photo-count">Photos on request</span>
+              <span class="brand-photo-count">2 photos</span>
               <a class="brand-wa" href="https://wa.me/918220089690?text=Hi%20YCG!%20I%20need%20bulk%20corporate%20apparel%20for%20a%20technology%20company." target="_blank" rel="noopener">WhatsApp enquiry</a>
             </div>
           </div>
         </article>
 
         <article class="brand-card" data-category="corporate">
-          <div class="brand-media brand-media--mark" data-initial="T">
-            <span class="brand-plate" aria-hidden="true"><img src="assets/brands/logos/tata.svg" alt="" loading="lazy"></span>
+          <div class="brand-media">
+            <button class="brand-photo" type="button" data-lightbox="assets/portfolio/tata-motors-01.jpg" data-caption="Tata Motors — navy round-neck tee with reflective chest stripe and sleeve print" aria-label="View larger photo of Tata Group">
+              <img src="assets/portfolio/tata-motors-01.jpg" alt="Tata Motors navy round-neck uniform tee with reflective chest stripe and sleeve logo" loading="lazy" decoding="async">
+              <span class="brand-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M21 15v6h-6"/></svg></span>
+            </button>
             <span class="brand-badge badge-corporate"><i></i>Corporate</span>
-            <span class="brand-nophoto">Photos on request</span>
+            <div class="brand-thumbs" role="group" aria-label="Tata Group photos">
+              <button class="brand-thumb is-active" type="button" aria-pressed="true" aria-label="Show photo 1 of Tata Group" data-src="assets/portfolio/tata-motors-01.jpg" data-alt="Tata Motors navy round-neck uniform tee with reflective chest stripe and sleeve logo" data-caption="Tata Motors — navy round-neck tee with reflective chest stripe and sleeve print"><img src="assets/portfolio/tata-motors-01.jpg" alt="" loading="lazy"></button>
+            </div>
           </div>
           <div class="brand-body">
             <div class="brand-id">
               <span class="brand-mark" aria-hidden="true"><img src="assets/brands/logos/tata.svg" alt=""></span>
               <div><h3>Tata Group</h3><p class="brand-type">Business group · corporate apparel</p></div>
             </div>
-            <p class="brand-desc">Apparel supply for Tata group teams through extended corporate business networks. Photos available on enquiry.</p>
+            <p class="brand-desc">Apparel supply for Tata group teams through extended corporate business networks, including this Tata Motors round-neck uniform with reflective chest stripe and sleeve branding.</p>
             <div class="brand-foot">
-              <span class="brand-photo-count">Photos on request</span>
+              <span class="brand-photo-count">1 photo</span>
               <a class="brand-wa" href="https://wa.me/918220089690?text=Hi%20YCG!%20I%20need%20corporate%20apparel%20for%20a%20large%20business%20group." target="_blank" rel="noopener">WhatsApp enquiry</a>
             </div>
           </div>
         </article>
 
         <article class="brand-card" data-category="corporate">
-          <div class="brand-media brand-media--mark" data-initial="H">
-            <span class="brand-plate brand-plate--word" aria-hidden="true">HANON<small>Automotive components</small></span>
+          <div class="brand-media">
+            <button class="brand-photo" type="button" data-lightbox="assets/portfolio/hanon-systems-01.jpg" data-caption="Hanon Systems — sky-blue polo with Hanon Systems trainee chest print" aria-label="View larger photo of Hanon Corporate">
+              <img src="assets/portfolio/hanon-systems-01.jpg" alt="Hanon Systems sky-blue corporate polo with Hanon Systems trainee chest print" loading="lazy" decoding="async">
+              <span class="brand-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M21 15v6h-6"/></svg></span>
+            </button>
             <span class="brand-badge badge-corporate"><i></i>Corporate</span>
-            <span class="brand-nophoto">Photos on request</span>
+            <div class="brand-thumbs" role="group" aria-label="Hanon Corporate photos">
+              <button class="brand-thumb is-active" type="button" aria-pressed="true" aria-label="Show photo 1 of Hanon Corporate" data-src="assets/portfolio/hanon-systems-01.jpg" data-alt="Hanon Systems sky-blue corporate polo with Hanon Systems trainee chest print" data-caption="Hanon Systems — sky-blue polo with Hanon Systems trainee chest print"><img src="assets/portfolio/hanon-systems-01.jpg" alt="" loading="lazy"></button>
+            </div>
           </div>
           <div class="brand-body">
             <div class="brand-id">
               <span class="brand-mark" aria-hidden="true" style="background:#0B1740;color:#fff;font-size:8px">HANON</span>
               <div><h3>Hanon Corporate</h3><p class="brand-type">Automotive components · polo uniforms</p></div>
             </div>
-            <p class="brand-desc">Corporate polo uniform supply for Hanon, an international automotive components supplier. Bulk orders with custom embroidery. Photos available on request.</p>
+            <p class="brand-desc">Corporate polo uniform supply for Hanon, an international automotive components supplier, with trainee-branded chest print and bulk embroidery.</p>
             <div class="brand-foot">
-              <span class="brand-photo-count">Photos on request</span>
+              <span class="brand-photo-count">1 photo</span>
               <a class="brand-wa" href="https://wa.me/918220089690?text=Hi%20YCG!%20I%20need%20corporate%20polo%20uniforms." target="_blank" rel="noopener">WhatsApp enquiry</a>
             </div>
           </div>
@@ -674,19 +690,25 @@
         </article>
 
         <article class="brand-card" data-category="uniform">
-          <div class="brand-media brand-media--mark" data-initial="K">
-            <span class="brand-plate brand-plate--word" aria-hidden="true">KRAFTCARE<small>Car wash</small></span>
+          <div class="brand-media">
+            <button class="brand-photo" type="button" data-lightbox="assets/portfolio/kraftcare-01.jpg" data-caption="Kraftcare — purple polo with neon collar and cuffs and chest logo" aria-label="View larger photo of Kraftcare Car Wash">
+              <img src="assets/portfolio/kraftcare-01.jpg" alt="Kraftcare purple crew polo with neon green collar and cuffs and chest logo" loading="lazy" decoding="async">
+              <span class="brand-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M21 15v6h-6"/></svg></span>
+            </button>
             <span class="brand-badge badge-uniform"><i></i>Service uniform</span>
-            <span class="brand-nophoto">Photos on request</span>
+            <div class="brand-thumbs" role="group" aria-label="Kraftcare Car Wash photos">
+              <button class="brand-thumb is-active" type="button" aria-pressed="true" aria-label="Show photo 1 of Kraftcare Car Wash" data-src="assets/portfolio/kraftcare-01.jpg" data-alt="Kraftcare purple crew polo with neon green collar and cuffs and chest logo" data-caption="Kraftcare — purple polo with neon collar and cuffs and chest logo"><img src="assets/portfolio/kraftcare-01.jpg" alt="" loading="lazy"></button>
+              <button class="brand-thumb" type="button" aria-pressed="false" aria-label="Show photo 2 of Kraftcare Car Wash" data-src="assets/portfolio/kraftcare-02.jpg" data-alt="Kraftcare purple polo back print reading Premium Car Wash At Your Doorstep" data-caption="Kraftcare — back print reading Premium Car Wash At Your Doorstep"><img src="assets/portfolio/kraftcare-02.jpg" alt="" loading="lazy"></button>
+            </div>
           </div>
           <div class="brand-body">
             <div class="brand-id">
               <span class="brand-mark" aria-hidden="true" style="background:#0F4C75;color:#fff;font-size:8px">KRAFT<br>CARE</span>
               <div><h3>Kraftcare Car Wash</h3><p class="brand-type">Auto care · crew uniforms</p></div>
             </div>
-            <p class="brand-desc">Quick-dry, stain-resistant crew uniforms with chest and back logo prints for Kraftcare Car Wash detailing teams. Photos available on request.</p>
+            <p class="brand-desc">Quick-dry, stain-resistant crew uniforms with chest and back logo prints for Kraftcare Car Wash detailing teams.</p>
             <div class="brand-foot">
-              <span class="brand-photo-count">Photos on request</span>
+              <span class="brand-photo-count">2 photos</span>
               <a class="brand-wa" href="https://wa.me/918220089690?text=Hi%20YCG!%20I%20need%20durable%20crew%20uniforms%20like%20Kraftcare%20Car%20Wash." target="_blank" rel="noopener">WhatsApp enquiry</a>
             </div>
           </div>
@@ -1191,6 +1213,15 @@
 
   Array.prototype.forEach.call(document.querySelectorAll('.brand-photo'), function(btn){
     btn.addEventListener('click', function(){ openLightbox(btn); });
+  });
+
+  /* Clicking the card text opens the same photo, except on links and thumbnails */
+  Array.prototype.forEach.call(document.querySelectorAll('.brand-body'), function(body){
+    body.addEventListener('click', function(e){
+      if (e.target.closest('a,button')) return;
+      var btn = body.closest('.brand-card').querySelector('.brand-photo');
+      if (btn) openLightbox(btn);
+    });
   });
   lbClose.addEventListener('click', closeLightbox);
   lbPrev.addEventListener('click', function(){ step(-1); });
