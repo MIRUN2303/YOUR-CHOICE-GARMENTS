@@ -6,3 +6,5 @@ _*.webp
 
 
 *.log
+__pycache__/
+essentials/

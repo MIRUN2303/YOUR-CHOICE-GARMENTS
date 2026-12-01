@@ -18,17 +18,27 @@ function headerHTML(){
     <div class="dropdown"><a href="products.html">Products ▾</a>
       <div class="dropdown-menu">
         <a class="dd-all" href="products.html">All products</a>
-        <a href="products.html?cat=Round%20Neck">Round Neck T-Shirts</a>
-        <a href="products.html?cat=Oversized">Oversized T-Shirts</a>
-        <a href="products.html?cat=Polo">Cotton Polo T-Shirts</a>
-        <a href="products.html?cat=Performance">Performance Jerseys</a>
-        <a href="products.html?cat=Full%20Sleeve">Full Sleeve Pullovers</a>
-        <a href="products.html?cat=Hoodie">Hoodies</a>
-        <a href="products.html?cat=Sweatshirt">Sweatshirts</a>
+        <a href="tshirts.html">T-Shirts</a>
+        <a href="round-neck-t-shirts.html">Round Neck T-Shirts</a>
+        <a href="oversized-t-shirts.html">Oversized T-Shirts</a>
+        <a href="polo-t-shirts.html">Polo T-Shirts</a>
+        <a href="polyester-sports-t-shirts.html">Polyester Sports T-Shirts</a>
+        <a href="full-sleeve-t-shirts.html">Full Sleeve T-Shirts</a>
+        <a href="boys-cotton-t-shirts.html">Boys Cotton T-Shirts</a>
+        <a href="winter-wear.html">Winter Wear</a>
+        <a href="hoodies.html">Hoodies</a>
+        <a href="sweatshirts.html">Sweatshirts</a>
       </div>
     </div>
-    ${navLink('wholesale.html','Wholesale & Manufacturing')}
-    ${navLink('customisation.html','Customisation')}
+    ${navLink('wholesale.html','Wholesale')}
+    <div class="dropdown"><a href="customisation.html">Customisation ▾</a>
+      <div class="dropdown-menu">
+        <a href="customisation.html">Customisation</a>
+        <a href="custom-printed-t-shirts.html">Custom Printed T-Shirts</a>
+        <a href="private-label.html">Private Label</a>
+      </div>
+    </div>
+    ${navLink('manufacturing.html','Manufacturing')}
     ${navLink('portfolio.html','Portfolio')}
     ${navLink('blog.html','Blog')}
     ${navLink('hac.html','HAC')}
@@ -46,9 +56,10 @@ function headerHTML(){
      <a href="${window.YCG.trustseal}" target="_blank" rel="noopener" class="mq trust-link" data-mobile-img="assets/brand/indiamart-trustseal.jpg"><img src="assets/brands/indiamart-square.svg" alt="IndiaMART" style="width:22px;height:22px"><small>TrustSeal</small></a>
    </div>
    <div class="mobile-links">
-     <a href="index.html">Home</a><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="products.html">Products</a>
-     <a href="wholesale.html">Wholesale &amp; Manufacturing</a><a href="customisation.html">Customisation</a>
-     <a href="portfolio.html">Portfolio</a><a href="blog.html">Blog</a><a href="hac.html">HAC</a>
+     <a href="index.html">Home</a><a href="about.html">About Us</a><a href="products.html">Products</a>
+     <a href="tshirts.html">T-Shirts</a><a href="winter-wear.html">Winter Wear</a>
+     <a href="wholesale.html">Wholesale</a><a href="customisation.html">Customisation</a><a href="private-label.html">Private Label</a>
+     <a href="manufacturing.html">Manufacturing</a><a href="portfolio.html">Portfolio</a><a href="blog.html">Blog</a><a href="hac.html">HAC</a><a href="contact.html">Contact</a>
    </div>
    <a class="btn btn-primary" href="enquiry.html">Enquire Now</a>
    <div class="mobile-foot">Tiruppur, Tamil Nadu · +91 82200 89690</div>
@@ -63,13 +74,12 @@ function footerHTML(){
    <div class="brand">
      <img src="assets/brand/your-choice-garments-logo-transparent.png" alt="Your Choice Garments logo">
      <p>Tiruppur-based garment manufacturer and wholesale supplier. Blank, bulk, custom and private-label apparel for brands, retailers and businesses.</p>
-
    </div>
    <div><h4>Company</h4>
-     <a href="about.html">About Us</a><br><a href="wholesale.html">Wholesale &amp; Manufacturing</a><br><a href="customisation.html">Customisation</a><br><a href="portfolio.html">Brand Portfolio</a><br><a href="contact.html">Contact</a>
+     <a href="about.html">About Us</a><br><a href="manufacturing.html">Manufacturing</a><br><a href="wholesale.html">Wholesale</a><br><a href="portfolio.html">Portfolio</a><br><a href="blog.html">Blog</a><br><a href="contact.html">Contact</a>
    </div>
    <div><h4>Products</h4>
-     <a href="products.html?cat=Round%20Neck">Round Neck T-Shirts</a><br><a href="products.html?cat=Oversized">Oversized T-Shirts</a><br><a href="products.html?cat=Polo">Cotton Polo T-Shirts</a><br><a href="products.html?cat=Performance">Performance Jerseys</a><br><a href="products.html?cat=Full%20Sleeve">Full Sleeve Pullovers</a><br><a href="products.html?cat=Hoodie">Hoodies</a>
+     <a href="round-neck-t-shirts.html">Round Neck T-Shirts</a><br><a href="oversized-t-shirts.html">Oversized T-Shirts</a><br><a href="polo-t-shirts.html">Polo T-Shirts</a><br><a href="polyester-sports-t-shirts.html">Polyester Sports T-Shirts</a><br><a href="full-sleeve-t-shirts.html">Full Sleeve T-Shirts</a><br><a href="boys-cotton-t-shirts.html">Boys Cotton T-Shirts</a><br><a href="hoodies.html">Hoodies</a><br><a href="sweatshirts.html">Sweatshirts</a>
    </div>
    <div><h4>Contact</h4>
      <div class="f-contact">
@@ -86,6 +96,7 @@ function footerHTML(){
          <span class="f-item-text">${addr}</span>
        </div>
      </div>
+     <a href="wholesale-t-shirts-tamil-nadu.html">Wholesale across Tamil Nadu</a><br>
      <a href="${window.YCG.indiamart}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px"><img src="assets/brands/indiamart.svg" alt="IndiaMART" style="height:14px;width:auto"> Profile ↗</a><br>
      <a class="trust-link" href="${window.YCG.trustseal}" target="_blank" rel="noopener" data-mobile-img="assets/brand/indiamart-trustseal.jpg">IndiaMART TrustSeal ↗</a><br>
      <a href="${window.YCG.instagram}" target="_blank" rel="noopener">HAC Instagram ↗</a>

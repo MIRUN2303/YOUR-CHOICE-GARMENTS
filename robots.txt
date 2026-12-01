@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /product.html
+Disallow: /blog-post.html
+Disallow: /qrpage.html
+Disallow: /tools/
+
+Sitemap: https://your-choice-garments.vercel.app/sitemap.xml
