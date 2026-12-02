@@ -49,21 +49,28 @@ function headerHTML(){
  </div></header>
  <div class="mobile-menu" id="mobileMenu">
    <button class="close" id="closeMenu" aria-label="Close menu">✕</button>
-   <div class="mobile-quick">
-     <a href="tel:${window.YCG.phone}" class="mq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><small>Call</small></a>
-     <a href="${waLink('Hello Your Choice Garments, I would like to enquire.')}" target="_blank" rel="noopener" class="mq mq-wa"><img src="assets/whatsapp.png" alt=""><small>WhatsApp</small></a>
-     <a href="${window.YCG.indiamart}" target="_blank" rel="noopener" class="mq"><img src="assets/brands/indiamart-square.svg" alt="IndiaMART" style="width:22px;height:22px"><small>IndiaMART</small></a>
-     <a href="${window.YCG.trustseal}" target="_blank" rel="noopener" class="mq trust-link" data-mobile-img="assets/brand/indiamart-trustseal.jpg"><img src="assets/brands/indiamart-square.svg" alt="IndiaMART" style="width:22px;height:22px"><small>TrustSeal</small></a>
-   </div>
-   <div class="mobile-links">
-     <a href="index.html">Home</a><a href="about.html">About Us</a><a href="products.html">Products</a>
-     <a href="tshirts.html">T-Shirts</a><a href="winter-wear.html">Winter Wear</a>
-     <a href="wholesale.html">Wholesale</a><a href="customisation.html">Customisation</a><a href="private-label.html">Private Label</a>
-     <a href="manufacturing.html">Manufacturing</a><a href="portfolio.html">Portfolio</a><a href="blog.html">Blog</a><a href="hac.html">HAC</a><a href="contact.html">Contact</a>
-   </div>
+   <nav class="mobile-links" aria-label="Mobile">
+     <a href="index.html">Home</a>
+     <a href="about.html">About</a>
+     <button type="button" class="mobile-sub" data-sub="products">Products <span aria-hidden="true">›</span></button>
+     <a href="wholesale.html">Wholesale</a>
+     <button type="button" class="mobile-sub" data-sub="customisation">Customisation <span aria-hidden="true">›</span></button>
+     <a href="manufacturing.html">Manufacturing</a>
+     <a href="portfolio.html">Portfolio</a>
+     <a href="blog.html">Blog</a>
+     <a href="hac.html">HAC</a>
+     <a href="contact.html">Contact</a>
+   </nav>
    <a class="btn btn-primary" href="enquiry.html">Enquire Now</a>
-   <div class="mobile-foot">Tiruppur, Tamil Nadu · +91 82200 89690</div>
- </div>`;
+  </div>
+  <div class="mnav-pop" id="mnavPop" role="dialog" aria-modal="true" aria-label="Submenu" hidden>
+   <div class="mnav-backdrop" data-mnav-close></div>
+   <div class="mnav-sheet">
+    <button type="button" class="mnav-x" data-mnav-close aria-label="Close">✕</button>
+    <p class="mnav-title"></p>
+    <div class="mnav-list"></div>
+   </div>
+  </div>`;
 }
 function footerHTML(){
   const isHac = /hac\.html/i.test(location.pathname);
@@ -129,6 +136,31 @@ document.addEventListener('DOMContentLoaded',()=>{
   const mb=document.getElementById('menuBtn'), mm=document.getElementById('mobileMenu'), cm=document.getElementById('closeMenu');
   if(mb&&mm){ mb.addEventListener('click',()=>{mm.classList.add('open');mb.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';});
     if(cm) cm.addEventListener('click',()=>{mm.classList.remove('open');mb.setAttribute('aria-expanded','false');document.body.style.overflow='';});
+  }
+  // Mobile submenu popup: clones the desktop dropdown so both stay in sync
+  const pop=document.getElementById('mnavPop');
+  if(pop&&mm){
+    const list=pop.querySelector('.mnav-list'), title=pop.querySelector('.mnav-title');
+    const openPop=(key,label)=>{
+      const src=[...document.querySelectorAll('.navlinks .dropdown')].find(d=>d.querySelector('a').textContent.trim().toLowerCase().startsWith(key));
+      if(!src) return;
+      list.innerHTML=src.querySelector('.dropdown-menu').innerHTML;
+      title.textContent=label;
+      pop.hidden=false; pop.classList.add('open');
+      document.body.style.overflow='hidden';
+      pop.querySelector('.mnav-x').focus();
+    };
+    const closePop=()=>{
+      pop.classList.remove('open'); pop.hidden=true;
+      document.body.style.overflow=mm.classList.contains('open')?'hidden':'';
+      const btn=[...document.querySelectorAll('.mobile-sub')].find(b=>b.dataset.sub===pop.dataset.sub);
+      if(btn) btn.focus();
+    };
+    document.querySelectorAll('.mobile-sub').forEach(b=>{
+      b.addEventListener('click',()=>{ pop.dataset.sub=b.dataset.sub; openPop(b.dataset.sub,b.textContent.replace('›','').trim()); });
+    });
+    pop.addEventListener('click',e=>{ if(e.target.closest('[data-mnav-close]')||e.target.classList.contains('mnav-backdrop')) closePop(); });
+    pop.addEventListener('keydown',e=>{ if(e.key==='Escape') closePop(); });
   }
   // repeat marquee content until it comfortably overfills the viewport so the loop never shows a gap
   const fillMarquees=()=>{
