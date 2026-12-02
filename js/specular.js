@@ -137,7 +137,9 @@ void main(){
     const view = { width: 1, height: 1, ratio: 1 };
     const state = { spot: 0, level: 0, press: 0, ready: false };
     const auto = el.closest('.hero-ctas') && el.getAttribute('href') === 'products.html';
-    const item = { el, canvas, gl, program, u, vao, buffer, view, state, raf: 0, last: 0, visible: true };
+    const tint = el.classList.contains('btn-hero');
+    const item = { el, canvas, gl, program, u, vao, buffer, view, state, raf: 0, last: 0, visible: true,
+      lineColor: tint ? '#3D5AFE' : S.lineColor, baseColor: tint ? '#3D5AFE' : S.baseColor };
 
     const cornerRadius = () => Math.min(S.radius, view.width / 2, view.height / 2);
     const restSpot = () => {
@@ -173,8 +175,8 @@ void main(){
       const pull = 1 - Math.min(0.35 * (height / 2), Math.hypot(rx, ry)) / Math.max(Math.hypot(rx, ry), 0.0001);
       gl.uniform1f(u.uSpot, state.spot);
       gl.uniform2f(u.uEntry, rx * pull * sx, ry * pull * sy);
-      gl.uniform3fv(u.uLineColor, toRgb(S.lineColor));
-      gl.uniform3fv(u.uBaseColor, toRgb(S.baseColor));
+      gl.uniform3fv(u.uLineColor, toRgb(item.lineColor));
+      gl.uniform3fv(u.uBaseColor, toRgb(item.baseColor));
       gl.uniform1f(u.uIntensity, S.intensity * (state.level + state.press * 0.8));
       gl.uniform2f(u.uWindow, S.shineSize / 360 + state.press * 0.06, S.shineFade / 360 + 0.0001);
       gl.uniform1f(u.uThickness, S.thickness); gl.uniform1f(u.uGlow, S.glow);
