@@ -19,13 +19,19 @@
     <div>
      <p class="enq-kicker"><i></i>Quote enquiry</p>
      <h1>Tell us what you need.</h1>
-     <p class="enq-lead">One short form — sent straight to our team on WhatsApp.</p>
+     <p class="enq-lead">Choose a bulk order enquiry or a sample request - sent straight to our team on WhatsApp.</p>
     </div>
     <span class="enq-mark" aria-hidden="true">
      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4 3 6l-1 5 4 1v8h12v-8l4-1-1-5-5-2a4 4 0 0 1-8 0z"/></svg>
     </span>
    </div>
 
+   <div class="enq-switch" role="tablist" aria-label="Choose your enquiry type">
+    <button type="button" class="enq-tab active" id="tabBulk" role="tab" aria-selected="true" aria-controls="panelBulk" data-tab="bulk"><b>Bulk order enquiry</b><small>Price, MOQ and timeline</small></button>
+    <button type="button" class="enq-tab" id="tabSample" role="tab" aria-selected="false" aria-controls="panelSample" data-tab="sample"><b>Sample request</b><small>Check the quality first</small></button>
+   </div>
+
+   <div class="enq-panel" id="panelBulk" role="tabpanel" aria-labelledby="tabBulk">
    <form id="enqForm">
     <div class="enq-group"><span>01</span>Your details</div>
     <div class="row"><div><label for="ename">Name *</label><input id="ename" required name="name" autocomplete="name"></div><div><label for="ebus">Business / Brand</label><input id="ebus" name="business" autocomplete="organization"></div></div>
@@ -39,6 +45,41 @@
     <button class="btn btn-wa" type="submit">Send Enquiry on WhatsApp</button>
     <p class="form-note">You will be redirected to WhatsApp. Review the message before sending. Nothing is stored on this website.</p>
    </form>
+   </div>
+
+   <div class="enq-panel" id="panelSample" role="tabpanel" aria-labelledby="tabSample" hidden>
+    <a class="btn btn-ghost btn-sm" href="#sample-how" style="margin-top:14px">Read how sample enquiry works &darr;</a>
+    <form id="sampleForm">
+     <div class="enq-group"><span>01</span>Sample details</div>
+     <div class="row"><div><label for="sproduct">Product name *</label><input id="sproduct" name="product" required placeholder="e.g. Oversized T-Shirts"></div><div><label for="ssize">Size *</label><input id="ssize" name="size" required placeholder="e.g. M"></div></div>
+     <div class="row"><div><label for="scolour">Colour *</label><input id="scolour" name="colour" required placeholder="e.g. Navy"></div><div><label for="sqty">Sample quantity *</label><input id="sqty" name="qty" type="number" inputmode="numeric" min="1" max="999" step="1" value="1" required></div></div>
+
+     <div class="enq-group"><span>02</span>Your details</div>
+     <div class="row"><div><label for="sname">Name *</label><input id="sname" name="name" required autocomplete="name"></div><div><label for="sphone">WhatsApp number *</label><input id="sphone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" pattern="[0-9+\(\)\-\s]{7,20}" title="Enter your WhatsApp number with country or area code."></div></div>
+     <div class="row"><div><label for="slocation">Delivery location *</label><input id="slocation" name="location" required autocomplete="address-level2" placeholder="City, state, PIN"></div><div><label for="scustom">Customisation (optional)</label><input id="scustom" name="custom" placeholder="Printing, embroidery, labels..."></div></div>
+     <label class="consent"><input type="checkbox" required id="sconsent"> I consent to being contacted about this sample request.</label>
+     <button class="btn btn-wa" type="submit">Continue on WhatsApp</button>
+     <p class="form-note">Sample cost and payment details are confirmed on WhatsApp. Delivery charges are separate. Nothing is stored on this website.</p>
+    </form>
+    <details class="sample-how">
+     <summary>Read how sample enquiry works</summary>
+     <div class="sample-explain">
+      <strong>How sample charges work</strong>
+      <p>Want to check the quality before placing a bulk order? Request a physical sample.</p>
+      <ul>
+       <li>Sample charges cover manufacturing costs only. They are not intended to generate profit.</li>
+       <li>If you confirm an eligible bulk order, the sample manufacturing cost is deducted from your final invoice.</li>
+       <li>Delivery charges are calculated separately and are not included in the adjustment.</li>
+       <li>Our team confirms the exact sample cost and payment details on WhatsApp.</li>
+      </ul>
+     </div>
+    </details>
+    <div class="related" style="margin-top:22px">
+     <span class="related-title">Helpful</span>
+     <a href="products.html">Product catalogue</a>
+     <a href="wholesale.html">Wholesale process</a>
+    </div>
+   </div>
   </div>
  </div>
 </section>
@@ -81,6 +122,25 @@
 document.getElementById('enqForm').addEventListener('submit',e=>{
  e.preventDefault(); const f=new FormData(e.target);
  const msg=`Hello Your Choice Garments,\n\nQuote Enquiry\nName: ${f.get('name')}\nBusiness: ${f.get('business')}\nPhone: ${f.get('phone')}\nEmail: ${f.get('email')}\nBuyer type: ${f.get('buyer')}\nRequirement: ${f.get('req')}\nProduct interest: ${f.get('product')}\nQuantity: ${f.get('qty')}\nNotes: ${f.get('notes')}`;
+ const url=waLink(msg); const win=window.open(url,'_blank');
+ if(!win) location.href=url;
+});
+
+// Bulk / sample switch keeps whatever is already typed in each panel.
+const tabs=document.querySelectorAll('.enq-tab');
+function showTab(name){
+ tabs.forEach(t=>{const on=t.dataset.tab===name;t.classList.toggle('active',on);t.setAttribute('aria-selected',on);});
+ document.getElementById('panelBulk').hidden=name!=='bulk';
+ document.getElementById('panelSample').hidden=name!=='sample';
+}
+tabs.forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.tab)));
+const sampleParam=new URLSearchParams(location.search).get('sample');
+if(sampleParam) document.getElementById('sproduct').value=sampleParam;
+if(sampleParam||location.hash==='#sample') showTab('sample');
+
+document.getElementById('sampleForm').addEventListener('submit',e=>{
+ e.preventDefault(); const f=new FormData(e.target);
+ const msg=sampleMsg({product:f.get('product'),size:f.get('size'),colour:f.get('colour'),qty:f.get('qty'),custom:f.get('custom'),name:f.get('name'),location:f.get('location'),phone:f.get('phone')});
  const url=waLink(msg); const win=window.open(url,'_blank');
  if(!win) location.href=url;
 });

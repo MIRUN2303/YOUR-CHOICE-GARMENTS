@@ -31,7 +31,12 @@ function headerHTML(){
         <a href="sweatshirts.html">Sweatshirts</a>
       </div>
     </div>
-    ${navLink('wholesale.html','Wholesale')}
+    <div class="dropdown"><a href="wholesale.html">Wholesale <span class="caret" aria-hidden="true">▾</span></a>
+      <div class="dropdown-menu">
+        <a class="dd-all" href="wholesale.html">Wholesale overview</a>
+        <a href="enquiry.html#sample">Request a Sample</a>
+      </div>
+    </div>
     <div class="dropdown"><a href="customisation.html">Customisation <span class="caret" aria-hidden="true">▾</span></a>
       <div class="dropdown-menu">
         <a href="customisation.html">Customisation</a>
@@ -54,7 +59,7 @@ function headerHTML(){
      <a href="index.html">Home</a>
      <a href="about.html">About</a>
      <button type="button" class="mobile-sub" data-sub="products">Products <span aria-hidden="true">›</span></button>
-     <a href="wholesale.html">Wholesale</a>
+     <button type="button" class="mobile-sub" data-sub="wholesale">Wholesale <span aria-hidden="true">›</span></button>
      <button type="button" class="mobile-sub" data-sub="customisation">Customisation <span aria-hidden="true">›</span></button>
      <a href="manufacturing.html">Manufacturing</a>
      <a href="portfolio.html">Portfolio</a>
@@ -90,7 +95,7 @@ function footerHTML(){
      <p>Tiruppur-based garment manufacturer and wholesale supplier. Blank, bulk, custom and private-label apparel for brands, retailers and businesses.</p>
    </div>
    <div><h4>Company</h4>
-     <a href="about.html">About Us</a><br><a href="manufacturing.html">Manufacturing</a><br><a href="wholesale.html">Wholesale</a><br><a href="portfolio.html">Portfolio</a><br><a href="blog.html">Blog</a><br><a href="contact.html">Contact</a>
+     <a href="about.html">About Us</a><br><a href="manufacturing.html">Manufacturing</a><br><a href="wholesale.html">Wholesale</a><br><a href="enquiry.html#sample">Request a Sample</a><br><a href="enquiry.html">Wholesale Enquiry</a><br><a href="portfolio.html">Portfolio</a><br><a href="blog.html">Blog</a><br><a href="contact.html">Contact</a>
    </div>
    <div><h4>Products</h4>
      <a href="round-neck-t-shirts.html">Round Neck T-Shirts</a><br><a href="oversized-t-shirts.html">Oversized T-Shirts</a><br><a href="polo-t-shirts.html">Polo T-Shirts</a><br><a href="polyester-sports-t-shirts.html">Polyester Sports T-Shirts</a><br><a href="full-sleeve-t-shirts.html">Full Sleeve T-Shirts</a><br><a href="boys-cotton-t-shirts.html">Boys Cotton T-Shirts</a><br><a href="hoodies.html">Hoodies</a><br><a href="sweatshirts.html">Sweatshirts</a>

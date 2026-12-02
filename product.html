@@ -29,8 +29,9 @@
 .enq-product span{font-size:11.5px;color:var(--muted)}
 .enq-field{margin-bottom:14px}
 .enq-field label{display:block;font-size:12px;font-weight:600;letter-spacing:.02em;color:#3A455C;margin-bottom:6px}
-.enq-field input{width:100%;padding:12px 13px;border:1px solid var(--border);border-radius:9px;font:inherit;font-size:14px;color:var(--text);background:#fff;transition:border-color .2s,box-shadow .2s}
-.enq-field input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(16,32,176,.12)}
+.enq-field input,.enq-field textarea{width:100%;padding:12px 13px;border:1px solid var(--border);border-radius:9px;font:inherit;font-size:14px;color:var(--text);background:#fff;transition:border-color .2s,box-shadow .2s}
+.enq-field textarea{resize:vertical}
+.enq-field input:focus,.enq-field textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(16,32,176,.12)}
 .enq-field input:user-invalid{border-color:var(--red)}
 .enq-submit{width:100%;margin-top:4px}
 .enq-note{font-size:11px;color:var(--muted);text-align:center;margin:10px 0 0;line-height:1.5}
@@ -71,6 +72,40 @@
   </div>
 </div>
 
+<div class="enq" id="sampleModal" hidden>
+  <div class="enq-backdrop" data-sample-close></div>
+  <div class="enq-dialog" role="dialog" aria-modal="true" aria-labelledby="sampleTitle">
+    <button class="enq-close" type="button" data-sample-close aria-label="Close sample request">&times;</button>
+    <p class="eyebrow">Request a sample</p>
+    <h2 id="sampleTitle">Try before you commit</h2>
+    <div class="sample-explain">
+      <strong>How sample charges work</strong>
+      <p>Want to check the quality before placing a bulk order? Request a physical sample.</p>
+      <ul>
+        <li>Sample charges cover manufacturing costs only. They are not intended to generate profit.</li>
+        <li>If you confirm an eligible bulk order, the sample manufacturing cost is deducted from your final invoice.</li>
+        <li>Delivery charges are calculated separately and are not included in the adjustment.</li>
+        <li>Our team confirms the exact sample cost and payment details on WhatsApp.</li>
+      </ul>
+    </div>
+    <div class="enq-product">
+      <img id="sampleImg" src="" alt="" width="52" height="52">
+      <div><strong id="sampleName"></strong><span id="sampleCode"></span></div>
+    </div>
+    <form id="sampleForm">
+      <div class="enq-field"><label for="smpName">Your name</label><input id="smpName" name="name" type="text" autocomplete="name" maxlength="60" required placeholder="e.g. Arun Kumar"></div>
+      <div class="enq-field"><label for="smpPhone">WhatsApp number</label><input id="smpPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+\(\)\-\s]{7,20}" title="Enter your WhatsApp number with country or area code." placeholder="e.g. +91 98765 43210"></div>
+      <div class="enq-field"><label for="smpSize">Size</label><input id="smpSize" name="size" type="text" maxlength="20" required placeholder="e.g. M"></div>
+      <div class="enq-field"><label for="smpColour">Colour</label><input id="smpColour" name="colour" type="text" maxlength="40" required placeholder="e.g. Navy"></div>
+      <div class="enq-field"><label for="smpQty">Sample quantity</label><input id="smpQty" name="qty" type="number" inputmode="numeric" min="1" max="999" step="1" value="1" required></div>
+      <div class="enq-field"><label for="smpCustom">Customisation (optional)</label><textarea id="smpCustom" name="custom" rows="2" maxlength="300" placeholder="Printing, embroidery, labels or packaging"></textarea></div>
+      <div class="enq-field"><label for="smpPlace">Delivery location</label><input id="smpPlace" name="location" type="text" autocomplete="address-level2" maxlength="120" required placeholder="City, state, PIN"></div>
+      <button class="btn btn-wa enq-submit" type="submit">Continue on WhatsApp</button>
+      <p class="enq-note">Sample cost and payment details are confirmed on WhatsApp. Delivery charges are separate.</p>
+    </form>
+  </div>
+</div>
+
 <div id="site-footer"></div>
 <script>
 function swapImg(el,src){document.getElementById('mainImg').src=src;document.querySelectorAll('.gallery-thumbs img').forEach(i=>i.classList.remove('active'));el.classList.add('active');}
@@ -89,6 +124,7 @@ document.addEventListener('DOMContentLoaded',()=>{
        ${p.gallery&&p.gallery.length>1?`<div class="gallery-thumbs">${p.gallery.map((g,idx)=>`<img src="${g}" alt="${p.name} view ${idx+1}" class="${idx===0?'active':''}" onclick="swapImg(this,'${g}')">`).join('')}</div>`:''}
        <p class="form-note">Photographs show the product style. More views available on request.</p>
        <div class="p-ctas p-ctas--mobile"><a class="btn btn-wa" href="${waLink(fallbackMsg)}" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+       <a class="btn btn-primary" href="enquiry.html?sample=${encodeURIComponent(p.name)}#sample" data-sample>Request a Sample</a>
        <a class="btn btn-ghost" href="enquiry.html">Enquire Now</a></div>
      </div>
      <div>
@@ -97,6 +133,7 @@ document.addEventListener('DOMContentLoaded',()=>{
        <p class="badge" style="margin-top:6px">Product code ${p.code}</p>
         <p class="p-desc">${p.desc} Available specifications are confirmed against your requirement — share the details below and we will respond with options and a quotation.</p>
        <div class="p-ctas p-ctas--desktop"><a class="btn btn-wa" href="${waLink(fallbackMsg)}" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+       <a class="btn btn-primary" href="enquiry.html?sample=${encodeURIComponent(p.name)}#sample" data-sample>Request a Sample</a>
        <a class="btn btn-ghost" href="enquiry.html">Enquire Now</a></div>
        <dl class="specs">
          <div><dt>Fabric / composition</dt><dd>Enquire for details</dd></div>
@@ -196,6 +233,79 @@ document.addEventListener('DOMContentLoaded',()=>{
       'Name: '+name+'\n'+
       'Enquiring from: '+place+'\n\n'+
       'Please share the price, MOQ and lead time.';
+    var url=waLink(text);
+    var win=window.open(url,'_blank');
+    if(!win) window.location.href=url;
+    closeModal();
+  });
+})();
+</script>
+<script>
+(function(){
+  var modal=document.getElementById('sampleModal');
+  if(!modal) return;
+  var dialog=modal.querySelector('.enq-dialog');
+  var form=document.getElementById('sampleForm');
+  var nameInput=document.getElementById('smpName');
+  var phoneInput=document.getElementById('smpPhone');
+  var sizeInput=document.getElementById('smpSize');
+  var colourInput=document.getElementById('smpColour');
+  var qtyInput=document.getElementById('smpQty');
+  var placeInput=document.getElementById('smpPlace');
+  var lastFocus=null;
+
+  function openModal(p,trigger){
+    lastFocus=trigger||document.activeElement;
+    document.getElementById('sampleName').textContent=p.name;
+    document.getElementById('sampleCode').textContent='Product code '+p.code;
+    var img=document.getElementById('sampleImg');
+    img.src=p.img||'';img.alt=p.name;
+    modal.hidden=false;
+    document.body.style.overflow='hidden';
+    nameInput.focus();
+  }
+  function closeModal(){
+    modal.hidden=true;
+    document.body.style.overflow='';
+    if(lastFocus)lastFocus.focus();
+  }
+
+  document.getElementById('detail').addEventListener('click',function(e){
+    var a=e.target.closest('a[data-sample]');
+    if(!a||!window.YCG_PRODUCT) return;
+    e.preventDefault();
+    openModal(window.YCG_PRODUCT,a);
+  });
+  modal.addEventListener('click',function(e){
+    if(e.target.closest('[data-sample-close]')) closeModal();
+  });
+  document.addEventListener('keydown',function(e){
+    if(modal.hidden) return;
+    if(e.key==='Escape'){closeModal();return;}
+    if(e.key==='Tab'){
+      var f=dialog.querySelectorAll('button,input,textarea,a[href]');
+      var first=f[0],last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    }
+  });
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var p=window.YCG_PRODUCT;
+    if(!p) return;
+    var size=sizeInput.value.trim(), colour=colourInput.value.trim();
+    var qty=qtyInput.value.trim(), place=placeInput.value.trim();
+    sizeInput.setCustomValidity(size?'':'Please enter the size you want.');
+    colourInput.setCustomValidity(colour?'':'Please enter the colour you want.');
+    qtyInput.setCustomValidity(qty&&Number(qty)>0?'':'Please enter the sample quantity.');
+    placeInput.setCustomValidity(place?'':'Please enter the delivery location.');
+    if(!form.reportValidity()) return;
+    var text=sampleMsg({
+      product:p.name, id:p.code, size:size, colour:colour, qty:qty,
+      custom:document.getElementById('smpCustom').value.trim(),
+      name:nameInput.value.trim(), location:place, phone:phoneInput.value.trim()
+    });
     var url=waLink(text);
     var win=window.open(url,'_blank');
     if(!win) window.location.href=url;

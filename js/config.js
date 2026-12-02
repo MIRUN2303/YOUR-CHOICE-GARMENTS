@@ -16,3 +16,19 @@ window.YCG = {
   maps: "https://www.google.com/maps/dir/?api=1&destination=11.1187068,77.3221267"
 };
 function waLink(msg){ return "https://wa.me/"+window.YCG.whatsapp.replace(/\D/g,'')+"?text="+encodeURIComponent(msg); }
+function sampleMsg(d){
+  return "Hello Your Choice Garments,\n\n"+
+  "I would like to request a product sample.\n\n"+
+  "Product: "+(d.product||"")+"\n"+
+  "Product ID: "+(d.id||"N/A")+"\n"+
+  "Size: "+(d.size||"")+"\n"+
+  "Colour: "+(d.colour||"")+"\n"+
+  "Quantity: "+(d.qty||"1")+"\n"+
+  "Customisation: "+(d.custom||"None")+"\n"+
+  "Customer Name: "+(d.name||"")+"\n"+
+  "Delivery Location: "+(d.location||"")+"\n"+
+  "WhatsApp Number: "+(d.phone||"")+"\n\n"+
+  "Please confirm the sample manufacturing cost and payment details.\n\n"+
+  "I understand that eligible sample manufacturing costs will be adjusted against my final bulk order invoice if I proceed with the bulk order.\n\n"+
+  "Thank you.";
+}
