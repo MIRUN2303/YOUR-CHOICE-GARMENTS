@@ -1,5 +1,43 @@
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+/* Hide the hero CTAs until Inter is really applied, so the label never reflows mid-intro. */
+(function(){
+  var d=document.documentElement, done=false;
+  d.classList.add('fonts-wait');
+  function go(){ if(done) return; done=true; d.classList.remove('fonts-wait'); }
+  function textWidth(el){
+    var n=el.querySelector('.specular-label')||el.firstChild;
+    if(!n) return -1;
+    var r=document.createRange(); r.selectNodeContents(n);
+    return r.getBoundingClientRect().width;
+  }
+  function start(){
+    if(!document.body){ requestAnimationFrame(start); return; }
+    var btns=[].slice.call(document.querySelectorAll('.hero-ctas .btn'));
+    if(!btns.length) return go();
+    /* Same text/weight in the label's declared fallback: widths only differ once Inter is on. */
+    var probes=btns.map(function(el){
+      var cs=getComputedStyle(el), s=document.createElement('span');
+      s.textContent=el.textContent;
+      s.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font-family:system-ui,sans-serif;font-weight:'+cs.fontWeight+';font-size:'+cs.fontSize+';letter-spacing:'+cs.letterSpacing;
+      document.body.appendChild(s); return s;
+    });
+    (function wait(){
+      if(done) return;
+      var ok=true;
+      for(var i=0;i<btns.length;i++){
+        var w=textWidth(btns[i]), p=probes[i].getBoundingClientRect().width;
+        if(w<0 || Math.abs(w-p)<0.5) ok=false;
+      }
+      if(ok) return go();
+      if(performance.now()>2500) return go();
+      requestAnimationFrame(wait);
+    })();
+  }
+  requestAnimationFrame(start);
+})();
+</script>
 <title>T-Shirt Manufacturer in Tiruppur | Your Choice Garments</title>
 <meta name="description" content="Tiruppur garment manufacturer for wholesale and bulk orders: T-shirts, polos, oversized tees, hoodies. Custom printing and private label. Request a quote.">
 <meta name="robots" content="index,follow">
@@ -22,7 +60,8 @@
 <script defer src="js/config.js"></script><script defer src="js/products.js"></script><script defer src="js/common.js"></script><script defer src="js/specular.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="assets/brand/favicon-white.png"><link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png"></head><body>
+<link rel="icon" type="image/png" href="assets/brand/favicon-white.png"><link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+</head><body>
 <div id="site-header"></div>
 
 <!-- HERO SLIDESHOW -->
