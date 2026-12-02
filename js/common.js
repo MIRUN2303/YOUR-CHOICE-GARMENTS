@@ -1,5 +1,6 @@
 function navLink(href,label){
-  const active = location.pathname.endsWith(href) ? ' class="active"' : '';
+  const page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+  const active = page===href ? ' class="active"' : '';
   return `<a href="${href}"${active}>${label}</a>`;
 }
 function headerHTML(){
@@ -15,7 +16,7 @@ function headerHTML(){
   <nav class="navlinks" aria-label="Primary">
     ${navLink('index.html','Home')}
     ${navLink('about.html','About')}
-    <div class="dropdown"><a href="products.html">Products ▾</a>
+    <div class="dropdown"><a href="products.html">Products <span class="caret" aria-hidden="true">▾</span></a>
       <div class="dropdown-menu">
         <a class="dd-all" href="products.html">All products</a>
         <a href="tshirts.html">T-Shirts</a>
@@ -31,7 +32,7 @@ function headerHTML(){
       </div>
     </div>
     ${navLink('wholesale.html','Wholesale')}
-    <div class="dropdown"><a href="customisation.html">Customisation ▾</a>
+    <div class="dropdown"><a href="customisation.html">Customisation <span class="caret" aria-hidden="true">▾</span></a>
       <div class="dropdown-menu">
         <a href="customisation.html">Customisation</a>
         <a href="custom-printed-t-shirts.html">Custom Printed T-Shirts</a>
@@ -122,6 +123,18 @@ function footerHTML(){
 }
 document.addEventListener('DOMContentLoaded',()=>{
   const h=document.getElementById('site-header'); if(h) h.innerHTML=headerHTML();
+  // Highlight current page in both navs, and its dropdown parent in the header
+  const page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+  document.querySelectorAll('.navlinks a,.mobile-menu a').forEach(a=>{
+    if((a.getAttribute('href')||'').toLowerCase()===page) a.classList.add('active');
+  });
+  document.querySelectorAll('.navlinks .dropdown').forEach(d=>{
+    if(d.querySelector('.dropdown-menu a.active')) d.querySelector(':scope>a').classList.add('active');
+  });
+  document.querySelectorAll('.mobile-sub').forEach(b=>{
+    const dd=[...document.querySelectorAll('.navlinks .dropdown')].find(x=>x.querySelector(':scope>a').textContent.trim().toLowerCase().startsWith(b.dataset.sub));
+    if(dd&&dd.querySelector('.dropdown-menu a.active')) b.classList.add('active');
+  });
   // Back button on every page except home: fixed circular arrow, no layout shift
   if(h && !/(^\/$|\/index\.html$)/.test(location.pathname)){
     h.insertAdjacentHTML('afterend','<button class="back-fab" id="backBtn" type="button" aria-label="Go back to previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>');
