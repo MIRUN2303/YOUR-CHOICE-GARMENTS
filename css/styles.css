@@ -1049,4 +1049,4 @@ a{transition:color .18s ease}
 .section-navy a:not([class]):hover,
 .section-navy .prose a:hover,
 footer a:not([class]):hover,
-.topbar a:hover,.page-hero a:hover,.hero a:hover,.hac-hero a:hover{color:#fff;font-style:italic}
+.topbar a:not(.im-chip):hover,.page-hero a:not(.btn):hover,.hero a:not(.btn):hover,.hac-hero a:not(.btn):hover{color:#fff;font-style:italic}
