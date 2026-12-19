@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://www.ycgarments.in/assets/manufacturing/production-floor/unit-overview.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="assets/manufacturing/production-floor/unit-overview.jpg" fetchpriority="high">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Garment Sourcing Guides","description":"Guides on wholesale T-shirt buying, GSM, private label, oversized manufacturing and the Tiruppur garment industry.","url":"https://www.ycgarments.in/blog","image":"https://www.ycgarments.in/assets/manufacturing/production-floor/unit-overview.jpg","mainEntity":{"@id":"https://www.ycgarments.in/blog#itemlist"}},{"@type":"ItemList","@id":"https://www.ycgarments.in/blog#itemlist","name":"Garment Sourcing Guides","itemListElement":[{"@type":"ListItem","position":1,"url":"https://www.ycgarments.in/blog-tiruppur-garment-industry-buyers-guide"},{"@type":"ListItem","position":2,"url":"https://www.ycgarments.in/blog-buy-wholesale-t-shirts-from-tiruppur"},{"@type":"ListItem","position":3,"url":"https://www.ycgarments.in/blog-hoodie-sweatshirt-wholesale-tiruppur"},{"@type":"ListItem","position":4,"url":"https://www.ycgarments.in/blog-tshirt-gsm-fabric-guide-bulk-orders"},{"@type":"ListItem","position":5,"url":"https://www.ycgarments.in/blog-blank-custom-private-label-tshirts-order-types"},{"@type":"ListItem","position":6,"url":"https://www.ycgarments.in/blog-private-label-clothing-tiruppur-start-your-brand"},{"@type":"ListItem","position":7,"url":"https://www.ycgarments.in/blog-oversized-t-shirt-manufacturing-checklist"},{"@type":"ListItem","position":8,"url":"https://www.ycgarments.in/blog-corporate-polo-t-shirts-bulk-order-guide"},{"@type":"ListItem","position":9,"url":"https://www.ycgarments.in/blog-psg-products-expo-2026"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.ycgarments.in/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.ycgarments.in/blog"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Garment Sourcing Guides","description":"Guides on wholesale T-shirt buying, GSM, private label, oversized manufacturing and the Tiruppur garment industry.","url":"https://www.ycgarments.in/blog","image":"https://www.ycgarments.in/assets/manufacturing/production-floor/unit-overview.jpg","mainEntity":{"@id":"https://www.ycgarments.in/blog#itemlist"}},{"@type":"ItemList","@id":"https://www.ycgarments.in/blog#itemlist","name":"Garment Sourcing Guides","itemListElement":[{"@type":"ListItem","position":1,"url":"https://www.ycgarments.in/blog-hoodie-sweatshirt-wholesale-tiruppur"},{"@type":"ListItem","position":2,"url":"https://www.ycgarments.in/blog-psg-products-expo-2026"},{"@type":"ListItem","position":3,"url":"https://www.ycgarments.in/blog-tiruppur-garment-industry-buyers-guide"},{"@type":"ListItem","position":4,"url":"https://www.ycgarments.in/blog-buy-wholesale-t-shirts-from-tiruppur"},{"@type":"ListItem","position":5,"url":"https://www.ycgarments.in/blog-tshirt-gsm-fabric-guide-bulk-orders"},{"@type":"ListItem","position":6,"url":"https://www.ycgarments.in/blog-blank-custom-private-label-tshirts-order-types"},{"@type":"ListItem","position":7,"url":"https://www.ycgarments.in/blog-private-label-clothing-tiruppur-start-your-brand"},{"@type":"ListItem","position":8,"url":"https://www.ycgarments.in/blog-oversized-t-shirt-manufacturing-checklist"},{"@type":"ListItem","position":9,"url":"https://www.ycgarments.in/blog-corporate-polo-t-shirts-bulk-order-guide"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.ycgarments.in/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.ycgarments.in/blog"}]}]}</script>
 <link rel="stylesheet" href="css/styles.css">
 <script defer src="js/config.js"></script><script defer src="js/common.js"></script><script defer src="js/specular.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,11 +24,15 @@
  <p class="eyebrow">Blog</p>
  <h1>Garment Sourcing Guides</h1>
  <p>Practical guides for brands, retailers and businesses buying garments from Tiruppur. Fabric, fit, printing, sizing and bulk ordering, explained simply.</p>
+ <div style="margin-top:22px;max-width:560px">
+  <input id="blogSearch" type="search" placeholder="Search blog topics: GSM, hoodie, private label, email…" aria-label="Search blog topics" autocomplete="off" style="width:100%;padding:13px 16px;border:0;border-radius:9px;font:inherit;font-size:15px;color:var(--navy)">
+ </div>
+ <p id="blogSearchStatus" aria-live="polite" style="margin-top:10px;font-size:13px;min-height:18px"></p>
 </div></section>
 
 <section class="section">
  <div class="container">
-  <p style="max-width:760px;margin:0 0 24px;color:var(--muted)">Start with the Tiruppur garment industry guide and our step-by-step wholesale T-shirt ordering guide. If you already know the product, go straight to the hoodie and sweatshirt wholesale guide, the T-shirt GSM and fabric guide, or the guides on private label, oversized and corporate polo orders.</p>
+  <p style="max-width:760px;margin:0 0 24px;color:var(--muted)">Newest guides first. Start with the hoodie and sweatshirt wholesale guide, then browse sourcing, fabric, private label, oversized and corporate polo guides. Use the search box to find a topic, garment, filename or contact detail anywhere in the guides.</p>
   <nav aria-label="Filter guides by category" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px">
    <a class="btn btn-ghost btn-sm" href="blog">All guides</a>
    <a class="btn btn-ghost btn-sm" href="blog?category=sourcing">Sourcing</a>
@@ -41,56 +45,103 @@
    <a class="btn btn-ghost btn-sm" href="blog?category=event">Event</a>
   </nav>
   <div class="product-grid">
-   <article class="pcard" data-cat="sourcing">
-    <a class="thumb" href="blog-tiruppur-garment-industry-buyers-guide"><img src="assets/manufacturing/production-floor/unit-overview.jpg" alt="Garment production floor in Tiruppur, Tamil Nadu, with stitching lines and fabric bundles" width="1280" height="720" fetchpriority="high" title="Tiruppur garment industry production floor at a knitwear manufacturer in Tamil Nadu, India"></a>
-    <div class="body"><div><h3><a href="blog-tiruppur-garment-industry-buyers-guide">Tiruppur Garment Industry: Why Buyers Source Knitwear from Tiruppur</a></h3><p style="font-size:12px;color:var(--muted);margin:4px 0"><a href="blog?category=sourcing">Sourcing guide</a> · <time datetime="2026-11-30">30 November 2026</time></p></div>
-    <p>Why buyers source T-shirts and knitwear from Tiruppur, what the local ecosystem includes, and how to verify a manufacturer before bulk orders.</p></div>
-   </article>
-   <article class="pcard" data-cat="sourcing">
-    <a class="thumb" href="blog-buy-wholesale-t-shirts-from-tiruppur"><img src="assets/manufacturing/production-floor/production-line.jpg" alt="T-shirt production line at a wholesale garment manufacturer in Tiruppur, Tamil Nadu" width="1280" height="720" loading="lazy" decoding="async" title="Wholesale T-shirt production line at a garment manufacturer in Tiruppur, Tamil Nadu, India"></a>
-    <div class="body"><div><h3><a href="blog-buy-wholesale-t-shirts-from-tiruppur">How to Buy Wholesale T-Shirts from Tiruppur: Step by Step</a></h3><p style="font-size:12px;color:var(--muted);margin:4px 0"><a href="blog?category=sourcing">Sourcing guide</a> · <time datetime="2026-11-30">30 November 2026</time></p></div>
-    <p>Prepare a brief, approve a sample, compare quotations and plan a repeatable bulk T-shirt order from a Tiruppur manufacturer.</p></div>
-   </article>
-   <article class="pcard" data-cat="winter">
-    <a class="thumb" href="blog-hoodie-sweatshirt-wholesale-tiruppur"><img src="assets/blog/hoodie-wholesale-tiruppur-buyers-guide.webp" alt="Hoodie wholesale from Tiruppur, Tamil Nadu: fabric, GSM, MOQ and how to order guide" width="1200" height="960" loading="lazy" decoding="async" title="Hoodie wholesale from Tiruppur, Tamil Nadu: fabric, GSM, MOQ and ordering guide"></a>
+   <article class="pcard" data-cat="winter" data-date="2026-12-19" data-rank="1">
+    <a class="thumb" href="blog-hoodie-sweatshirt-wholesale-tiruppur"><img src="assets/blog/hoodie-wholesale-tiruppur-buyers-guide.webp" alt="Hoodie wholesale from Tiruppur, Tamil Nadu: fabric, GSM, MOQ and how to order guide" width="1200" height="960" fetchpriority="high" title="Hoodie wholesale from Tiruppur, Tamil Nadu: fabric, GSM, MOQ and ordering guide"></a>
     <div class="body"><div><h3><a href="blog-hoodie-sweatshirt-wholesale-tiruppur">Hoodie &amp; Sweatshirt Wholesale from Tiruppur: Fabric, GSM, MOQ and How to Order</a></h3><p style="font-size:12px;color:var(--muted);margin:4px 0"><a href="blog?category=winter">Winter wear</a> · <time datetime="2026-12-19">19 December 2026</time></p></div>
     <p>Buying hoodies or sweatshirts wholesale from Tiruppur? Learn about fleece types, GSM, MOQ, customisation and the ordering process, from a manufacturer.</p></div>
    </article>
-   <article class="pcard" data-cat="fabric">
-    <a class="thumb" href="blog-tshirt-gsm-fabric-guide-bulk-orders"><img src="assets/blog/blog-4.jpg" alt="Plain white cotton T-shirt worn to show fabric weight and drape for a bulk order" width="800" height="800" loading="lazy" decoding="async" title="T-shirt fabric weight and GSM guide for bulk orders from a Tiruppur manufacturer"></a>
-    <div class="body"><div><h3><a href="blog-tshirt-gsm-fabric-guide-bulk-orders">T-Shirt GSM and Fabric Guide for Bulk Orders</a></h3><p style="font-size:12px;color:var(--muted);margin:4px 0"><a href="blog?category=fabric">Fabric guide</a> · <time datetime="2026-11-30">30 November 2026</time></p></div>
-    <p>What GSM means for T-shirts, how cotton, polycotton and polyester differ, and what to confirm on a sample before a bulk order.</p></div>
-   </article>
-   <article class="pcard" data-cat="order-types">
-    <a class="thumb" href="blog-blank-custom-private-label-tshirts-order-types"><img src="assets/products/custom-printed/custom-printed-tee-black.jpg" alt="Custom printed black T-shirt with floral artwork, made for a bulk clothing order in Tiruppur" width="900" height="1125" loading="lazy" decoding="async" title="Custom printed T-shirt for a bulk order from a garment manufacturer in Tiruppur, Tamil Nadu"></a>
-    <div class="body"><div><h3><a href="blog-blank-custom-private-label-tshirts-order-types">Blank, Custom or Private Label T-Shirts: Which Order Type Fits?</a></h3><p style="font-size:12px;color:var(--muted);margin:4px 0"><a href="blog?category=order-types">Order types</a> · <time datetime="2026-11-30">30 November 2026</time></p></div>
-    <p>Unsure whether to order blank T-shirts, custom-printed tees or private label? Compare the three order types, what drives cost and who each suits.</p></div>
-   </article>
-   <article class="pcard" data-cat="private-label">
-    <a class="thumb" href="blog-private-label-clothing-tiruppur-start-your-brand"><img src="assets/products/t-shirts/regular-fit-tee-navy.jpg" alt="Plain navy T-shirt ready for a private label order from a Tiruppur clothing manufacturer" width="900" height="1125" loading="lazy" decoding="async" title="Plain T-shirt for a private label clothing order from a manufacturer in Tiruppur, Tamil Nadu"></a>
-    <div class="body"><div><h3><a href="blog-private-label-clothing-tiruppur-start-your-brand">Private Label Clothing Manufacturer in Tiruppur: How to Start Your Brand</a></h3><p style="font-size:12px;color:var(--muted);margin:4px 0"><a href="blog?category=private-label">Private label</a> · <time datetime="2026-11-30">30 November 2026</time></p></div>
-    <p>How private label manufacturing works in Tiruppur: what to prepare, labels, tags, packaging, samples and how a first order runs.</p></div>
-   </article>
-   <article class="pcard" data-cat="product">
-    <a class="thumb" href="blog-oversized-t-shirt-manufacturing-checklist"><img src="assets/products/oversized/oversized-tee-black.jpg" alt="Black oversized T-shirt with a relaxed fit, made in bulk by a Tiruppur manufacturer" width="900" height="1125" loading="lazy" decoding="async" title="Oversized T-shirt for a bulk order from an oversized T-shirt manufacturer in Tiruppur, Tamil Nadu"></a>
-    <div class="body"><div><h3><a href="blog-oversized-t-shirt-manufacturing-checklist">Oversized T-Shirt Manufacturers in Tiruppur: What to Check Before Bulk</a></h3><p style="font-size:12px;color:var(--muted);margin:4px 0"><a href="blog?category=product">Product guide</a> · <time datetime="2026-11-30">30 November 2026</time></p></div>
-    <p>Planning an oversized T-shirt line? Check fit reference, fabric weight, shrinkage, print placement and sizes before bulk production.</p></div>
-   </article>
-   <article class="pcard" data-cat="corporate">
-    <a class="thumb" href="blog-corporate-polo-t-shirts-bulk-order-guide"><img src="assets/products/polo/polo-tee-navy-pocket.jpg" alt="Navy corporate polo T-shirt with a pocket, suitable for a company uniform order" width="900" height="1125" loading="lazy" decoding="async" title="Corporate polo T-shirt for a bulk uniform order from a manufacturer in Tiruppur, Tamil Nadu"></a>
-    <div class="body"><div><h3><a href="blog-corporate-polo-t-shirts-bulk-order-guide">Corporate Polo T-Shirts in Bulk: Logo, Fabric and Size Planning</a></h3><p style="font-size:12px;color:var(--muted);margin:4px 0"><a href="blog?category=corporate">Corporate guide</a> · <time datetime="2026-11-30">30 November 2026</time></p></div>
-    <p>How companies order corporate polo T-shirts in bulk: choose fabric, logo method, placement and size breakup with a Tiruppur manufacturer.</p></div>
-   </article>
-   <article class="pcard" data-cat="event">
+   <article class="pcard" data-cat="event" data-date="2026-12-08" data-rank="2">
     <a class="thumb" href="blog-psg-products-expo-2026"><img src="assets/blog/psg-expo-2026-stall-e25.jpg" alt="Your Choice Garments stall E-25 at PSG Products Expo 2026, CODISSIA Coimbatore" width="1200" height="800" loading="lazy" decoding="async" title="Your Choice Garments stall E-25 at PSG Products Expo 2026, CODISSIA"></a>
     <div class="body"><div><h3><a href="blog-psg-products-expo-2026">PSG Products Expo 2026, Coimbatore: Meet Us at Stall E-25</a></h3><p style="font-size:12px;color:var(--muted);margin:4px 0"><a href="blog?category=event">Event</a> · <time datetime="2026-12-08">8 December 2026</time></p></div>
     <p>Visit Stall E-25 at PSG Products Expo 2026, CODISSIA, Coimbatore from 9 to 13 December. See garment samples and discuss wholesale, custom or private label orders.</p></div>
    </article>
+   <article class="pcard" data-cat="sourcing" data-date="2026-11-30" data-rank="3">
+    <a class="thumb" href="blog-tiruppur-garment-industry-buyers-guide"><img src="assets/manufacturing/production-floor/unit-overview.jpg" alt="Garment production floor in Tiruppur, Tamil Nadu, with stitching lines and fabric bundles" width="1280" height="720" loading="lazy" decoding="async" title="Tiruppur garment industry production floor at a knitwear manufacturer in Tamil Nadu, India"></a>
+    <div class="body"><div><h3><a href="blog-tiruppur-garment-industry-buyers-guide">Tiruppur Garment Industry: Why Buyers Source Knitwear from Tiruppur</a></h3><p style="font-size:12px;color:var(--muted);margin:4px 0"><a href="blog?category=sourcing">Sourcing guide</a> · <time datetime="2026-11-30">30 November 2026</time></p></div>
+    <p>Why buyers source T-shirts and knitwear from Tiruppur, what the local ecosystem includes, and how to verify a manufacturer before bulk orders.</p></div>
+   </article>
+   <article class="pcard" data-cat="sourcing" data-date="2026-11-30" data-rank="4">
+    <a class="thumb" href="blog-buy-wholesale-t-shirts-from-tiruppur"><img src="assets/manufacturing/production-floor/production-line.jpg" alt="T-shirt production line at a wholesale garment manufacturer in Tiruppur, Tamil Nadu" width="1280" height="720" loading="lazy" decoding="async" title="Wholesale T-shirt production line at a garment manufacturer in Tiruppur, Tamil Nadu, India"></a>
+    <div class="body"><div><h3><a href="blog-buy-wholesale-t-shirts-from-tiruppur">How to Buy Wholesale T-Shirts from Tiruppur: Step by Step</a></h3><p style="font-size:12px;color:var(--muted);margin:4px 0"><a href="blog?category=sourcing">Sourcing guide</a> · <time datetime="2026-11-30">30 November 2026</time></p></div>
+    <p>Prepare a brief, approve a sample, compare quotations and plan a repeatable bulk T-shirt order from a Tiruppur manufacturer.</p></div>
+   </article>
+   <article class="pcard" data-cat="fabric" data-date="2026-11-30" data-rank="5">
+    <a class="thumb" href="blog-tshirt-gsm-fabric-guide-bulk-orders"><img src="assets/blog/blog-4.jpg" alt="Plain white cotton T-shirt worn to show fabric weight and drape for a bulk order" width="800" height="800" loading="lazy" decoding="async" title="T-shirt fabric weight and GSM guide for bulk orders from a Tiruppur manufacturer"></a>
+    <div class="body"><div><h3><a href="blog-tshirt-gsm-fabric-guide-bulk-orders">T-Shirt GSM and Fabric Guide for Bulk Orders</a></h3><p style="font-size:12px;color:var(--muted);margin:4px 0"><a href="blog?category=fabric">Fabric guide</a> · <time datetime="2026-11-30">30 November 2026</time></p></div>
+    <p>What GSM means for T-shirts, how cotton, polycotton and polyester differ, and what to confirm on a sample before a bulk order.</p></div>
+   </article>
+   <article class="pcard" data-cat="order-types" data-date="2026-11-30" data-rank="6">
+    <a class="thumb" href="blog-blank-custom-private-label-tshirts-order-types"><img src="assets/products/custom-printed/custom-printed-tee-black.jpg" alt="Custom printed black T-shirt with floral artwork, made for a bulk clothing order in Tiruppur" width="900" height="1125" loading="lazy" decoding="async" title="Custom printed T-shirt for a bulk order from a garment manufacturer in Tiruppur, Tamil Nadu"></a>
+    <div class="body"><div><h3><a href="blog-blank-custom-private-label-tshirts-order-types">Blank, Custom or Private Label T-Shirts: Which Order Type Fits?</a></h3><p style="font-size:12px;color:var(--muted);margin:4px 0"><a href="blog?category=order-types">Order types</a> · <time datetime="2026-11-30">30 November 2026</time></p></div>
+    <p>Unsure whether to order blank T-shirts, custom-printed tees or private label? Compare the three order types, what drives cost and who each suits.</p></div>
+   </article>
+   <article class="pcard" data-cat="private-label" data-date="2026-11-30" data-rank="7">
+    <a class="thumb" href="blog-private-label-clothing-tiruppur-start-your-brand"><img src="assets/products/t-shirts/regular-fit-tee-navy.jpg" alt="Plain navy T-shirt ready for a private label order from a Tiruppur clothing manufacturer" width="900" height="1125" loading="lazy" decoding="async" title="Plain T-shirt for a private label clothing order from a manufacturer in Tiruppur, Tamil Nadu"></a>
+    <div class="body"><div><h3><a href="blog-private-label-clothing-tiruppur-start-your-brand">Private Label Clothing Manufacturer in Tiruppur: How to Start Your Brand</a></h3><p style="font-size:12px;color:var(--muted);margin:4px 0"><a href="blog?category=private-label">Private label</a> · <time datetime="2026-11-30">30 November 2026</time></p></div>
+    <p>How private label manufacturing works in Tiruppur: what to prepare, labels, tags, packaging, samples and how a first order runs.</p></div>
+   </article>
+   <article class="pcard" data-cat="product" data-date="2026-11-30" data-rank="8">
+    <a class="thumb" href="blog-oversized-t-shirt-manufacturing-checklist"><img src="assets/products/oversized/oversized-tee-black.jpg" alt="Black oversized T-shirt with a relaxed fit, made in bulk by a Tiruppur manufacturer" width="900" height="1125" loading="lazy" decoding="async" title="Oversized T-shirt for a bulk order from an oversized T-shirt manufacturer in Tiruppur, Tamil Nadu"></a>
+    <div class="body"><div><h3><a href="blog-oversized-t-shirt-manufacturing-checklist">Oversized T-Shirt Manufacturers in Tiruppur: What to Check Before Bulk</a></h3><p style="font-size:12px;color:var(--muted);margin:4px 0"><a href="blog?category=product">Product guide</a> · <time datetime="2026-11-30">30 November 2026</time></p></div>
+    <p>Planning an oversized T-shirt line? Check fit reference, fabric weight, shrinkage, print placement and sizes before bulk production.</p></div>
+   </article>
+   <article class="pcard" data-cat="corporate" data-date="2026-11-30" data-rank="9">
+    <a class="thumb" href="blog-corporate-polo-t-shirts-bulk-order-guide"><img src="assets/products/polo/polo-tee-navy-pocket.jpg" alt="Navy corporate polo T-shirt with a pocket, suitable for a company uniform order" width="900" height="1125" loading="lazy" decoding="async" title="Corporate polo T-shirt for a bulk uniform order from a manufacturer in Tiruppur, Tamil Nadu"></a>
+    <div class="body"><div><h3><a href="blog-corporate-polo-t-shirts-bulk-order-guide">Corporate Polo T-Shirts in Bulk: Logo, Fabric and Size Planning</a></h3><p style="font-size:12px;color:var(--muted);margin:4px 0"><a href="blog?category=corporate">Corporate guide</a> · <time datetime="2026-11-30">30 November 2026</time></p></div>
+    <p>How companies order corporate polo T-shirts in bulk: choose fabric, logo method, placement and size breakup with a Tiruppur manufacturer.</p></div>
+   </article>
   </div>
+  <p id="blogEmpty" style="display:none;margin:26px 0 0;color:var(--muted)">No guides match your search. Try a shorter word such as GSM, hoodie, private label or polo.</p>
  </div>
 </section>
 <script>
-(function(){var m=new URLSearchParams(location.search).get('category');if(!m)return;document.querySelectorAll('[data-cat]').forEach(function(c){if(c.dataset.cat!==m)c.style.display='none';});})();
+(function(){
+  var grid=document.querySelector('.product-grid'); if(!grid) return;
+  var els=[].slice.call(grid.querySelectorAll('.pcard'));
+  // Newest first; posts with the same date keep their authored rank.
+  els.sort(function(a,b){return (b.dataset.date||'').localeCompare(a.dataset.date||'')||((+a.dataset.rank)||0)-((+b.dataset.rank)||0);});
+  els.forEach(function(el){grid.appendChild(el);});
+  var items=els.map(function(el){
+    var a=el.querySelector('a.thumb'), h=el.querySelector('h3');
+    return {el:el, cat:el.dataset.cat||'', slug:a?a.getAttribute('href'):'', title:h?h.textContent:'', summary:(el.querySelector('.body > p')||{textContent:''}).textContent};
+  });
+  var cat=new URLSearchParams(location.search).get('category')||'';
+  var input=document.getElementById('blogSearch'), status=document.getElementById('blogSearchStatus'), empty=document.getElementById('blogEmpty');
+  var contact=' contact email info@ycgarments.in phone 91 82200 89690 98422 30613 whatsapp ';
+  function norm(s){return (s||'').toLowerCase().replace(/[\u2018\u2019]/g,"'").replace(/\s+/g,' ');}
+  items.forEach(function(it){ it.hay=norm(it.title+' '+it.summary+' '+it.cat+' '+it.slug+' '+it.slug.replace(/-/g,' ')+contact); });
+  var loaded=false, loading=false, q='';
+  function load(){
+    if(loaded||loading) return; loading=true;
+    var left=items.length;
+    items.forEach(function(it){
+      fetch(it.slug).then(function(r){return r.ok?r.text():'';}).catch(function(){return '';}).then(function(h){
+        if(h) it.hay+=' '+norm(h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi,' ').replace(/<[^>]+>/g,' '));
+        if(--left===0){loaded=true;loading=false;apply();}
+      });
+    });
+  }
+  function apply(){
+    var words=norm(q).trim().split(' ').filter(Boolean);
+    var shown=0;
+    items.forEach(function(it){
+      var okCat=!cat||it.cat===cat;
+      var okQ=!words.length||words.every(function(w){return it.hay.indexOf(w)!==-1;});
+      var show=okCat&&okQ;
+      it.el.style.display=show?'':'none';
+      if(show) shown++;
+    });
+    if(empty) empty.style.display=shown?'none':'block';
+    if(status){
+      if(q.trim()) status.textContent = (loading&&!loaded ? 'Searching\u2026 ' : '')+shown+' of '+items.length+' guides match \u201C'+q.trim()+'\u201D';
+      else status.textContent='';
+    }
+  }
+  if(input){
+    input.addEventListener('focus',load);
+    input.addEventListener('input',function(){q=input.value;load();apply();});
+  }
+})();
 </script>
 
 <section class="cta-band"><div class="container">
