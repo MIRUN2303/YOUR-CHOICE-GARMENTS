@@ -1,3 +1,16 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/blog-wholesale-hoodies-sweatshirts-winter-stock",
+      "destination": "/blog-hoodie-sweatshirt-wholesale-tiruppur",
+      "permanent": true
+    },
+    {
+      "source": "/blog-wholesale-hoodies-sweatshirts-winter-stock/",
+      "destination": "/blog-hoodie-sweatshirt-wholesale-tiruppur",
+      "permanent": true
+    }
+  ]
 }
