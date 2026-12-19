@@ -5,12 +5,7 @@
     {
       "source": "/blog-wholesale-hoodies-sweatshirts-winter-stock",
       "destination": "/blog-hoodie-sweatshirt-wholesale-tiruppur",
-      "permanent": true
-    },
-    {
-      "source": "/blog-wholesale-hoodies-sweatshirts-winter-stock/",
-      "destination": "/blog-hoodie-sweatshirt-wholesale-tiruppur",
-      "permanent": true
+      "statusCode": 301
     }
   ]
 }
