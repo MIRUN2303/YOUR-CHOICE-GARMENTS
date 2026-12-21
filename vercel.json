@@ -6,6 +6,11 @@
       "source": "/blog-wholesale-hoodies-sweatshirts-winter-stock",
       "destination": "/blog-hoodie-sweatshirt-wholesale-tiruppur",
       "statusCode": 301
+    },
+    {
+      "source": "/assets/Your-Choice-Garments-Catalogue-2027.pdf",
+      "destination": "/assets/catalogue/Your_Choice_Garments_Catalogue_2027.pdf",
+      "statusCode": 301
     }
   ]
 }
