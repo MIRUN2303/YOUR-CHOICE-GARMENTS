@@ -4,9 +4,19 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  var ycgConsent = 'denied';
-  try { if (localStorage.getItem('ycgConsent') === 'granted') ycgConsent = 'granted'; } catch (e) {}
-  gtag('consent', 'default', {ad_storage: ycgConsent, ad_user_data: ycgConsent, ad_personalization: ycgConsent, analytics_storage: ycgConsent});
+  gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied'});
+  try {
+    var ycgRaw = localStorage.getItem('ycgConsent'), ycgSaved = null;
+    if (ycgRaw === 'granted') ycgSaved = {analytics: true, ads: true};
+    else if (ycgRaw === 'denied') ycgSaved = {analytics: false, ads: false};
+    else if (ycgRaw) ycgSaved = JSON.parse(ycgRaw);
+    if (ycgSaved) gtag('consent', 'update', {
+      analytics_storage: ycgSaved.analytics ? 'granted' : 'denied',
+      ad_storage: ycgSaved.ads ? 'granted' : 'denied',
+      ad_user_data: ycgSaved.ads ? 'granted' : 'denied',
+      ad_personalization: ycgSaved.ads ? 'granted' : 'denied'
+    });
+  } catch (e) {}
 </script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NBT5SR67"></script>
 <script>

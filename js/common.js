@@ -362,44 +362,90 @@ document.addEventListener('click',e=>{
   });
 })();
 
-// Cookie consent banner (Accept/Reject) wired to Google Consent Mode.
-// The matching head snippet defaults storage to denied until 'ycgConsent' is granted.
+// Cookie consent: Accept all, Reject all and per-category preferences, wired to Google Consent Mode v2.
+// The matching head snippet defaults every category to denied, then applies any saved preference before GTM loads.
 (function(){
   const KEY='ycgConsent';
   let banner=null;
-  function stored(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
-  function updateConsent(choice){
+  function readPrefs(){
+    try{
+      const raw=localStorage.getItem(KEY);
+      if(raw==='granted') return {analytics:true,ads:true}; // value saved by the first version of the banner
+      if(raw==='denied') return {analytics:false,ads:false};
+      const p=raw?JSON.parse(raw):null;
+      if(p&&typeof p==='object') return {analytics:p.analytics===true,ads:p.ads===true};
+    }catch(e){}
+    return null;
+  }
+  function sendConsent(prefs){
     if(typeof gtag!=='function') return;
-    const v=choice==='granted'?'granted':'denied';
-    gtag('consent','update',{ad_storage:v,ad_user_data:v,ad_personalization:v,analytics_storage:v});
+    gtag('consent','update',{
+      analytics_storage:prefs.analytics?'granted':'denied',
+      ad_storage:prefs.ads?'granted':'denied',
+      ad_user_data:prefs.ads?'granted':'denied',
+      ad_personalization:prefs.ads?'granted':'denied'
+    });
+  }
+  function savePrefs(prefs){
+    try{ localStorage.setItem(KEY,JSON.stringify(prefs)); }catch(e){}
+    sendConsent(prefs);
+    close();
+  }
+  function bannerHTML(){
+    return '<div class="cookie-banner-inner"><p>We use cookies and similar technologies to understand how our website is used and to improve it. You can accept all, reject all or <button type="button" class="cookie-more" data-cookie-view="prefs">customise your preferences</button>.</p><div class="cookie-actions"><button type="button" class="btn btn-ghost" data-cookie-choice="denied">Reject all</button><button type="button" class="btn btn-primary" data-cookie-choice="granted">Accept all</button></div></div>';
+  }
+  function prefsHTML(prefs){
+    const cur=prefs||{analytics:false,ads:false};
+    return '<div class="cookie-banner-inner cookie-prefs"><div class="cookie-prefs-copy"><strong>Cookie preferences</strong><p>Choose which non-essential cookies we may use. Strictly necessary storage is always on because the site cannot work without it.</p></div><div class="cookie-pref-list"><label class="cookie-pref"><input type="checkbox" checked disabled><span><strong>Strictly necessary</strong><small>Always on</small></span></label><label class="cookie-pref"><input type="checkbox" data-pref="analytics"'+(cur.analytics?' checked':'')+'><span><strong>Analytics</strong><small>Helps us understand how visitors use the site</small></span></label><label class="cookie-pref"><input type="checkbox" data-pref="ads"'+(cur.ads?' checked':'')+'><span><strong>Advertising</strong><small>Allows advertising and measurement tags to use your data</small></span></label></div><div class="cookie-actions"><button type="button" class="btn btn-ghost" data-cookie-view="banner">Back</button><button type="button" class="btn btn-primary" data-cookie-save>Save preferences</button></div></div>';
   }
   function close(){
     if(!banner) return;
     banner.remove();
     banner=null;
   }
-  function open(focus){
-    if(banner) return;
-    banner=document.createElement('div');
-    banner.className='cookie-banner';
-    banner.id='cookieBanner';
-    banner.setAttribute('role','region');
-    banner.setAttribute('aria-label','Cookie consent');
-    banner.innerHTML='<div class="cookie-banner-inner"><p>We use cookies and similar technologies to understand how our website is used and to improve it. You can accept or reject non-essential cookies.</p><div class="cookie-actions"><button type="button" class="btn btn-ghost" data-cookie-choice="denied">Reject</button><button type="button" class="btn btn-primary" data-cookie-choice="granted">Accept</button></div></div>';
-    document.body.appendChild(banner);
-    banner.addEventListener('click',function(e){
-      const b=e.target.closest&&e.target.closest('[data-cookie-choice]');
-      if(!b) return;
-      const choice=b.getAttribute('data-cookie-choice');
-      try{ localStorage.setItem(KEY,choice); }catch(err){}
-      updateConsent(choice);
-      close();
-    });
-    if(focus) banner.querySelector('button').focus();
+  function render(html,focusSel){
+    if(!banner){
+      banner=document.createElement('div');
+      banner.className='cookie-banner';
+      banner.id='cookieBanner';
+      banner.setAttribute('role','region');
+      banner.setAttribute('aria-label','Cookie consent');
+      banner.addEventListener('click',onClick);
+      document.body.appendChild(banner);
+    }
+    banner.innerHTML=html;
+    if(focusSel){
+      const el=banner.querySelector(focusSel);
+      if(el) el.focus();
+    }
   }
-  if(!stored()) open();
+  function onClick(e){
+    const t=e.target;
+    if(!t.closest) return;
+    const choice=t.closest('[data-cookie-choice]');
+    if(choice){
+      const yes=choice.getAttribute('data-cookie-choice')==='granted';
+      savePrefs({analytics:yes,ads:yes});
+      return;
+    }
+    const view=t.closest('[data-cookie-view]');
+    if(view){
+      if(view.getAttribute('data-cookie-view')==='prefs') render(prefsHTML(readPrefs()),'.cookie-pref input:not([disabled])');
+      else render(bannerHTML(),'[data-cookie-view="prefs"]');
+      return;
+    }
+    if(t.closest('[data-cookie-save]')){
+      const a=banner.querySelector('[data-pref="analytics"]');
+      const d=banner.querySelector('[data-pref="ads"]');
+      savePrefs({analytics:!!(a&&a.checked),ads:!!(d&&d.checked)});
+    }
+  }
+  if(!readPrefs()) render(bannerHTML());
   document.addEventListener('click',function(e){
-    if(e.target.closest&&e.target.closest('[data-cookie-settings]')){ e.preventDefault(); open(true); }
+    if(e.target.closest&&e.target.closest('[data-cookie-settings]')){
+      e.preventDefault();
+      render(prefsHTML(readPrefs()),'.cookie-pref input:not([disabled])');
+    }
   });
 })();
 
