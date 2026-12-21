@@ -19,10 +19,33 @@
   function pageSrc(n){
     return 'assets/catalogue/pages/page-' + (n < 10 ? '0' + n : n) + '.webp';
   }
+  function pageHdSrc(n){
+    return 'assets/catalogue/pages-hd/page-' + (n < 10 ? '0' + n : n) + '.webp';
+  }
+  var hd = {}; // page -> loading | loaded | error
+  function loadHd(n){
+    if(!n || n > PAGES || hd[n]) return;
+    hd[n] = 'loading';
+    var im = new Image();
+    im.onload = function(){
+      hd[n] = 'loaded';
+      if(!modal) return;
+      var shown = modal.querySelectorAll('img[data-page="' + n + '"]');
+      for(var i = 0; i < shown.length; i++) shown[i].src = pageHdSrc(n);
+    };
+    im.onerror = function(){ hd[n] = 'error'; };
+    im.src = pageHdSrc(n);
+  }
   function setImg(img, n){
-    var src = pageSrc(n);
-    if(img.getAttribute('src') !== src) img.src = src;
+    img.setAttribute('data-page', n);
     img.alt = 'Product Catalogue 2027, page ' + n;
+    if(hd[n] === 'loaded'){
+      if(img.getAttribute('src') !== pageHdSrc(n)) img.src = pageHdSrc(n);
+    } else {
+      var low = pageSrc(n);
+      if(img.getAttribute('src') !== low) img.src = low;
+      loadHd(n);
+    }
   }
   function setSlot(slot, img, n){
     if(n){
@@ -210,12 +233,14 @@
     var R = pos === 6 ? 0 : 2 * pos + 1;
     setSlot(leftSlot, leftImg, L);
     setSlot(rightSlot, rightImg, R);
+    loadHd(L); loadHd(R); loadHd(L + 2); loadHd(R + 2);
     prevBtn.disabled = pos === 0;
     nextBtn.disabled = pos === 6;
     counter.textContent = pos === 0 ? 'Cover · ' + PAGES + ' pages' : pos === 6 ? 'Back cover' : 'Pages ' + L + '–' + R + ' of ' + PAGES;
   }
   function renderSingle(){
     setImg(singleImg, curPage);
+    loadHd(curPage + 1); loadHd(curPage - 1);
     prevBtn.disabled = curPage === 1;
     nextBtn.disabled = curPage === PAGES;
     counter.textContent = 'Page ' + curPage + ' of ' + PAGES;
@@ -244,6 +269,7 @@
       leafBackFace.style.visibility = '';
     } else {
       leafBackImg.removeAttribute('src');
+      leafBackImg.removeAttribute('data-page');
       leafBackFace.style.visibility = 'hidden';
     }
 
@@ -319,10 +345,7 @@
   function preload(){
     if(preloaded) return;
     preloaded = true;
-    for(var i = 1; i <= PAGES; i++){
-      var im = new Image();
-      im.src = pageSrc(i);
-    }
+    for(var i = 1; i <= 4; i++) loadHd(i);
   }
 
   function open(){
