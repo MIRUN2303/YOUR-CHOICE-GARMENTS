@@ -1,10 +1,10 @@
 // Product Catalogue 2027 flipbook: desktop spread, mobile single page, swipe + paper-turn animation.
 (function(){
   var PAGES = 12;
-  var PDF = 'assets/Your-Choice-Garments-Catalogue-2027.pdf';
+  var PDF = 'assets/catalogue/Your_Choice_Garments_Catalogue_2027.pdf';
   var PDF_NAME = 'Your-Choice-Garments-Catalogue-2027.pdf';
 
-  var modal, stage, book, leftSlot, rightSlot, leftImg, rightImg, single, singleImg, leaf, leafFrontImg, leafBackImg, leafBackFace, counter, prevBtn, nextBtn;
+  var modal, stage, book, leftSlot, rightSlot, leftImg, rightImg, single, singleImg, leaf, leafFrontImg, leafBackImg, leafBackFace, counter, prevBtn, nextBtn, zoomOutBtn, zoomInBtn, zoomResetBtn, zoomVal;
   var pos = 0;       // spread mode: leaves turned, 0 (cover) .. 6 (back cover)
   var curPage = 1;   // single mode: page number 1 .. PAGES
   var singleMode = false;
@@ -12,6 +12,9 @@
   var turning = false;
   var turnToken = 0;
   var turnTimer = null;
+  var zoom = 1;
+  var panX = 0, panY = 0;
+  var ZOOM_STEPS = [1, 1.5, 2, 2.5, 3];
 
   function pageSrc(n){
     return 'assets/catalogue/pages/page-' + (n < 10 ? '0' + n : n) + '.webp';
@@ -43,7 +46,7 @@
       '<div class="cat-head">' +
         '<div><p class="cat-sub">Your Choice Garments</p><h2 id="catTitle">Product Catalogue 2027</h2></div>' +
         '<div class="cat-actions">' +
-          '<a class="btn btn-dl" href="' + PDF + '" download="' + PDF_NAME + '" type="application/pdf">Download PDF</a>' +
+          '<a class="btn btn-dl" data-catalogue-download data-loc="catalogue_modal" href="' + PDF + '" download="' + PDF_NAME + '" type="application/pdf">Download PDF</a>' +
           '<button type="button" class="cat-close" aria-label="Close catalog">&times;</button>' +
         '</div>' +
       '</div>' +
@@ -60,7 +63,15 @@
         '</div>' +
         '<button type="button" class="cat-nav cat-next" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>' +
       '</div>' +
-      '<div class="cat-foot"><span id="catCounter" aria-live="polite"></span><span class="cat-hint">Swipe, click the arrows or use &larr; &rarr; keys to turn pages</span></div>';
+      '<div class="cat-foot">' +
+        '<span id="catCounter" aria-live="polite"></span>' +
+        '<div class="cat-zoom" role="group" aria-label="Zoom catalogue page">' +
+          '<button type="button" class="cat-zbtn cat-zout" aria-label="Zoom out">&minus;</button>' +
+          '<button type="button" class="cat-zval" id="catZoom" title="Reset zoom" aria-label="Reset zoom to 100%">100%</button>' +
+          '<button type="button" class="cat-zbtn cat-zin" aria-label="Zoom in">+</button>' +
+        '</div>' +
+        '<span class="cat-hint">Swipe, click the arrows or use &larr; &rarr; keys to turn pages &middot; pinch, double-click or use + &minus; to zoom</span>' +
+      '</div>';
     document.body.appendChild(modal);
 
     stage = modal.querySelector('.cat-stage');
@@ -78,35 +89,120 @@
     counter = modal.querySelector('#catCounter');
     prevBtn = modal.querySelector('.cat-prev');
     nextBtn = modal.querySelector('.cat-next');
+    zoomOutBtn = modal.querySelector('.cat-zout');
+    zoomInBtn = modal.querySelector('.cat-zin');
+    zoomResetBtn = modal.querySelector('#catZoom');
+    zoomVal = zoomResetBtn;
 
     modal.querySelector('.cat-close').addEventListener('click', function(){ modal.close(); });
     modal.addEventListener('click', function(e){ if(e.target === modal) modal.close(); });
     modal.addEventListener('close', function(){
       document.documentElement.classList.remove('cat-open');
       cancelTurn();
+      zoom = 1; panX = 0; panY = 0;
+      applyZoom();
     });
     modal.addEventListener('keydown', function(e){
       if(e.key === 'ArrowRight'){ e.preventDefault(); next(); }
       else if(e.key === 'ArrowLeft'){ e.preventDefault(); prev(); }
+      else if(e.key === '+' || e.key === '='){ e.preventDefault(); zoomStep(1); }
+      else if(e.key === '-' || e.key === '_'){ e.preventDefault(); zoomStep(-1); }
+      else if(e.key === '0'){ e.preventDefault(); setZoom(1); }
     });
     prevBtn.addEventListener('click', prev);
     nextBtn.addEventListener('click', next);
+    zoomOutBtn.addEventListener('click', function(){ zoomStep(-1); });
+    zoomInBtn.addEventListener('click', function(){ zoomStep(1); });
+    zoomResetBtn.addEventListener('click', function(){ setZoom(1); });
 
-    var startX = 0, startY = 0, startId = null;
+    stage.addEventListener('wheel', function(e){
+      if(!(e.ctrlKey || e.metaKey)) return;
+      e.preventDefault();
+      setZoom(zoom + (e.deltaY < 0 ? 0.25 : -0.25));
+    }, { passive: false });
+
+    var pointers = new Map();
+    var startX = 0, startY = 0, startId = null, pinchStart = 0, pinchZoom = 1, lastTap = 0;
     stage.addEventListener('pointerdown', function(e){
       if(e.target.closest('button')) return;
+      pointers.set(e.pointerId, {x: e.clientX, y: e.clientY});
+      if(pointers.size === 2){
+        var pts = Array.from(pointers.values());
+        pinchStart = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        pinchZoom = zoom;
+        startId = null;
+        return;
+      }
       startId = e.pointerId; startX = e.clientX; startY = e.clientY;
+      if(zoom > 1){ try{ stage.setPointerCapture(e.pointerId); }catch(err){} }
     });
-    stage.addEventListener('pointerup', function(e){
+    stage.addEventListener('pointermove', function(e){
+      var p = pointers.get(e.pointerId);
+      if(!p) return;
+      var mx = e.clientX - p.x, my = e.clientY - p.y;
+      p.x = e.clientX; p.y = e.clientY;
+      if(pointers.size === 2 && pinchStart > 0){
+        var pts = Array.from(pointers.values());
+        var dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        setZoom(pinchZoom * dist / pinchStart);
+        return;
+      }
+      if(startId === e.pointerId && zoom > 1){
+        panX += mx; panY += my;
+        applyZoom();
+      }
+    });
+    function endPointer(e){
+      pointers.delete(e.pointerId);
+      if(pointers.size < 2) pinchStart = 0;
       if(startId !== e.pointerId) return;
       startId = null;
       var dx = e.clientX - startX, dy = e.clientY - startY;
+      if(Math.abs(dx) < 8 && Math.abs(dy) < 8){
+        var now = Date.now();
+        if(now - lastTap < 350){ lastTap = 0; setZoom(zoom > 1 ? 1 : 2); }
+        else lastTap = now;
+        return;
+      }
+      if(zoom > 1) return;
       if(Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
       if(dx < 0) next(); else prev();
-    });
-    stage.addEventListener('pointercancel', function(){ startId = null; });
+    }
+    stage.addEventListener('pointerup', endPointer);
+    stage.addEventListener('pointercancel', function(e){ pointers.delete(e.pointerId); pinchStart = 0; startId = null; });
 
-    window.addEventListener('resize', function(){ if(modal.open) applyMode(); });
+    window.addEventListener('resize', function(){ if(modal.open){ applyMode(); applyZoom(); } });
+  }
+
+  function clampPan(){
+    var maxX = Math.max(0, (book.offsetWidth * zoom - stage.clientWidth) / 2);
+    var maxY = Math.max(0, (book.offsetHeight * zoom - stage.clientHeight) / 2);
+    panX = Math.max(-maxX, Math.min(maxX, panX));
+    panY = Math.max(-maxY, Math.min(maxY, panY));
+  }
+  function applyZoom(){
+    if(!book) return;
+    if(zoom <= 1){ zoom = 1; panX = 0; panY = 0; }
+    clampPan();
+    book.style.transform = zoom === 1 ? '' : 'translate(' + panX + 'px,' + panY + 'px) scale(' + zoom + ')';
+    modal.classList.toggle('is-zoomed', zoom > 1);
+    zoomVal.textContent = Math.round(zoom * 100) + '%';
+    zoomOutBtn.disabled = zoom <= 1.001;
+    zoomInBtn.disabled = zoom >= ZOOM_STEPS[ZOOM_STEPS.length - 1] - 0.001;
+  }
+  function setZoom(z){
+    z = Math.max(1, Math.min(ZOOM_STEPS[ZOOM_STEPS.length - 1], z));
+    if(z === zoom) return;
+    zoom = z;
+    applyZoom();
+  }
+  function zoomStep(dir){
+    var cur = zoom;
+    if(dir > 0){
+      for(var i = 0; i < ZOOM_STEPS.length; i++){ if(ZOOM_STEPS[i] > cur + 0.01){ setZoom(ZOOM_STEPS[i]); return; } }
+    } else {
+      for(var j = ZOOM_STEPS.length - 1; j >= 0; j--){ if(ZOOM_STEPS[j] < cur - 0.01){ setZoom(ZOOM_STEPS[j]); return; } }
+    }
   }
 
   function renderSpread(){
@@ -236,7 +332,9 @@
     pos = 0;
     curPage = 1;
     modeSet = false;
+    zoom = 1; panX = 0; panY = 0;
     applyMode();
+    applyZoom();
     if(!modal.open) modal.showModal();
     document.documentElement.classList.add('cat-open');
     preload();
