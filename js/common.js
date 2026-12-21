@@ -125,7 +125,7 @@ function footerHTML(){
      <a href="${window.YCG.instagram}" target="_blank" rel="noopener">HAC Instagram ↗</a>
    </div>
   </div>
-  <div class="footer-bottom"><span>© ${new Date().getFullYear()} Your Choice Garments. All rights reserved.</span><span>Garment manufacturing partner · Tiruppur, India</span></div>
+  <div class="footer-bottom"><span>© ${new Date().getFullYear()} Your Choice Garments. All rights reserved. · <button type="button" class="cookie-settings-btn" data-cookie-settings>Cookie settings</button></span><span>Garment manufacturing partner · Tiruppur, India</span></div>
  </div></footer>
  <a class="wa-fab im-fab" href="${window.YCG.indiamart}" target="_blank" rel="noopener" aria-label="Open our IndiaMART profile"><img src="assets/brands/indiamart.png" alt="IndiaMART"></a>
  <a class="wa-fab" data-wa-direct href="${waLink('Hello Your Choice Garments, I have a quick enquiry about wholesale garments.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><img src="assets/whatsapp.png" alt="WhatsApp"></a>
@@ -359,6 +359,47 @@ document.addEventListener('click',e=>{
     const done=()=>{b.classList.add('is-copied');b.setAttribute('aria-label','Link copied');b.innerHTML=svg(icon.check);};
     if(navigator.clipboard) navigator.clipboard.writeText(url).then(done,()=>window.prompt('Copy this link',url));
     else window.prompt('Copy this link',url);
+  });
+})();
+
+// Cookie consent banner (Accept/Reject) wired to Google Consent Mode.
+// The matching head snippet defaults storage to denied until 'ycgConsent' is granted.
+(function(){
+  const KEY='ycgConsent';
+  let banner=null;
+  function stored(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
+  function updateConsent(choice){
+    if(typeof gtag!=='function') return;
+    const v=choice==='granted'?'granted':'denied';
+    gtag('consent','update',{ad_storage:v,ad_user_data:v,ad_personalization:v,analytics_storage:v});
+  }
+  function close(){
+    if(!banner) return;
+    banner.remove();
+    banner=null;
+  }
+  function open(focus){
+    if(banner) return;
+    banner=document.createElement('div');
+    banner.className='cookie-banner';
+    banner.id='cookieBanner';
+    banner.setAttribute('role','region');
+    banner.setAttribute('aria-label','Cookie consent');
+    banner.innerHTML='<div class="cookie-banner-inner"><p>We use cookies and similar technologies to understand how our website is used and to improve it. You can accept or reject non-essential cookies.</p><div class="cookie-actions"><button type="button" class="btn btn-ghost" data-cookie-choice="denied">Reject</button><button type="button" class="btn btn-primary" data-cookie-choice="granted">Accept</button></div></div>';
+    document.body.appendChild(banner);
+    banner.addEventListener('click',function(e){
+      const b=e.target.closest&&e.target.closest('[data-cookie-choice]');
+      if(!b) return;
+      const choice=b.getAttribute('data-cookie-choice');
+      try{ localStorage.setItem(KEY,choice); }catch(err){}
+      updateConsent(choice);
+      close();
+    });
+    if(focus) banner.querySelector('button').focus();
+  }
+  if(!stored()) open();
+  document.addEventListener('click',function(e){
+    if(e.target.closest&&e.target.closest('[data-cookie-settings]')){ e.preventDefault(); open(true); }
   });
 })();
 

@@ -1055,3 +1055,20 @@ footer a:not([class]):hover,
 .prose a.btn.btn-primary,.prose a.btn.btn-primary:hover,.prose a.btn.btn-dark,.prose a.btn.btn-dark:hover,.prose a.btn.btn-wa,.prose a.btn.btn-wa:hover{color:#fff}
 .prose a.btn.btn-ghost,.prose a.btn.btn-ghost:hover,.prose a.btn.btn-im,.prose a.btn.btn-im:hover{color:var(--navy)}
 .prose a.btn.btn-hero,.prose a.btn.btn-hero:hover{color:var(--blue)}
+
+/* ---------- cookie consent banner ---------- */
+.cookie-banner{position:fixed;left:0;right:0;bottom:0;z-index:85;padding:14px 24px calc(14px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--border);box-shadow:0 -14px 40px rgba(11,23,64,.18);animation:cookieIn .3s var(--ease)}
+.cookie-banner-inner{max-width:var(--container);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.cookie-banner p{margin:0;font-size:13.5px;line-height:1.5;color:#3A4356;max-width:760px}
+.cookie-actions{display:flex;gap:10px;flex:0 0 auto}
+.cookie-actions .btn{padding:11px 24px}
+.cookie-settings-btn{background:none;border:0;padding:0;font:inherit;color:#9FACC9;text-decoration:underline;cursor:pointer}
+.cookie-settings-btn:hover{color:#fff}
+@keyframes cookieIn{from{transform:translateY(100%)}to{transform:none}}
+@media(max-width:640px){
+  .cookie-banner{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+  .cookie-banner-inner{flex-direction:column;align-items:stretch;gap:10px}
+  .cookie-actions{display:grid;grid-template-columns:1fr 1fr}
+  .cookie-actions .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.cookie-banner{animation:none}}

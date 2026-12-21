@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  var ycgConsent = 'denied';
+  try { if (localStorage.getItem('ycgConsent') === 'granted') ycgConsent = 'granted'; } catch (e) {}
+  gtag('consent', 'default', {ad_storage: ycgConsent, ad_user_data: ycgConsent, ad_personalization: ycgConsent, analytics_storage: ycgConsent});
+</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NBT5SR67"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
