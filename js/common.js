@@ -128,8 +128,8 @@ function footerHTML(){
   <div class="footer-bottom"><span>© ${new Date().getFullYear()} Your Choice Garments. All rights reserved.</span><span>Manufacturing partner for quality knitwear · Tiruppur, India</span></div>
  </div></footer>
  <a class="wa-fab im-fab" href="${window.YCG.indiamart}" target="_blank" rel="noopener" aria-label="Open our IndiaMART profile"><img src="assets/brands/indiamart.png" alt="IndiaMART"></a>
- <a class="wa-fab" href="${waLink('Hello Your Choice Garments, I have a quick enquiry about wholesale garments.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><img src="assets/whatsapp.png" alt="WhatsApp"></a>
- <div class="sticky-bar"><a class="btn btn-wa" href="${waLink('Hello Your Choice Garments, I have a quick enquiry about wholesale garments.')}" target="_blank" rel="noopener"><img src="assets/whatsapp.png" alt="WhatsApp" width="17" height="17">WhatsApp</a><a class="btn btn-im" href="${window.YCG.indiamart}" target="_blank" rel="noopener"><img src="assets/brands/indiamart.png" alt="IndiaMART" width="18" height="18">IndiaMART</a><a class="btn btn-primary" href="enquiry">Enquiry</a></div>`;
+ <a class="wa-fab" data-wa-direct href="${waLink('Hello Your Choice Garments, I have a quick enquiry about wholesale garments.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><img src="assets/whatsapp.png" alt="WhatsApp"></a>
+ <div class="sticky-bar"><a class="btn btn-im" href="${window.YCG.indiamart}" target="_blank" rel="noopener"><img src="assets/brands/indiamart.png" alt="IndiaMART" width="18" height="18">IndiaMART</a><a class="btn btn-wa" data-wa-direct href="${waLink('Hello Your Choice Garments, I have a quick enquiry about wholesale garments.')}" target="_blank" rel="noopener"><img src="assets/whatsapp.png" alt="WhatsApp" width="17" height="17">WhatsApp</a><a class="btn btn-primary" href="enquiry">Enquiry</a></div>`;
 }
 document.addEventListener('DOMContentLoaded',()=>{
   const h=document.getElementById('site-header'); if(h) h.innerHTML=headerHTML();
@@ -284,8 +284,8 @@ document.addEventListener('click',e=>{
   openTrustModal(img,link);
 });
 
-// Every WhatsApp button opens the enquiry form first, so a name and number are
-// captured before the chat starts. The form prefills the product and the page.
+// WhatsApp buttons open the enquiry form first, so a name and number are
+// captured before the chat starts. The floating/sticky WhatsApp button is direct.
 const ENQ_PRODUCTS={
  'tshirts':'T-Shirts',
  'round-neck-t-shirts':'Round Neck T-Shirts',
@@ -306,6 +306,7 @@ document.addEventListener('click',e=>{
   const a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');
   if(!a) return;
   const page=pageSlug();
+  if(a.hasAttribute('data-wa-direct')&&page!=='enquiry') return;
   if(page==='enquiry'){
     // Already on the form: keep the chat link direct, but record the tap.
     if(typeof sendEnquiryToSheet==='function'){

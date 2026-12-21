@@ -564,7 +564,7 @@ footer .brand p{color:#8D9AB8;font-size:13px;max-width:280px;margin-top:8px}
 .wa-fab img{width:28px;height:28px}
 .im-fab{bottom:82px;background:#fff}
 .im-fab img{width:30px;height:30px}
-@media(max-width:820px){.wa-fab{bottom:84px}.im-fab{display:none}body.enquiry-page .wa-fab{bottom:18px}}
+@media(max-width:820px){.wa-fab{display:none}}
 
 /* ---------- forms ---------- */
 .form-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:clamp(24px,4vw,40px);box-shadow:0 14px 40px rgba(11,23,64,.06)}
@@ -1050,3 +1050,8 @@ a{transition:color .18s ease}
 .section-navy .prose a:hover,
 footer a:not([class]):hover,
 .topbar a:not(.im-chip):hover,.page-hero a:not(.btn):hover,.hero a:not(.btn):hover,.hac-hero a:not(.btn):hover{color:#fff;font-style:italic}
+/* Buttons inside article prose keep their button colours, not link colours */
+.prose a.btn.btn{text-decoration:none;font-weight:600}
+.prose a.btn.btn-primary,.prose a.btn.btn-primary:hover,.prose a.btn.btn-dark,.prose a.btn.btn-dark:hover,.prose a.btn.btn-wa,.prose a.btn.btn-wa:hover{color:#fff}
+.prose a.btn.btn-ghost,.prose a.btn.btn-ghost:hover,.prose a.btn.btn-im,.prose a.btn.btn-im:hover{color:var(--navy)}
+.prose a.btn.btn-hero,.prose a.btn.btn-hero:hover{color:var(--blue)}
