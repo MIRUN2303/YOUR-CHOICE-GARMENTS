@@ -102,7 +102,7 @@ function footerHTML(){
      <a href="about">About Us</a><br><a href="manufacturing">Manufacturing</a><br><a href="wholesale">Wholesale</a><br><a href="garment-manufacturer-india">Garment Manufacturer in India</a><br><a href="garment-exporter-tiruppur">International Buyers</a><br><a href="clothing-manufacturer-for-startups">For Startups</a><br><a href="enquiry#sample">Request a Sample</a><br><a href="enquiry">Wholesale Enquiry</a><br><a href="portfolio">Portfolio</a><br><a href="blog">Blog</a><br><a href="contact">Contact</a>
    </div>
    <div><h4>Products</h4>
-     <a href="mens-wear-manufacturer">Men's Wear Manufacturing</a><br><a href="round-neck-t-shirts">Round Neck T-Shirts</a><br><a href="oversized-t-shirts">Oversized T-Shirts</a><br><a href="polo-t-shirts">Polo T-Shirts</a><br><a href="polyester-sports-t-shirts">Polyester Sports T-Shirts</a><br><a href="full-sleeve-t-shirts">Full Sleeve T-Shirts</a><br><a href="boys-cotton-t-shirts">Boys Cotton T-Shirts</a><br><a href="hoodies">Hoodies</a><br><a href="sweatshirts">Sweatshirts</a>
+     <a href="assets/catalogue/Your_Choice_Garments_Catalogue_2027.pdf" data-catalog-open>Product Catalogue 2027</a><br><a href="mens-wear-manufacturer">Men's Wear Manufacturing</a><br><a href="round-neck-t-shirts">Round Neck T-Shirts</a><br><a href="oversized-t-shirts">Oversized T-Shirts</a><br><a href="polo-t-shirts">Polo T-Shirts</a><br><a href="polyester-sports-t-shirts">Polyester Sports T-Shirts</a><br><a href="full-sleeve-t-shirts">Full Sleeve T-Shirts</a><br><a href="boys-cotton-t-shirts">Boys Cotton T-Shirts</a><br><a href="hoodies">Hoodies</a><br><a href="sweatshirts">Sweatshirts</a>
    </div>
    <div><h4>Contact</h4>
      <div class="f-contact">
@@ -125,7 +125,7 @@ function footerHTML(){
      <a href="${window.YCG.instagram}" target="_blank" rel="noopener">HAC Instagram ↗</a>
    </div>
   </div>
-  <div class="footer-bottom"><span>© ${new Date().getFullYear()} Your Choice Garments. All rights reserved.</span><span>Manufacturing partner for quality knitwear · Tiruppur, India</span></div>
+  <div class="footer-bottom"><span>© ${new Date().getFullYear()} Your Choice Garments. All rights reserved.</span><span>Garment manufacturing partner · Tiruppur, India</span></div>
  </div></footer>
  <a class="wa-fab im-fab" href="${window.YCG.indiamart}" target="_blank" rel="noopener" aria-label="Open our IndiaMART profile"><img src="assets/brands/indiamart.png" alt="IndiaMART"></a>
  <a class="wa-fab" data-wa-direct href="${waLink('Hello Your Choice Garments, I have a quick enquiry about wholesale garments.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><img src="assets/whatsapp.png" alt="WhatsApp"></a>
