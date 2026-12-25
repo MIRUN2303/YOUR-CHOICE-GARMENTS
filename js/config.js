@@ -1,10 +1,10 @@
 window.YCG = {
   businessName: "Your Choice Garments",
-  whatsapp: "+918220089690", // VERIFY BEFORE PUBLISHING
-  phone: "+918220089690", // VERIFY
-  phoneDisplay: "+91 82200 89690",
-  phoneSecondary: "+919842230613", // VERIFY
-  phoneSecondaryDisplay: "+91 98422 30613",
+  whatsapp: "+917948549522", // VERIFY BEFORE PUBLISHING
+  phone: "+917948549522", // VERIFY
+  phoneDisplay: "+91 79485 49522",
+  phoneSecondary: "+918220089690", // VERIFY
+  phoneSecondaryDisplay: "+91 82200 89690",
   email: "info@ycgarments.in", // confirmed by owner
   hacEmail: "hacclothingtiruppur@gmail.com", // HAC label enquiries
   address: "2, 1st Street, Balamurugan Nagar, Valayankadu, Tiruppur – 641603, Tamil Nadu", // Your Choice Garments

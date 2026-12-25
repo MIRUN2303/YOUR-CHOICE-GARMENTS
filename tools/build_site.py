@@ -12,9 +12,9 @@ import urllib.parse
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "tools", "site_content.json")
 SITE = "https://www.ycgarments.in"
-WA = "918220089690"
+WA = "917948549522"
 EMAIL = "info@ycgarments.in"
-PHONE_DISPLAY = "+91 82200 89690"
+PHONE_DISPLAY = "+91 79485 49522"
 ADDRESS = "2, 1st Street, Balamurugan Nagar, Valayankadu, Tiruppur – 641603, Tamil Nadu"
 
 pages = json.load(open(DATA, encoding="utf-8"))
@@ -559,7 +559,7 @@ CONTACT_EXTRA = """
    <p class="eyebrow">Direct lines</p>
    <h2>Call or WhatsApp</h2>
    <ul class="contact-list" style="margin-top:22px">
-    <li><span class="ico" aria-hidden="true">☎</span><div><b>Phone / WhatsApp</b><a href="tel:+918220089690">+91 82200 89690</a><br><a href="tel:+919842230613">+91 98422 30613</a></div></li>
+    <li><span class="ico" aria-hidden="true">☎</span><div><b>Phone / WhatsApp</b><a href="tel:+917948549522">+91 79485 49522</a><br><a href="tel:+918220089690">+91 82200 89690</a></div></li>
     <li><span class="ico" aria-hidden="true">✉</span><div><b>Email</b><a href="mailto:info@ycgarments.in">info@ycgarments.in</a></div></li>
     <li><span class="ico" aria-hidden="true">⌂</span><div><b>Unit address</b>2, 1st Street, Balamurugan Nagar, Valayankadu, Tiruppur – 641603, Tamil Nadu</div></li>
     <li><span class="ico" aria-hidden="true">↗</span><div><b>Directions</b><a href="https://www.google.com/maps/dir/?api=1&amp;destination=11.1187068,77.3221267" target="_blank" rel="noopener">Open in Google Maps</a></div></li>
@@ -576,7 +576,7 @@ CONTACT_EXTRA = """
     <label for="cmsg">Message *</label><textarea id="cmsg" required name="msg" rows="4" placeholder="Garment, quantity, sizes, colours, delivery location…"></textarea>
     <label class="consent"><input type="checkbox" required> I consent to being contacted about this enquiry.</label>
     <button class="btn btn-wa" type="submit" style="width:100%;margin-top:16px">Send on WhatsApp</button>
-    <p class="form-note">Prefer to call? <a href="tel:+918220089690" style="color:var(--blue);font-weight:600">+91 82200 89690</a></p>
+    <p class="form-note">Prefer to call? <a href="tel:+917948549522" style="color:var(--blue);font-weight:600">+91 79485 49522</a></p>
    </form>
   </div>
  </div>
@@ -590,7 +590,7 @@ CONTACT_EXTRA = """
    <p style="margin-top:8px;font-size:13.5px;color:var(--muted)">GST 33BKVPS2819B1Z0</p>
    <div class="btn-row" style="margin-top:22px">
     <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=11.1187068,77.3221267" target="_blank" rel="noopener">Get Directions ↗</a>
-    <a class="btn btn-ghost" href="tel:+918220089690">Call before visiting</a>
+    <a class="btn btn-ghost" href="tel:+917948549522">Call before visiting</a>
    </div>
   </div>
   <div class="split-media">

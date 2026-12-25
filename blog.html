@@ -135,7 +135,7 @@
   });
   var cat=new URLSearchParams(location.search).get('category')||'';
   var input=document.getElementById('blogSearch'), status=document.getElementById('blogSearchStatus'), empty=document.getElementById('blogEmpty');
-  var contact=' contact email info@ycgarments.in phone 91 82200 89690 98422 30613 whatsapp ';
+  var contact=' contact email info@ycgarments.in phone 91 79485 49522 82200 89690 whatsapp ';
   function norm(s){return (s||'').toLowerCase().replace(/[\u2018\u2019]/g,"'").replace(/\s+/g,' ');}
   items.forEach(function(it){ it.hay=norm(it.title+' '+it.summary+' '+it.cat+' '+it.slug+' '+it.slug.replace(/-/g,' ')+contact); });
   var loaded=false, loading=false, q='';

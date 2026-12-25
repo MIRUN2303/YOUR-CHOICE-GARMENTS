@@ -13,7 +13,7 @@ import urllib.parse
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "tools", "site_content.json")
 SITE = "https://www.ycgarments.in"
-WA = "918220089690"
+WA = "917948549522"
 
 pages = json.load(open(DATA, encoding="utf-8"))
 by_url = {p["url"]: p for p in pages}
