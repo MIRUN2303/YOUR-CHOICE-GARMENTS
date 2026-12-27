@@ -14,6 +14,9 @@ window.YCG = {
   trustseal: "https://www.indiamart.com/hacclothings/trustseal/",
   instagram: "https://www.instagram.com/hac_clothings/",
   maps: "https://www.google.com/maps/dir/?api=1&destination=11.1186053,77.3220922",
+  // Google Places API (New) key for the live reviews refresh on the homepage.
+  // Leave empty to use the bundled Google review snapshot; restrict the key to this site.
+  placesApiKey: "",
   // Google Maps JavaScript API key for the store locator on /contact.
   // Leave empty to keep the plain embed map; paste a key to switch to the locator.
   mapsApiKey: "",
