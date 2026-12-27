@@ -81,11 +81,12 @@
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/im-trust.css">
 <link rel="stylesheet" href="css/catalogue.css">
+<link rel="stylesheet" href="css/editorial.css">
 <script defer src="js/config.js"></script><script defer src="js/products.js"></script><script defer src="js/common.js"></script><script defer src="js/catalogue.js"></script><script defer src="js/specular.js"></script><script defer src="js/morph-hero.js"></script><script defer src="js/drift-wall.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="assets/brand/favicon-white.png"><link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
-</head><body>
+</head><body class="page-home">
 <div id="site-header"></div>
 
 <!-- HERO SLIDESHOW -->
@@ -99,7 +100,7 @@
  </div>
  <div class="container"><div class="hero-inner">
    <p class="eyebrow">Tiruppur, India · Garment Manufacturing</p>
-   <h1>Garment and T-Shirt Manufacturer in <em>Tiruppur</em>, India</h1>
+   <h1>Garment and <span class="nowrap">T-Shirt</span> Manufacturer in <em>Tiruppur</em>, India</h1>
    <p>Your Choice Garments is a garment manufacturer in Valayankadu, Tiruppur, Tamil Nadu. We make round neck, oversized and polo T-shirts, hoodies and sweatshirts for brands, retailers, wholesalers and corporate buyers, supplied blank, custom-printed or under your own label. Send your requirement on WhatsApp and we will reply with options and a quotation.</p>
    <div class="hero-ctas">
      <a class="btn btn-primary" href="products">Explore Products</a>
@@ -247,22 +248,34 @@
     <a class="btn btn-dark" href="manufacturing">Explore Manufacturing</a>
   </div>
  </div>
- <div class="container" style="margin-top:56px">
-  <div class="unit-film">
-    <figure class="film-card">
-      <video muted loop playsinline preload="metadata" poster="assets/manufacturing/clips/floor.jpg" aria-label="Production floor at the Tiruppur unit"><source src="assets/manufacturing/clips/floor.mp4" type="video/mp4"></video>
-      <figcaption><span>01</span>Floor</figcaption>
-    </figure>
-    <figure class="film-card">
-      <video muted loop playsinline preload="metadata" poster="assets/manufacturing/clips/stitch.jpg" aria-label="Needle stitching a garment at the Tiruppur unit"><source src="assets/manufacturing/clips/stitch.mp4" type="video/mp4"></video>
-      <figcaption><span>02</span>Stitch</figcaption>
-    </figure>
-    <figure class="film-card">
-      <video muted loop playsinline preload="metadata" poster="assets/manufacturing/clips/finish.jpg" aria-label="Finishing and checking garments at the Tiruppur unit"><source src="assets/manufacturing/clips/finish.mp4" type="video/mp4"></video>
-      <figcaption><span>03</span>Finish</figcaption>
-    </figure>
+  <div class="container" style="margin-top:56px">
+   <div class="unit-reel" data-reel>
+    <div class="reel-stage" data-reel-stage>
+     <div class="reel-media">
+      <video class="reel-video is-active" muted playsinline preload="auto" poster="assets/manufacturing/clips/f2b.jpg" aria-label="Hoodies folded and checked by hand at the Tiruppur unit"><source src="assets/manufacturing/clips/f2b.mp4" type="video/mp4"></video>
+      <video class="reel-video" muted playsinline preload="auto" poster="assets/manufacturing/clips/g2_top.jpg" aria-label="Loose threads being trimmed on a garment at the Tiruppur unit"><source src="assets/manufacturing/clips/g2_top.mp4" type="video/mp4"></video>
+      <video class="reel-video" muted playsinline preload="auto" poster="assets/manufacturing/clips/b2b.jpg" aria-label="A garment being lifted and inspected at the Tiruppur unit"><source src="assets/manufacturing/clips/b2b.mp4" type="video/mp4"></video>
+      <video class="reel-video" muted playsinline preload="auto" poster="assets/manufacturing/clips/bg3.jpg" aria-label="Printed garments being checked at finishing in the Tiruppur unit"><source src="assets/manufacturing/clips/bg3.mp4" type="video/mp4"></video>
+     </div>
+     <div class="reel-shade" aria-hidden="true"></div>
+     <div class="reel-glow" aria-hidden="true"></div>
+     <div class="reel-ui">
+      <div class="reel-copies">
+       <div class="reel-copy is-active"><p class="reel-kicker">Finishing, by hand</p><h3>Folded and checked, piece by piece.</h3><p>Hoodies are folded and checked by hand before packing.</p></div>
+       <div class="reel-copy"><p class="reel-kicker">Thread check</p><h3>Loose threads, trimmed before packing.</h3><p>Finishing touches on each garment as it leaves the line.</p></div>
+       <div class="reel-copy"><p class="reel-kicker">Piece check</p><h3>Each piece lifted and inspected.</h3><p>A last look at the garment before it is folded.</p></div>
+       <div class="reel-copy"><p class="reel-kicker">Print check</p><h3>Printed runs reviewed at finishing.</h3><p>Printed pieces checked against the approved sample.</p></div>
+      </div>
+      <div class="reel-nav" aria-label="Unit clips">
+       <button class="reel-dot is-active" type="button" data-reel-go="0" aria-label="Show clip 1: folded and checked" aria-current="true"><span></span></button>
+       <button class="reel-dot" type="button" data-reel-go="1" aria-label="Show clip 2: trimmed threads" aria-current="false"><span></span></button>
+       <button class="reel-dot" type="button" data-reel-go="2" aria-label="Show clip 3: piece check" aria-current="false"><span></span></button>
+       <button class="reel-dot" type="button" data-reel-go="3" aria-label="Show clip 4: print check" aria-current="false"><span></span></button>
+      </div>
+     </div>
+    </div>
+   </div>
   </div>
- </div>
 </section>
 
 <!-- WHO WE SUPPLY -->
@@ -372,8 +385,9 @@
 <!-- FAQ -->
 <section class="section">
  <div class="container">
-  <div class="section-head"><div><p class="eyebrow">Questions</p><h2>Frequently asked questions</h2></div></div>
-  <div class="faq" style="max-width:860px">
+  <div class="faq-split">
+   <div class="section-head"><div><p class="eyebrow">Questions</p><h2>Frequently asked questions</h2><p>Short answers to what buyers ask us most. Open any question to read our reply.</p></div></div>
+   <div class="faq">
    <details><summary>Are you a manufacturer or a trader?</summary><p>We are a garment manufacturer with our own unit in Tiruppur, Tamil Nadu, registered under GST since 2017.</p></details>
    <details><summary>What do you make?</summary><p>T-shirts (round neck, oversized, polo, full sleeve, polyester and boys), hoodies and sweatshirts. Supplied blank, custom-printed or under your own label.</p></details>
    <details><summary>What is the minimum order quantity?</summary><p>MOQ depends on the garment and your specification. Share your requirement and we will confirm.</p></details>
@@ -384,6 +398,7 @@
    <details><summary>How do I pay for the sample?</summary><p>Our team will confirm the sample cost and share UPI or bank transfer details through WhatsApp.</p></details>
    <details><summary>Are delivery charges included?</summary><p>Delivery charges are calculated separately and are not included in the sample manufacturing cost adjustment.</p></details>
    <details><summary>How do I request a sample?</summary><p>Visit the relevant product page, click Request a Sample, fill in your details and continue through WhatsApp. You can also read how sampling works on the <a href="wholesale" style="color:var(--blue);font-weight:600">wholesale page</a>.</p></details>
+   </div>
   </div>
  </div>
 </section>
@@ -454,16 +469,8 @@
       });
     });
 
-    // unit film: play only while in view, skip motion when the visitor opts out
-    const films=[...document.querySelectorAll('.unit-film video')];
-    if(films.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-      if('IntersectionObserver' in window){
-        const io=new IntersectionObserver(entries=>entries.forEach(e=>{
-          e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause();
-        }),{threshold:.3});
-        films.forEach(v=>io.observe(v));
-      }else films.forEach(v=>v.play().catch(()=>{}));
-    }
+    // unit reel: one frame, four clips
+    initUnitReel();
 
     // hero morph slider (falls back to the CSS slideshow when WebGL is unavailable)
     const slides=[...document.querySelectorAll('.hero-slide')];
@@ -489,6 +496,57 @@
     // Products showcase marquee
     initProductsMarquee();
   });
+  // Unit reel: crossfade between four clips, play only while in view, lean towards the cursor
+  function initUnitReel(){
+    const reel=document.querySelector('[data-reel]');
+    if(!reel) return;
+    const stage=reel.querySelector('[data-reel-stage]');
+    const videos=[...reel.querySelectorAll('.reel-video')];
+    const copies=[...reel.querySelectorAll('.reel-copy')];
+    const dots=[...reel.querySelectorAll('[data-reel-go]')];
+    if(!videos.length) return;
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let idx=0,inView=false;
+    function show(n,restart){
+      n=(n+videos.length)%videos.length;
+      if(n===idx&&videos[n].classList.contains('is-active')) return;
+      videos.forEach((v,i)=>{
+        const on=i===n;
+        v.classList.toggle('is-active',on);
+        if(!on) v.pause();
+      });
+      copies.forEach((c,i)=>c.classList.toggle('is-active',i===n));
+      dots.forEach((d,i)=>{d.classList.toggle('is-active',i===n);d.setAttribute('aria-current',i===n?'true':'false');});
+      idx=n;
+      if(restart){try{videos[n].currentTime=0;}catch(e){}}
+      if(inView&&!reduce) videos[n].play().catch(()=>{});
+    }
+    videos.forEach((v,i)=>v.addEventListener('ended',()=>{if(i===idx) show(idx+1,false);}));
+    dots.forEach((d,i)=>d.addEventListener('click',()=>show(i,true)));
+    if(reduce){videos.forEach(v=>v.pause());return;}
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(entries=>entries.forEach(e=>{
+        inView=e.isIntersecting;
+        if(inView) videos[idx].play().catch(()=>{});
+        else videos.forEach(v=>v.pause());
+      }),{threshold:.35}).observe(reel);
+    } else { inView=true; videos[0].play().catch(()=>{}); }
+    stage.addEventListener('pointermove',e=>{
+      if(e.pointerType!=='mouse'&&e.pointerType!=='pen') return;
+      const r=stage.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      stage.style.setProperty('--rx',((.5-y)*1.8).toFixed(2)+'deg');
+      stage.style.setProperty('--ry',((x-.5)*2.4).toFixed(2)+'deg');
+      stage.style.setProperty('--mx',(x*100).toFixed(1)+'%');
+      stage.style.setProperty('--my',(y*100).toFixed(1)+'%');
+    });
+    stage.addEventListener('pointerleave',()=>{
+      stage.style.setProperty('--rx','0deg');
+      stage.style.setProperty('--ry','0deg');
+      stage.style.setProperty('--mx','72%');
+      stage.style.setProperty('--my','38%');
+    });
+  }
   // Products showcase marquee - populate from PRODUCTS
   function initProductsMarquee(){
     var track = document.getElementById('productsMarqueeTrack');

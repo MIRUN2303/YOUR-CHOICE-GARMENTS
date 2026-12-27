@@ -119,6 +119,7 @@ void main(){
   const items = [];
 
   document.querySelectorAll('.hero-ctas .btn, .cta-band .ctas a.btn[href="enquiry"]').forEach(el => {
+    const elRadius = parseFloat(getComputedStyle(el).borderTopLeftRadius) || S.radius;
     el.classList.add('specular');
     el.innerHTML = '<span class="specular-label">' + el.innerHTML + '</span><canvas class="specular-light" aria-hidden="true"></canvas>';
     const canvas = el.querySelector('canvas');
@@ -141,7 +142,7 @@ void main(){
     const item = { el, canvas, gl, program, u, vao, buffer, view, state, raf: 0, last: 0, visible: true,
       lineColor: tint ? '#3D5AFE' : S.lineColor, baseColor: tint ? '#3D5AFE' : S.baseColor };
 
-    const cornerRadius = () => Math.min(S.radius, view.width / 2, view.height / 2);
+    const cornerRadius = () => Math.min(elRadius, view.width / 2, view.height / 2);
     const restSpot = () => {
       const r = cornerRadius(), inset = r * (1 - Math.SQRT1_2);
       return loopPosition(inset - view.width / 2, view.height / 2 - inset, view.width / 2, view.height / 2, r);

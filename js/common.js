@@ -207,7 +207,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 // the fold shifts and nothing stays hidden if this script never runs.
 function revealOnScroll(){
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let els=[...document.querySelectorAll('.section-head,.split,.grid > .card,.family-card,.unit-film .film-card,.cta-band .container > *')]
+  let els=[...document.querySelectorAll('.section-head,.split,.grid > .card,.family-card,.unit-reel,.cta-band .container > *')]
     .filter(el=>el.getBoundingClientRect().top>innerHeight*0.92);
   if(!els.length) return;
   document.documentElement.classList.add('motion-ready');
