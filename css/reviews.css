@@ -59,6 +59,7 @@
   transition:transform .65s cubic-bezier(.22,.61,.36,1);
   will-change:transform;
 }
+.tst-track.is-snapping{transition:none}
 .tst-slide{
   flex:0 0 100%; min-width:0; display:flex; padding:0 14px;
 }

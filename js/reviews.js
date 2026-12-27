@@ -13,13 +13,13 @@
 
   var INTERVAL = 6500;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var timer = null, index = 0, count = 0;
+  var timer = null, snapTimer = null, pending = null, index = 0, count = 0;
   var hovering = false, focusWithin = false, userPaused = false, touching = false;
 
   var pauseIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>';
   var playIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>';
 
-  function slides(){ return track.querySelectorAll('.tst-slide'); }
+  function slides(){ return track.querySelectorAll('.tst-slide:not([data-clone])'); }
 
   function stop(){
     if(timer){ clearInterval(timer); timer = null; }
@@ -30,10 +30,20 @@
     timer = setInterval(function(){ go(index + 1); }, INTERVAL);
   }
 
-  function go(i){
-    if(!count) return;
-    index = ((i % count) + count) % count;
-    track.style.transform = 'translateX(' + (-index * 100) + '%)';
+  function clearSnapTimer(){
+    if(snapTimer){ clearTimeout(snapTimer); snapTimer = null; }
+  }
+  function setPos(p, instant){
+    if(instant){
+      track.classList.add('is-snapping');
+      track.style.transform = 'translateX(' + (-p * 100) + '%)';
+      void track.offsetWidth;
+      track.classList.remove('is-snapping');
+    } else {
+      track.style.transform = 'translateX(' + (-p * 100) + '%)';
+    }
+  }
+  function paint(){
     var list = slides();
     for(var k = 0; k < list.length; k++){
       if(k === index) list[k].removeAttribute('aria-hidden');
@@ -52,6 +62,43 @@
       }
     }
   }
+  function finishSnap(){
+    clearSnapTimer();
+    if(!pending) return;
+    index = pending.index;
+    pending = null;
+    setPos(index + 1, true);
+    paint();
+  }
+  function go(i){
+    if(!count) return;
+    if(count < 2){ index = 0; setPos(0, true); paint(); return; }
+    if(pending) finishSnap();
+    if(reduce){
+      index = ((i % count) + count) % count;
+      setPos(index + 1, true);
+      paint();
+      return;
+    }
+    if(i >= count){
+      pending = { index: 0, pos: 1 };
+      setPos(count + 1, false);
+      snapTimer = setTimeout(finishSnap, 750);
+      return;
+    }
+    if(i < 0){
+      pending = { index: count - 1, pos: count };
+      setPos(0, false);
+      snapTimer = setTimeout(finishSnap, 750);
+      return;
+    }
+    index = i;
+    setPos(index + 1, false);
+    paint();
+  }
+  track.addEventListener('transitionend', function(e){
+    if(e.target === track && e.propertyName === 'transform') finishSnap();
+  });
 
   function buildDots(){
     if(!dotsEl) return;
@@ -70,11 +117,28 @@
 
   function setup(){
     stop();
+    clearSnapTimer();
+    pending = null;
+    var clones = track.querySelectorAll('.tst-slide[data-clone]');
+    for(var c = 0; c < clones.length; c++) clones[c].parentNode.removeChild(clones[c]);
     count = slides().length;
     controls.hidden = count < 2;
     if(pauseBtn) pauseBtn.hidden = reduce;
     buildDots();
-    go(0);
+    if(count > 1){
+      var real = slides();
+      var firstClone = real[0].cloneNode(true);
+      var lastClone = real[count - 1].cloneNode(true);
+      firstClone.setAttribute('data-clone', 'true');
+      firstClone.setAttribute('aria-hidden', 'true');
+      lastClone.setAttribute('data-clone', 'true');
+      lastClone.setAttribute('aria-hidden', 'true');
+      track.insertBefore(lastClone, real[0]);
+      track.appendChild(firstClone);
+    }
+    index = 0;
+    setPos(count > 1 ? 1 : 0, true);
+    paint();
     start();
   }
 
