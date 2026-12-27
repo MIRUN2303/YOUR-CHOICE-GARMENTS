@@ -200,11 +200,11 @@
  <div class="container">
   <div class="section-head"><div><p class="eyebrow" style="color:#fff">Bulk orders</p><h2>Wholesale and Bulk Orders</h2><p>Share the garment, quantity, sizes, colours and any branding. We confirm fabric options, a sample where needed, and a quotation with timelines. Bulk runs are checked in batches and packed before dispatch. The <a href="wholesale" style="color:#fff;text-decoration:underline">Wholesale page</a> explains each step.</p></div><a href="enquiry" style="color:#fff">Start a wholesale enquiry &rarr;</a></div>
   <div class="process">
-    <div class="step"><h4>1. Requirement</h4><p>Share your requirement.</p></div>
-    <div class="step"><h4>2. Fabric &amp; sample</h4><p>Discuss fabric and a sample.</p></div>
-    <div class="step"><h4>3. Quotation</h4><p>Receive a quotation with timelines.</p></div>
-    <div class="step"><h4>4. Production</h4><p>Production with batch checks.</p></div>
-    <div class="step"><h4>5. Dispatch</h4><p>Packing and dispatch from Tiruppur.</p></div>
+    <div class="step"><h4>Requirement</h4><p>Share your requirement.</p></div>
+    <div class="step"><h4>Fabric &amp; sample</h4><p>Discuss fabric and a sample.</p></div>
+    <div class="step"><h4>Quotation</h4><p>Receive a quotation with timelines.</p></div>
+    <div class="step"><h4>Production</h4><p>Production with batch checks.</p></div>
+    <div class="step"><h4>Dispatch</h4><p>Packing and dispatch from Tiruppur.</p></div>
   </div>
  </div>
 </section>
@@ -248,11 +248,19 @@
   </div>
  </div>
  <div class="container" style="margin-top:56px">
-  <div class="mosaic">
-    <figure class="big"><img src="assets/manufacturing/production-floor/production-line.jpg" alt="Garment production line at the Your Choice Garments unit in Tiruppur, Tamil Nadu" loading="lazy" title="Garment production line at the Your Choice Garments unit in Tiruppur"><figcaption>Production line</figcaption></figure>
-    <figure><img src="assets/manufacturing/stitching/stitching-section.jpg" alt="Stitching section with sewing machine operators at the Tiruppur garment unit, Tamil Nadu" loading="lazy" title="Stitching section with sewing machine operators at the Tiruppur"><figcaption>Stitching section</figcaption></figure>
-    <figure><img src="assets/manufacturing/quality-check/quality-check.jpg" alt="Batch quality checking of T-shirts at the Tiruppur garment unit, Tamil Nadu" loading="lazy" title="Batch quality checking of T-shirts at the Tiruppur garment unit"><figcaption>Quality check</figcaption></figure>
-    <figure class="wide"><img src="assets/manufacturing/finishing/finishing-packing.jpg" alt="Finishing and packing of bulk garments at the Tiruppur unit, Tamil Nadu" loading="lazy" title="Finishing and packing of bulk garments at the Tiruppur unit, Tamil"><figcaption>Finishing & packing</figcaption></figure>
+  <div class="unit-film">
+    <figure class="film-card">
+      <video muted loop playsinline preload="metadata" poster="assets/manufacturing/clips/floor.jpg" aria-label="Production floor at the Tiruppur unit"><source src="assets/manufacturing/clips/floor.mp4" type="video/mp4"></video>
+      <figcaption><span>01</span>Floor</figcaption>
+    </figure>
+    <figure class="film-card">
+      <video muted loop playsinline preload="metadata" poster="assets/manufacturing/clips/stitch.jpg" aria-label="Needle stitching a garment at the Tiruppur unit"><source src="assets/manufacturing/clips/stitch.mp4" type="video/mp4"></video>
+      <figcaption><span>02</span>Stitch</figcaption>
+    </figure>
+    <figure class="film-card">
+      <video muted loop playsinline preload="metadata" poster="assets/manufacturing/clips/finish.jpg" aria-label="Finishing and checking garments at the Tiruppur unit"><source src="assets/manufacturing/clips/finish.mp4" type="video/mp4"></video>
+      <figcaption><span>03</span>Finish</figcaption>
+    </figure>
   </div>
  </div>
 </section>
@@ -262,10 +270,10 @@
  <div class="container">
   <div class="section-head"><div><p class="eyebrow">Who we serve</p><h2>Who We Supply</h2></div><a href="enquiry">Start a wholesale enquiry &rarr;</a></div>
   <div class="grid grid-4">
-    <div class="card icon-card"><div class="ico">A</div><h3>Brands</h3><p>Brands that need production support for new or established labels.</p></div>
-    <div class="card icon-card"><div class="ico">B</div><h3>Retailers</h3><p>Retailers sourcing knitwear for single-brand or multi-brand stores.</p></div>
-    <div class="card icon-card"><div class="ico">C</div><h3>Wholesalers</h3><p>Wholesalers who need repeat supply.</p></div>
-    <div class="card icon-card"><div class="ico">D</div><h3>Corporate &amp; events</h3><p>Corporate and event buyers ordering uniforms and promotional tees.</p></div>
+    <div class="card icon-card"><div class="ico">01</div><h3>Brands</h3><p>Brands that need production support for new or established labels.</p></div>
+    <div class="card icon-card"><div class="ico">02</div><h3>Retailers</h3><p>Retailers sourcing knitwear for single-brand or multi-brand stores.</p></div>
+    <div class="card icon-card"><div class="ico">03</div><h3>Wholesalers</h3><p>Wholesalers who need repeat supply.</p></div>
+    <div class="card icon-card"><div class="ico">04</div><h3>Corporate &amp; events</h3><p>Corporate and event buyers ordering uniforms and promotional tees.</p></div>
   </div>
   <p style="margin-top:26px;max-width:820px;color:#3A4356">Buyers across Tamil Nadu can read how supply to the state works on our <a href="wholesale-t-shirts-tamil-nadu" style="color:var(--blue);font-weight:600">Tamil Nadu wholesale page</a>. Buyers elsewhere in India can start with our <a href="garment-manufacturer-india" style="color:var(--blue);font-weight:600">garment manufacturer in India</a> page, and overseas buyers with <a href="garment-exporter-tiruppur" style="color:var(--blue);font-weight:600">international manufacturing enquiries</a>.</p>
  </div>
@@ -445,6 +453,17 @@
         card.style.setProperty('--my',(e.clientY-r.top)+'px');
       });
     });
+
+    // unit film: play only while in view, skip motion when the visitor opts out
+    const films=[...document.querySelectorAll('.unit-film video')];
+    if(films.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      if('IntersectionObserver' in window){
+        const io=new IntersectionObserver(entries=>entries.forEach(e=>{
+          e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause();
+        }),{threshold:.3});
+        films.forEach(v=>io.observe(v));
+      }else films.forEach(v=>v.play().catch(()=>{}));
+    }
 
     // hero morph slider (falls back to the CSS slideshow when WebGL is unavailable)
     const slides=[...document.querySelectorAll('.hero-slide')];
