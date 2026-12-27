@@ -197,23 +197,15 @@
     if(!w.length) return 'G';
     return (w.length > 1 ? w[0][0] + w[1][0] : w[0].slice(0, 2)).toUpperCase();
   }
-  function dateLabel(r){
-    if(r.publishTime){
-      var d = new Date(r.publishTime);
-      if(!isNaN(d)) return d.toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
-    }
-    return r.relativePublishTimeDescription || '';
-  }
   function slideMarkup(r, i, total){
     var name = (r.authorAttribution && r.authorAttribution.displayName) || 'Google user';
     var rating = Math.max(1, Math.min(5, Math.round(Number(r.rating) || 5)));
     var text = (r.text && r.text.text) || (r.originalText && r.originalText.text) || '';
-    var date = dateLabel(r);
     return '<article class="tst-slide" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + total + '"' + (i ? ' aria-hidden="true"' : '') + '>' +
       '<div class="tst-paper"><div class="tst-card"><div class="tst-card-inner">' +
         '<div class="tst-who"><span class="tst-avatar" aria-hidden="true">' + esc(initials(name)) + '</span>' +
         '<div class="tst-who-text"><h3 class="tst-name">' + esc(name) + '</h3>' +
-        '<p class="tst-role">Google review' + (date ? ' · ' + esc(date) : '') + '</p></div></div>' +
+        '<p class="tst-role">Google review</p></div></div>' +
         '<span class="tst-card-stars" role="img" aria-label="' + rating + ' out of 5 stars"><span aria-hidden="true">' + starMarkup(rating) + '</span></span>' +
         '<blockquote class="tst-quote"><p>' + esc(text) + '</p></blockquote>' +
       '</div></div></div></article>';
