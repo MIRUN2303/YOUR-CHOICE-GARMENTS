@@ -118,6 +118,11 @@ body:not(.page-home) .section-navy,.page-home [data-deco="navy-index"]{width:cal
 .page-about .about-gallery figure:nth-child(n){grid-column:auto}
 .page-about .about-gallery figure{border-radius:16px}
 .page-about .about-gallery img,.page-about .about-gallery figure:nth-child(n+3) img{aspect-ratio:4/3}
+.page-about [data-deco="navy-about"] .section-head .eyebrow{font-size:clamp(24px,2vw,30px)}
+.page-about [data-deco="navy-about"] .section-head p:not(.eyebrow){font-size:clamp(17px,1.4vw,19px);line-height:1.65;max-width:620px}
+.page-about [data-deco="navy-about"] .section-head a:not(.btn){font-size:16px}
+.page-about .about-gallery figcaption{left:18px;right:18px;bottom:16px;font-size:15px;letter-spacing:.02em;line-height:1.4}
+.page-about .about-gallery figcaption span{font-size:11px;letter-spacing:.18em;margin-bottom:4px;color:#C3CDE4}
 
 /* trust + details */
 .im-trust{border-radius:20px;box-shadow:none}
