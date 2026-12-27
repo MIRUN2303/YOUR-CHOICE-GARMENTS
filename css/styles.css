@@ -84,7 +84,7 @@ header.site .container{max-width:1360px}
 @media(prefers-reduced-motion:reduce){.caret,.mobile-menu .mobile-sub span{animation:none}}
 .navlinks>a.active{color:var(--navy);font-weight:700}
 .navlinks>a.btn.active{color:#fff}
-.navlinks .btn{color:#fff;font-weight:700;background:var(--blue);border-color:var(--blue);padding:11px 22px;border-radius:8px;box-shadow:0 6px 16px rgba(16,32,176,.22)}
+.navlinks .btn{color:#fff;font-weight:700;background:var(--blue);border-color:var(--blue);padding:11px 24px;border-radius:999px;box-shadow:0 6px 16px rgba(16,32,176,.22)}
 .navlinks .btn:hover{background:var(--navy);border-color:var(--navy);color:#fff}
 .navlinks .btn::after{display:none}
 .navlinks .btn:hover{color:#fff}
