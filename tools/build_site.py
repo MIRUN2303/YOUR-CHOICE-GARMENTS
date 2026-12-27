@@ -670,7 +670,7 @@ def build_home(p):
    <a class="btn btn-outline" href="%s" target="_blank" rel="noopener">Request a Quote</a>
   </div>
   <div class="hero-meta">
-   <span><b>Since 2017</b> · Tiruppur unit</span>
+   <span><b>Since 2016</b> · Tiruppur unit</span>
    <span><b>GST</b> 33BKVPS2819B1Z0</span>
    <span><b>IndiaMART</b> TrustSeal verified</span>
   </div>

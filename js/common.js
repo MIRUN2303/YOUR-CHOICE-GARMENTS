@@ -14,7 +14,7 @@ function headerHTML(){
  <header class="site"><div class="container nav">
   <a class="logo" href="/" aria-label="Your Choice Garments home">
     <img src="assets/brand/your-choice-garments-logo-transparent.png" alt="Your Choice Garments logo">
-    <span class="logo-txt"><strong>Your Choice Garments</strong><span>Tiruppur · Since 2017</span></span>
+    <span class="logo-txt"><strong>Your Choice Garments</strong><span>Tiruppur · Since 2016</span></span>
   </a>
   <nav class="navlinks" aria-label="Primary">
     ${navLink('/','Home')}
