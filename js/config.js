@@ -13,6 +13,7 @@ window.YCG = {
   indiamart: "https://www.indiamart.com/yourchoicegarments/profile.html",
   trustseal: "https://www.indiamart.com/hacclothings/trustseal/",
   instagram: "https://www.instagram.com/hac_clothings/",
+  instagramYcg: "https://www.instagram.com/yourchoicegarments.in/",
   maps: "https://www.google.com/maps/dir/?api=1&destination=11.1186053,77.3220922",
   // Google Places API (New) key for the live reviews refresh on the homepage.
   // Leave empty to use the bundled Google review snapshot; restrict the key to this site.

@@ -122,7 +122,8 @@ function footerHTML(){
      <a href="wholesale-t-shirts-tamil-nadu">Wholesale across Tamil Nadu</a><br>
      <a href="${window.YCG.indiamart}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px"><img src="assets/brands/indiamart.png" alt="IndiaMART" style="height:14px;width:auto"> Profile ↗</a><br>
      <a class="trust-link" href="${window.YCG.trustseal}" target="_blank" rel="noopener" data-mobile-img="assets/brand/indiamart-trustseal.jpg">IndiaMART TrustSeal ↗</a><br>
-     <a href="${window.YCG.instagram}" target="_blank" rel="noopener">HAC Instagram ↗</a>
+     <a href="${window.YCG.instagram}" target="_blank" rel="noopener">HAC Instagram ↗</a><br>
+     <a href="${window.YCG.instagramYcg}" target="_blank" rel="noopener">Your Choice Instagram ↗</a>
    </div>
   </div>
   <div class="footer-bottom"><span>© ${new Date().getFullYear()} Your Choice Garments. All rights reserved. · <button type="button" class="cookie-settings-btn" data-cookie-settings>Cookie settings</button></span><span>Garment manufacturing partner · Tiruppur, India</span></div>
