@@ -65,7 +65,6 @@
   function finishSnap(){
     clearSnapTimer();
     if(!pending) return;
-    index = pending.index;
     pending = null;
     setPos(index + 1, true);
     paint();
@@ -81,15 +80,19 @@
       return;
     }
     if(i >= count){
-      pending = { index: 0, pos: 1 };
+      index = 0;
+      pending = true;
+      paint();
       setPos(count + 1, false);
-      snapTimer = setTimeout(finishSnap, 750);
+      snapTimer = setTimeout(finishSnap, 1000);
       return;
     }
     if(i < 0){
-      pending = { index: count - 1, pos: count };
+      index = count - 1;
+      pending = true;
+      paint();
       setPos(0, false);
-      snapTimer = setTimeout(finishSnap, 750);
+      snapTimer = setTimeout(finishSnap, 1000);
       return;
     }
     index = i;
