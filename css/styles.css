@@ -581,6 +581,11 @@ footer .brand p{color:#8D9AB8;font-size:13px;max-width:280px;margin-top:8px}
 .f-item-body{display:flex;flex-direction:column;min-width:0}
 .f-item a{padding:0;line-height:1.55}
 .f-item-text{line-height:1.5}
+.f-social{display:flex;gap:8px;margin:0 0 10px}
+.f-social a{width:34px;height:34px;padding:0;border-radius:9px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;color:#AFC0E8}
+.f-social a:hover{background:rgba(255,255,255,.15);color:#fff}
+.f-social img{width:17px;height:17px;object-fit:contain}
+.f-social svg{width:16px;height:16px}
 @media(max-width:560px){.f-contact{gap:8px}.f-ico{flex-basis:20px;width:20px;height:20px;border-radius:6px}.f-ico svg{width:11px;height:11px}}
 @media(min-width:641px) and (max-width:1024px){.grid-4{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
