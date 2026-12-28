@@ -1,11 +1,13 @@
-// Product Catalogue 2027 flipbook: desktop spread, mobile single page, swipe + paper-turn animation.
+// Product Catalogue 2027 flipbook: desktop uses StPageFlip (hard cover/back cover, soft inner pages);
+// mobile stays single-page with swipe + CSS leaf animation. Both keep zoom/pan.
 (function(){
   var PAGES = 12;
   var PDF = 'assets/catalogue/Your_Choice_Garments_Catalogue_2027.pdf';
   var PDF_NAME = 'Your-Choice-Garments-Catalogue-2027.pdf';
 
-  var modal, stage, book, leftSlot, rightSlot, leftImg, rightImg, single, singleImg, leaf, leafFrontImg, leafBackImg, leafBackFace, counter, prevBtn, nextBtn, zoomOutBtn, zoomInBtn, zoomResetBtn, zoomVal;
-  var pos = 0;       // spread mode: leaves turned, 0 (cover) .. 6 (back cover)
+  var modal, stage, book, single, singleImg, leaf, leafFrontImg, leafBackImg, leafBackFace, counter, prevBtn, nextBtn, zoomOutBtn, zoomInBtn, zoomResetBtn, zoomVal;
+  var flipEl = null, pf = null;
+  var pos = 0;       // spread mode: 0 (cover) .. 6 (back cover)
   var curPage = 1;   // single mode: page number 1 .. PAGES
   var singleMode = false;
   var modeSet = false;
@@ -47,14 +49,6 @@
       loadHd(n);
     }
   }
-  function setSlot(slot, img, n){
-    if(n){
-      setImg(img, n);
-      slot.classList.remove('is-empty');
-    } else {
-      slot.classList.add('is-empty');
-    }
-  }
   function isSingleWidth(){
     return window.matchMedia('(max-width: 720px)').matches;
   }
@@ -76,8 +70,6 @@
       '<div class="cat-stage">' +
         '<button type="button" class="cat-nav cat-prev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>' +
         '<div class="cat-book">' +
-          '<div class="cat-slot left"><img alt="" draggable="false"></div>' +
-          '<div class="cat-slot right"><img alt="" draggable="false"></div>' +
           '<div class="cat-single"><img alt="" draggable="false"></div>' +
           '<div class="cat-leaf">' +
             '<div class="face front"><img alt="" draggable="false"></div>' +
@@ -99,10 +91,6 @@
 
     stage = modal.querySelector('.cat-stage');
     book = modal.querySelector('.cat-book');
-    leftSlot = modal.querySelector('.cat-slot.left');
-    rightSlot = modal.querySelector('.cat-slot.right');
-    leftImg = leftSlot.querySelector('img');
-    rightImg = rightSlot.querySelector('img');
     single = modal.querySelector('.cat-single');
     singleImg = single.querySelector('img');
     leaf = modal.querySelector('.cat-leaf');
@@ -122,6 +110,7 @@
     modal.addEventListener('close', function(){
       document.documentElement.classList.remove('cat-open');
       cancelTurn();
+      destroyFlip();
       zoom = 1; panX = 0; panY = 0;
       applyZoom();
     });
@@ -187,7 +176,7 @@
         else lastTap = now;
         return;
       }
-      if(zoom > 1) return;
+      if(zoom > 1 || !singleMode) return;
       if(Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
       if(dx < 0) next(); else prev();
     }
@@ -195,6 +184,64 @@
     stage.addEventListener('pointercancel', function(e){ pointers.delete(e.pointerId); pinchStart = 0; startId = null; });
 
     window.addEventListener('resize', function(){ if(modal.open){ applyMode(); applyZoom(); } });
+  }
+
+  function destroyFlip(){
+    if(pf){ try{ pf.destroy(); }catch(err){} }
+    pf = null;
+    if(flipEl && flipEl.parentNode) flipEl.parentNode.removeChild(flipEl);
+    flipEl = null;
+  }
+  function loadAroundIdx(idx){
+    if(idx <= 0){ loadHd(1); loadHd(2); loadHd(3); loadHd(4); }
+    else if(idx >= PAGES - 1){ loadHd(PAGES); loadHd(PAGES - 1); loadHd(PAGES - 2); }
+    else { loadHd(idx); loadHd(idx + 1); loadHd(idx + 2); loadHd(idx + 3); }
+  }
+  function updateFlipUI(idx){
+    if(!counter) return;
+    prevBtn.disabled = idx <= 0;
+    nextBtn.disabled = idx >= PAGES - 1;
+    if(idx === 0) counter.textContent = 'Cover \u00b7 ' + PAGES + ' pages';
+    else if(idx >= PAGES - 1) counter.textContent = 'Back cover';
+    else counter.textContent = 'Pages ' + (idx + 1) + '-' + (idx + 2) + ' of ' + PAGES;
+    loadAroundIdx(idx);
+  }
+  function initFlip(startIdx){
+    destroyFlip();
+    flipEl = document.createElement('div');
+    flipEl.className = 'cat-flip';
+    book.insertBefore(flipEl, book.firstChild);
+    var pages = [];
+    for(var n = 1; n <= PAGES; n++){
+      var pg = document.createElement('div');
+      pg.className = 'cat-page';
+      pg.setAttribute('data-density', (n === 1 || n === PAGES) ? 'hard' : 'soft');
+      var img = document.createElement('img');
+      img.alt = 'Product Catalogue 2027, page ' + n;
+      img.draggable = false;
+      img.setAttribute('data-page', n);
+      img.src = hd[n] === 'loaded' ? pageHdSrc(n) : pageSrc(n);
+      pg.appendChild(img);
+      pages.push(pg);
+    }
+    pf = new St.PageFlip(flipEl, {
+      width: 595, height: 842,
+      size: 'stretch', autoSize: true,
+      minWidth: 220, maxWidth: 640, minHeight: 300, maxHeight: 905,
+      showCover: true, usePortrait: false,
+      flippingTime: 700, maxShadowOpacity: 0.6,
+      swipeDistance: 30, showPageCorners: true,
+      disableFlipByClick: true, mobileScrollSupport: true,
+      startPage: startIdx
+    });
+    pf.on('flip', function(e){
+      if(singleMode) return;
+      var idx = e.data;
+      pos = idx === 0 ? 0 : idx === PAGES - 1 ? 6 : (idx + 1) / 2;
+      updateFlipUI(idx);
+    });
+    pf.loadFromHTML(pages);
+    loadAroundIdx(startIdx);
   }
 
   function clampPan(){
@@ -228,25 +275,12 @@
     }
   }
 
-  function renderSpread(){
-    var L = pos === 0 ? 0 : 2 * pos;
-    var R = pos === 6 ? 0 : 2 * pos + 1;
-    setSlot(leftSlot, leftImg, L);
-    setSlot(rightSlot, rightImg, R);
-    loadHd(L); loadHd(R); loadHd(L + 2); loadHd(R + 2);
-    prevBtn.disabled = pos === 0;
-    nextBtn.disabled = pos === 6;
-    counter.textContent = pos === 0 ? 'Cover · ' + PAGES + ' pages' : pos === 6 ? 'Back cover' : 'Pages ' + L + '–' + R + ' of ' + PAGES;
-  }
   function renderSingle(){
     setImg(singleImg, curPage);
     loadHd(curPage + 1); loadHd(curPage - 1);
     prevBtn.disabled = curPage === 1;
     nextBtn.disabled = curPage === PAGES;
     counter.textContent = 'Page ' + curPage + ' of ' + PAGES;
-  }
-  function render(){
-    if(singleMode) renderSingle(); else renderSpread();
   }
 
   function cancelTurn(){
@@ -305,10 +339,9 @@
       setImg(singleImg, to);
       animateLeaf(from, 0, 0, -180, function(){ curPage = to; renderSingle(); });
     } else {
-      if(pos >= 6) return;
-      var p = pos, np = pos + 1;
-      setSlot(rightSlot, rightImg, np === 6 ? 0 : 2 * np + 1);
-      animateLeaf(2 * p + 1, 2 * np, 0, -180, function(){ pos = np; renderSpread(); });
+      if(!pf || pf.getState() !== 'read') return;
+      if(pf.getCurrentPageIndex() >= PAGES - 1) return;
+      pf.flipNext('bottom');
     }
   }
   function prev(){
@@ -318,10 +351,9 @@
       var from = curPage, to = curPage - 1;
       animateLeaf(to, 0, -180, 0, function(){ curPage = to; renderSingle(); });
     } else {
-      if(pos <= 0) return;
-      var p = pos, np = pos - 1;
-      setSlot(leftSlot, leftImg, np === 0 ? 0 : 2 * np);
-      animateLeaf(2 * np + 1, 2 * p, -180, 0, function(){ pos = np; renderSpread(); });
+      if(!pf || pf.getState() !== 'read') return;
+      if(pf.getCurrentPageIndex() <= 0) return;
+      pf.flipPrev('bottom');
     }
   }
 
@@ -338,7 +370,14 @@
     singleMode = sm;
     modeSet = true;
     modal.classList.toggle('is-single', singleMode);
-    render();
+    if(singleMode){
+      destroyFlip();
+      renderSingle();
+    } else if(!pf){
+      cancelTurn();
+      var startIdx = pos === 0 ? 0 : pos === 6 ? PAGES - 1 : 2 * pos - 1;
+      initFlip(startIdx);
+    }
   }
 
   var preloaded = false;
@@ -351,15 +390,16 @@
   function open(){
     build();
     cancelTurn();
+    destroyFlip();
     preloaded = false;
     pos = 0;
     curPage = 1;
     modeSet = false;
     zoom = 1; panX = 0; panY = 0;
-    applyMode();
-    applyZoom();
     if(!modal.open) modal.showModal();
     document.documentElement.classList.add('cat-open');
+    applyMode();
+    applyZoom();
     preload();
     modal.querySelector('.cat-close').focus();
   }
