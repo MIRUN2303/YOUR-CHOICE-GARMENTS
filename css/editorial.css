@@ -6,7 +6,7 @@ h2{font-size:clamp(30px,4.1vw,54px);line-height:1.04;letter-spacing:-.035em;font
 .section-head a:not(.btn){font-size:14px;font-weight:600;color:var(--blue);border-bottom:1.5px solid currentColor;padding-bottom:3px}
 .section-head a:not(.btn):hover{color:var(--red)}
 .section-navy p{color:#CBD5EC}
-.section-navy .eyebrow{color:var(--red)}
+.section-navy .eyebrow{color:#BFD0FF;font-size:clamp(22px,1.9vw,28px);font-weight:600}
 .section-navy .section-head a:not(.btn):hover{color:#fff}
 .btn{border-radius:999px;padding:14px 28px}
 .btn-sm{padding:10px 18px}
