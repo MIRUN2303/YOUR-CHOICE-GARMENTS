@@ -54,7 +54,7 @@ window.PRODUCTS = [
   img:"assets/products/performance/performance-jersey-full-sleeve-black.jpg",
   gallery:["assets/products/performance/performance-jersey-full-sleeve-black.jpg"]},
  {id:"custom-printed",name:"Custom Printed T-Shirt",code:"YCG-CP-001",category:"Custom Printed",desc:"Screen printed or DTF-branded graphic tee produced to your artwork and specification.",featured:true,
-  img:"assets/products/custom-printed/custom-printed-tee-black.jpg",
-  gallery:["assets/products/custom-printed/custom-printed-tee-black.jpg"]}
+  img:"assets/products/custom-printed/custom-printed-tee-maroon.jpg",
+  gallery:["assets/products/custom-printed/custom-printed-tee-maroon.jpg"]}
 ];
 window.CATEGORIES = [...new Set(window.PRODUCTS.map(p=>p.category))];
