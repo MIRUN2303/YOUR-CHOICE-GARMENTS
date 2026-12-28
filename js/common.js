@@ -118,15 +118,16 @@ function footerHTML(){
          <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
          <span class="f-item-text">${addr}</span>
        </div>
-       <div class="f-social">
-         <a href="${waLink('Hello Your Choice Garments, I have a quick enquiry about wholesale garments.')}" target="_blank" rel="noopener" aria-label="Chat with Your Choice Garments on WhatsApp"><img src="assets/whatsapp.png" alt="" width="17" height="17"></a>
-         <a href="${window.YCG.instagramYcg}" target="_blank" rel="noopener" aria-label="Your Choice Garments on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-       </div>
+     </div>
+     <div class="f-social">
+       <a href="${window.YCG.instagramYcg}" target="_blank" rel="noopener" aria-label="Your Choice Garments on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+       <a href="${waLink('Hello Your Choice Garments, I have a quick enquiry about wholesale garments.')}" target="_blank" rel="noopener" aria-label="Chat with Your Choice Garments on WhatsApp"><img src="assets/whatsapp.png" alt="" width="17" height="17"></a>
+       <a href="${window.YCG.indiamart}" target="_blank" rel="noopener" aria-label="Your Choice Garments on IndiaMART"><img src="assets/brands/indiamart.png" alt="" width="17" height="17"></a>
+     </div>
      <a href="wholesale-t-shirts-tamil-nadu">Wholesale across Tamil Nadu</a><br>
      <a href="${window.YCG.indiamart}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px"><img src="assets/brands/indiamart.png" alt="IndiaMART" style="height:14px;width:auto"> Profile ↗</a><br>
      <a class="trust-link" href="${window.YCG.trustseal}" target="_blank" rel="noopener" data-mobile-img="assets/brand/indiamart-trustseal.jpg">IndiaMART TrustSeal ↗</a><br>
-     <a href="${window.YCG.instagram}" target="_blank" rel="noopener">HAC Instagram ↗</a><br>
-     <a href="${window.YCG.instagramYcg}" target="_blank" rel="noopener">Your Choice Instagram ↗</a>
+     <a href="${window.YCG.instagram}" target="_blank" rel="noopener">HAC Instagram ↗</a>
    </div>
   </div>
   <div class="footer-bottom"><span>© ${new Date().getFullYear()} Your Choice Garments. All rights reserved. · <button type="button" class="cookie-settings-btn" data-cookie-settings>Cookie settings</button></span><span>Garment manufacturing partner · Tiruppur, India</span></div>
