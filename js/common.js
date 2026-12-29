@@ -96,10 +96,10 @@ function footerHTML(){
   <div class="footer-grid">
    <div class="brand">
      <img src="assets/brand/your-choice-garments-logo-transparent.png" alt="Your Choice Garments logo">
-     <p>Tiruppur-based garment manufacturer and wholesale supplier. Blank, bulk, custom and private-label apparel for brands, retailers and businesses.</p>
+     <p>Tiruppur-based garment manufacturer and wholesale supplier. Blank, bulk, custom and private-label apparel for brands, retailers and businesses across India.</p>
    </div>
    <div><h4>Company</h4>
-     <a href="about">About Us</a><br><a href="manufacturing">Manufacturing</a><br><a href="wholesale">Wholesale</a><br><a href="garment-manufacturer-india">Garment Manufacturer in India</a><br><a href="garment-exporter-tiruppur">International Buyers</a><br><a href="clothing-manufacturer-for-startups">For Startups</a><br><a href="enquiry#sample">Request a Sample</a><br><a href="enquiry">Wholesale Enquiry</a><br><a href="portfolio">Portfolio</a><br><a href="blog">Blog</a><br><a href="contact">Contact</a>
+     <a href="/">T-Shirt Manufacturer in Tiruppur</a><br><a href="about">About Us</a><br><a href="manufacturing">Manufacturing</a><br><a href="wholesale">Wholesale</a><br><a href="garment-manufacturer-india">Garment Manufacturer in India</a><br><a href="garment-exporter-tiruppur">International Buyers</a><br><a href="clothing-manufacturer-for-startups">For Startups</a><br><a href="enquiry#sample">Request a Sample</a><br><a href="enquiry">Wholesale Enquiry</a><br><a href="portfolio">Portfolio</a><br><a href="blog">Blog</a><br><a href="contact">Contact</a>
    </div>
    <div><h4>Products</h4>
      <a href="assets/catalogue/Your_Choice_Garments_Catalogue_2027.pdf" data-catalog-open>Product Catalogue 2027</a><br><a href="mens-wear-manufacturer">Men's Wear Manufacturing</a><br><a href="round-neck-t-shirts">Round Neck T-Shirts</a><br><a href="oversized-t-shirts">Oversized T-Shirts</a><br><a href="polo-t-shirts">Polo T-Shirts</a><br><a href="polyester-sports-t-shirts">Polyester Sports T-Shirts</a><br><a href="full-sleeve-t-shirts">Full Sleeve T-Shirts</a><br><a href="boys-cotton-t-shirts">Boys Cotton T-Shirts</a><br><a href="hoodies">Hoodies</a><br><a href="sweatshirts">Sweatshirts</a>
@@ -124,7 +124,7 @@ function footerHTML(){
        <a href="${waLink('Hello Your Choice Garments, I have a quick enquiry about wholesale garments.')}" target="_blank" rel="noopener" aria-label="Chat with Your Choice Garments on WhatsApp"><img src="assets/whatsapp.png" alt="" width="17" height="17"></a>
        <a href="${window.YCG.indiamart}" target="_blank" rel="noopener" aria-label="Your Choice Garments on IndiaMART"><img src="assets/brands/indiamart.png" alt="" width="17" height="17"></a>
      </div>
-     <a href="wholesale-t-shirts-tamil-nadu">Wholesale across Tamil Nadu</a><br>
+     <a href="wholesale-t-shirts-tamil-nadu">Wholesale T-Shirts in Tamil Nadu</a><br>
      <a href="${window.YCG.indiamart}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px"><img src="assets/brands/indiamart.png" alt="IndiaMART" style="height:14px;width:auto"> Profile ↗</a><br>
      <a class="trust-link" href="${window.YCG.trustseal}" target="_blank" rel="noopener" data-mobile-img="assets/brand/indiamart-trustseal.jpg">IndiaMART TrustSeal ↗</a><br>
      <a href="${window.YCG.instagram}" target="_blank" rel="noopener">HAC Instagram ↗</a>
