@@ -126,7 +126,7 @@ const PORTFOLIO={
  'poly-performance':[['custom-sports-kcircle-01','K-Circle Strikers full-sublimation long-sleeve cricket jersey with all-over print, made in Tiruppur']],
  'custom-printed':[['moon-bowl-03','Moon Bowl Restaurant maroon staff tee with full-colour DTF back print, made in Tiruppur'],['quirky-crew-01','QuirkyCrew white-label tee with red hand-drawn illustration and poetry print, made in Tiruppur']]
 };
-function pfMini(p){const a=PORTFOLIO[p.id];return a?`<div class="pf-mini"><em>From our portfolio</em><div>${a.map(i=>`<a href="portfolio" aria-label="View portfolio"><img src="assets/portfolio/${i[0]}.jpg" alt="${i[1]}" width="42" height="52" loading="lazy"></a>`).join('')}</div></div>`:'';}
+function pfMini(p){const a=PORTFOLIO[p.id];return a?`<div class="pf-mini"><em>From our portfolio</em><div>${a.map(i=>`<a href="portfolio" aria-label="View portfolio"><img src="assets/portfolio/${i[0]}.jpg" alt="${i[1]}" width="42" height="52" loading="lazy"></a>`).join('')}<a class="pf-more" href="portfolio" aria-label="See more portfolio work">+</a></div></div>`:'';}
 function card(p){
   const href=hrefOf(p);
   return `<article class="pcard">
