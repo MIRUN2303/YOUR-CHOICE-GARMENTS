@@ -124,7 +124,9 @@ function footerHTML(){
        <a href="${waLink('Hello Your Choice Garments, I have a quick enquiry about wholesale garments.')}" target="_blank" rel="noopener" aria-label="Chat with Your Choice Garments on WhatsApp"><img src="assets/whatsapp.png" alt="" width="17" height="17"></a>
        <a href="${window.YCG.indiamart}" target="_blank" rel="noopener" aria-label="Your Choice Garments on IndiaMART"><img src="assets/brands/indiamart.png" alt="" width="17" height="17"></a>
      </div>
-     <a href="wholesale-t-shirts-tamil-nadu">Wholesale T-Shirts in Tamil Nadu</a><br>
+     <a href="wholesale-t-shirts-tamil-nadu">Tamil Nadu wholesale</a><br>
+     <span style="display:block;margin:8px 0 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.65">Supply areas</span>
+     <a href="wholesale-t-shirts-chennai">Chennai</a> · <a href="wholesale-t-shirts-coimbatore">Coimbatore</a> · <a href="wholesale-t-shirts-salem">Salem</a> · <a href="wholesale-t-shirts-madurai">Madurai</a> · <a href="wholesale-t-shirts-thoothukudi">Thoothukudi</a> · <a href="wholesale-t-shirts-nagercoil">Nagercoil</a><br>
      <a href="${window.YCG.indiamart}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px"><img src="assets/brands/indiamart.png" alt="IndiaMART" style="height:14px;width:auto"> Profile ↗</a><br>
      <a class="trust-link" href="${window.YCG.trustseal}" target="_blank" rel="noopener" data-mobile-img="assets/brand/indiamart-trustseal.jpg">IndiaMART TrustSeal ↗</a><br>
      <a href="${window.YCG.instagram}" target="_blank" rel="noopener">HAC Instagram ↗</a>
