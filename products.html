@@ -117,6 +117,16 @@
 <script>
 const PAGE={Oversized:"oversized-t-shirts",'Round Neck':"round-neck-t-shirts",Polo:"polo-t-shirts",'Full Sleeve':"full-sleeve-t-shirts",Sweatshirt:"sweatshirts",Hoodie:"hoodies",Performance:"polyester-sports-t-shirts",'Custom Printed':"custom-printed-t-shirts",'Acid Wash':"tshirts"};
 function hrefOf(p){return PAGE[p.category]||"products";}
+const PORTFOLIO={
+ 'regular-fit-tee':[['tata-motors-01','Tata Motors navy round-neck uniform tee with reflective chest stripe and sleeve logo, made in Tiruppur'],['quirky-crew-01','QuirkyCrew white-label tee with red hand-drawn illustration and poetry print, made in Tiruppur']],
+ 'polo-tee':[['aidni-01','AIDNI Express Line navy polo uniform with white-tipped collar and chest embroidery, made in Tiruppur'],['visteon-01','Visteon mint-green corporate polo with 25 Years Visteon chest print, made in Tiruppur'],['hanon-systems-01','Hanon Systems sky-blue corporate polo with Hanon Systems trainee chest print, made in Tiruppur']],
+ 'colorblock-polo':[['sigma-04','SIGMA white cotton piqué polo with sky-blue contrast collar and sleeve cuffs, made in Tiruppur'],['danke-dieu-06','Danke Dieu mint green polo with contrast black collar, placket and cuffs, made in Tiruppur']],
+ 'full-sleeve-zip':[['spartanz-01','Spartanz CEG Anna University charcoal and white quarter-zip pullover with chest crest, made in Tiruppur']],
+ 'hoodie':[['icat-01','ICAT College of Design and Media black hoodie with 16th Year Graduate Showcase 2026 print, made in Tiruppur'],['mk-model-kart-01','MK Model Kart black zip-up hoodie with white back logo print, made in Tiruppur']],
+ 'poly-performance':[['custom-sports-kcircle-01','K-Circle Strikers full-sublimation long-sleeve cricket jersey with all-over print, made in Tiruppur']],
+ 'custom-printed':[['moon-bowl-03','Moon Bowl Restaurant maroon staff tee with full-colour DTF back print, made in Tiruppur'],['quirky-crew-01','QuirkyCrew white-label tee with red hand-drawn illustration and poetry print, made in Tiruppur']]
+};
+function pfMini(p){const a=PORTFOLIO[p.id];return a?`<div class="pf-mini"><em>From our portfolio</em><div>${a.map(i=>`<a href="portfolio" aria-label="View portfolio"><img src="assets/portfolio/${i[0]}.jpg" alt="${i[1]}" width="42" height="52" loading="lazy"></a>`).join('')}</div></div>`:'';}
 function card(p){
   const href=hrefOf(p);
   return `<article class="pcard">
@@ -126,6 +136,7 @@ function card(p){
   <div class="body">
     <div><h3>${p.name}</h3><p style="font-size:12px;color:var(--muted);font-family:Monospace">${p.code}</p></div>
     <p>${p.desc}</p>
+    ${pfMini(p)}
     <div class="meta">MOQ: Enquire · Price: Request a quote</div>
     <a class="btn btn-ghost btn-sm card-btn" href="${href}">View Range</a>
   </div>
