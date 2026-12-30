@@ -1150,15 +1150,13 @@ footer a:not([class]):hover,
 .pf-mini a.pf-more{width:42px;height:52px;display:grid;place-items:center;border:1px dashed var(--border);border-radius:6px;color:var(--blue);font-weight:700;font-size:17px;line-height:1;background:#fff}
 .pf-mini a.pf-more:hover{border-color:var(--blue);color:var(--navy)}
 .pcard .actions{margin-top:auto}
-.pf-proof{margin-top:24px;padding-top:18px;border-top:1px solid var(--border)}
-.pf-proof>em{display:block;font-style:normal;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-.pf-proof-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:460px}
-.pf-proof-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:300px}
-.pf-proof-grid.cols-1{grid-template-columns:minmax(0,1fr);max-width:160px}
-.pf-proof-grid a{display:block;text-decoration:none;color:var(--navy)}
-.pf-proof-grid img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:8px;border:1px solid var(--border);background:var(--grey)}
-.pf-proof-grid span{display:block;font-size:11px;font-weight:600;line-height:1.35;margin-top:6px;color:var(--muted)}
-.pf-proof-more{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--blue)}
-.pf-proof-more:hover{color:var(--red)}
+.prod-stage{position:relative}
+.prod-stage img{display:block;width:100%;height:auto;border-radius:var(--radius);box-shadow:var(--shadow)}
+.prod-thumbs{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.prod-thumb{width:46px;height:58px;padding:0;border:1px solid var(--border);border-radius:7px;overflow:hidden;background:#fff;cursor:pointer;flex:none}
+.prod-thumb img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none}
+.prod-thumb:hover{border-color:var(--blue)}
+.prod-thumb.is-active{border-color:var(--blue);box-shadow:0 0 0 2px rgba(16,32,176,.22)}
+.prod-thumb:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @media(max-width:900px){.work-grid,.work-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.work-grid,.work-grid-4{grid-template-columns:1fr}.work-more{padding:18px 16px}.pf-proof-grid{gap:8px}}
+@media(max-width:560px){.work-grid,.work-grid-4{grid-template-columns:1fr}.work-more{padding:18px 16px}}

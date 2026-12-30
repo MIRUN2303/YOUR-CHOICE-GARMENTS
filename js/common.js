@@ -456,3 +456,18 @@ document.addEventListener('click',e=>{
   });
 })();
 
+// Product overview gallery: swap the main image when a thumbnail is clicked
+(function(){
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-prod-thumb]');
+    if(!b) return;
+    var g=b.closest('.prod-gallery'); if(!g) return;
+    var img=g.querySelector('.prod-stage img'); if(!img) return;
+    img.src=b.getAttribute('data-src');
+    img.alt=b.getAttribute('data-alt')||'';
+    var t=b.getAttribute('data-title'); if(t) img.title=t;
+    g.querySelectorAll('[data-prod-thumb]').forEach(function(x){
+      var on=x===b; x.classList.toggle('is-active',on); x.setAttribute('aria-pressed',on?'true':'false');
+    });
+  });
+})();
