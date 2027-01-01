@@ -6,8 +6,12 @@ function navLink(href,label){
   const active = pageSlug()===(href==='/'?'index':href.split('/').pop().replace(/\.html$/i,'').toLowerCase()) ? ' class="active"' : '';
   return `<a href="${href}"${active}>${label}</a>`;
 }
+// Header/footer markup uses root-relative paths so pages in /blog/ resolve them correctly too.
+function rootPaths(html){
+  return html.replace(/\b(href|src|data-mobile-img)="(?!https?:|tel:|mailto:|#|\/)([^"]*)"/g, '$1="/$2"');
+}
 function headerHTML(){
- return `<div class="topbar"><div class="container">
+ return rootPaths(`<div class="topbar"><div class="container">
    <span>Tiruppur, Tamil Nadu · Garment Manufacturing & Wholesale</span>
    <span><a href="tel:${window.YCG.phone}">${window.YCG.phoneDisplay}</a><span class="dot">·</span><a href="tel:${window.YCG.phoneSecondary}">${window.YCG.phoneSecondaryDisplay}</a><span class="dot">·</span><a href="${waLink('Hello Your Choice Garments, I would like to enquire.')}" target="_blank" rel="noopener">WhatsApp</a><span class="dot">·</span><a class="im-chip" href="${window.YCG.indiamart}" target="_blank" rel="noopener"><img src="assets/brands/indiamart.png" alt="">IndiaMART TrustSeal</a></span>
  </div></div>
@@ -86,13 +90,13 @@ function headerHTML(){
     <p class="mnav-title"></p>
     <div class="mnav-list"></div>
    </div>
-  </div>`;
+  </div>`);
 }
 function footerHTML(){
   const isHac = /\/hac(\.html)?$/i.test(location.pathname);
   const email = isHac ? window.YCG.hacEmail : window.YCG.email;
   const addr = isHac ? window.YCG.hacAddress : window.YCG.address;
- return `<footer><div class="container">
+ return rootPaths(`<footer><div class="container">
   <div class="footer-grid">
    <div class="brand">
      <img src="assets/brand/your-choice-garments-logo-transparent.png" alt="Your Choice Garments logo">
@@ -136,15 +140,16 @@ function footerHTML(){
  </div></footer>
  <a class="wa-fab im-fab" href="${window.YCG.indiamart}" target="_blank" rel="noopener" aria-label="Open our IndiaMART profile"><img src="assets/brands/indiamart.png" alt="IndiaMART"></a>
  <a class="wa-fab" data-wa-direct href="${waLink('Hello Your Choice Garments, I have a quick enquiry about wholesale garments.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><img src="assets/whatsapp.png" alt="WhatsApp"></a>
- <div class="sticky-bar"><a class="btn btn-im" href="${window.YCG.indiamart}" target="_blank" rel="noopener"><img src="assets/brands/indiamart.png" alt="IndiaMART" width="18" height="18">IndiaMART</a><a class="btn btn-wa" data-wa-direct href="${waLink('Hello Your Choice Garments, I have a quick enquiry about wholesale garments.')}" target="_blank" rel="noopener"><img src="assets/whatsapp.png" alt="WhatsApp" width="17" height="17">WhatsApp</a><a class="btn btn-primary" href="enquiry">Enquiry</a></div>`;
+ <div class="sticky-bar"><a class="btn btn-im" href="${window.YCG.indiamart}" target="_blank" rel="noopener"><img src="assets/brands/indiamart.png" alt="IndiaMART" width="18" height="18">IndiaMART</a><a class="btn btn-wa" data-wa-direct href="${waLink('Hello Your Choice Garments, I have a quick enquiry about wholesale garments.')}" target="_blank" rel="noopener"><img src="assets/whatsapp.png" alt="WhatsApp" width="17" height="17">WhatsApp</a><a class="btn btn-primary" href="enquiry">Enquiry</a></div>`);
 }
 document.addEventListener('DOMContentLoaded',()=>{
   const h=document.getElementById('site-header'); if(h) h.innerHTML=headerHTML();
   // Highlight current page in both navs, and its dropdown parent in the header
   const page=pageSlug();
   document.querySelectorAll('.navlinks a,.mobile-menu a').forEach(a=>{
-    const href=(a.getAttribute('href')||'').replace(/\.html$/i,'').toLowerCase();
-    if(href===page||(page==='index'&&href==='/')) a.classList.add('active');
+    const raw=(a.getAttribute('href')||'').toLowerCase();
+    const href=raw==='/'?'index':raw.split('/').pop().replace(/\.html$/i,'');
+    if(href===page) a.classList.add('active');
   });
   document.querySelectorAll('.navlinks .dropdown').forEach(d=>{
     if(d.querySelector('.dropdown-menu a.active')) d.querySelector(':scope>a').classList.add('active');

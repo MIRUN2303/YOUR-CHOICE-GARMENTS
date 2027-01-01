@@ -2,7 +2,7 @@
 // mobile stays single-page with swipe + CSS leaf animation. Both keep zoom/pan.
 (function(){
   var PAGES = 12;
-  var PDF = 'assets/catalogue/Your_Choice_Garments_Catalogue_2027.pdf';
+  var PDF = '/assets/catalogue/Your_Choice_Garments_Catalogue_2027.pdf';
   var PDF_NAME = 'Your-Choice-Garments-Catalogue-2027.pdf';
 
   var modal, stage, book, single, singleImg, leaf, leafFrontImg, leafBackImg, leafBackFace, counter, prevBtn, nextBtn, zoomOutBtn, zoomInBtn, zoomResetBtn, zoomVal;
@@ -19,10 +19,10 @@
   var ZOOM_STEPS = [1, 1.5, 2, 2.5, 3];
 
   function pageSrc(n){
-    return 'assets/catalogue/pages/page-' + (n < 10 ? '0' + n : n) + '.webp';
+    return '/assets/catalogue/pages/page-' + (n < 10 ? '0' + n : n) + '.webp';
   }
   function pageHdSrc(n){
-    return 'assets/catalogue/pages-hd/page-' + (n < 10 ? '0' + n : n) + '.webp';
+    return '/assets/catalogue/pages-hd/page-' + (n < 10 ? '0' + n : n) + '.webp';
   }
   var hd = {}; // page -> loading | loaded | error
   function loadHd(n){

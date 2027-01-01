@@ -4,7 +4,67 @@
   "redirects": [
     {
       "source": "/blog-wholesale-hoodies-sweatshirts-winter-stock",
-      "destination": "/blog-hoodie-sweatshirt-wholesale-tiruppur",
+      "destination": "/blog/hoodie-sweatshirt-wholesale-tiruppur",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-clothing-business-ideas-2027-india",
+      "destination": "/blog/clothing-business-ideas-2027-india",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-tshirt-manufacturing-cost-tiruppur",
+      "destination": "/blog/tshirt-manufacturing-cost-tiruppur",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-hoodie-sweatshirt-wholesale-tiruppur",
+      "destination": "/blog/hoodie-sweatshirt-wholesale-tiruppur",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-psg-products-expo-2026",
+      "destination": "/blog/psg-products-expo-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-tiruppur-garment-industry-buyers-guide",
+      "destination": "/blog/tiruppur-garment-industry-buyers-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-buy-wholesale-t-shirts-from-tiruppur",
+      "destination": "/blog/buy-wholesale-t-shirts-from-tiruppur",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-tshirt-gsm-fabric-guide-bulk-orders",
+      "destination": "/blog/tshirt-gsm-fabric-guide-bulk-orders",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-blank-custom-private-label-tshirts-order-types",
+      "destination": "/blog/blank-custom-private-label-tshirts-order-types",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-oversized-t-shirt-manufacturing-checklist",
+      "destination": "/blog/oversized-t-shirt-manufacturing-checklist",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-corporate-polo-t-shirts-bulk-order-guide",
+      "destination": "/blog/corporate-polo-t-shirts-bulk-order-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-private-label-clothing-tiruppur-start-your-brand",
+      "destination": "/blog/private-label-clothing-tiruppur-start-your-brand",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog.html",
+      "destination": "/blog",
       "statusCode": 301
     },
     {
